@@ -611,6 +611,7 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-clear-btn { border-color: var(--danger, #c0392b); color: var(--danger, #e57373); }
 .wine-temp, .ripeness-temp { font-size: 12px; font-weight: 600; color: var(--sparkling); margin: 0 0 8px; }
 .wine-pair { margin: 0 0 8px; }
+.rating-missing { outline: 2px solid var(--red-alert, #d9534f); outline-offset: 4px; border-radius: 10px; }
 .taste-box { margin-top: 8px; }
 .photo-wrap { position: relative; display: inline-block; max-width: 100%; }
 .photo-wrap img { max-width: 100%; max-height: 220px; border-radius: 10px; display: block; }
@@ -1942,6 +1943,16 @@ input[type="file"] { display: none; }
       <button type="button" class="btn-secondary" id="drink-tphoto-rm" onclick="tasteRemove('drink')" style="display:none;margin-top:8px" data-i18n="photo_remove">Foto entfernen</button>
     </div>
     <div class="form-group">
+      <label data-i18n="dm_rating">Bewertung (Pflicht)</label>
+      <div class="star-select" id="drink-rating">
+        <button type="button" class="star-btn" onclick="rateSet('drink', 1)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('drink', 2)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('drink', 3)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('drink', 4)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('drink', 5)">★</button>
+      </div>
+    </div>
+    <div class="form-group">
       <label data-i18n="dm_occasion">Anlass</label>
       <div class="occ-wrap" id="drink-occasions">
         <button type="button" class="occ-chip" data-occ="spring" onclick="this.classList.toggle('active')" data-i18n="occ_spring">Frühling</button>
@@ -1981,6 +1992,16 @@ input[type="file"] { display: none; }
       <input type="file" id="hist-edit-tphoto-input" accept="image/*" style="display:none" onchange="tastePick('hist-edit', event)">
       <button type="button" class="scan-btn" style="margin-top:8px" onclick="document.getElementById('hist-edit-tphoto-input').click()" data-i18n="photo_btn">📷  Foto aufnehmen / auswählen</button>
       <button type="button" class="btn-secondary" id="hist-edit-tphoto-rm" onclick="tasteRemove('hist-edit')" style="display:none;margin-top:8px" data-i18n="photo_remove">Foto entfernen</button>
+    </div>
+    <div class="form-group">
+      <label data-i18n="l_rating">Bewertung</label>
+      <div class="star-select" id="hist-edit-rating">
+        <button type="button" class="star-btn" onclick="rateSet('hist-edit', 1)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('hist-edit', 2)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('hist-edit', 3)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('hist-edit', 4)">★</button>
+        <button type="button" class="star-btn" onclick="rateSet('hist-edit', 5)">★</button>
+      </div>
     </div>
     <div class="form-group">
       <label data-i18n="dm_occasion">Anlass</label>
@@ -4286,6 +4307,8 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  dm_rating: "Bewertung (Pflicht)",
+  rating_need: "Bitte zuerst eine Bewertung geben (1–5 Sterne)",
   photo_replace_ask: "Es ist schon ein Foto gespeichert. Soll das neue Foto es ersetzen?\n\nOK = ersetzen\nAbbrechen = altes Foto behalten",
   photo_noframe: "Foto übernommen – ohne Zuschnitt (keine Flasche erkannt)",
   pair_hide: "Vorschlag ausblenden",
@@ -4784,6 +4807,8 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  dm_rating: "Rating (required)",
+  rating_need: "Please give a rating first (1–5 stars)",
   photo_replace_ask: "A photo is already saved. Replace it with the new photo?\n\nOK = replace\nCancel = keep the old photo",
   photo_noframe: "Photo saved – not cropped (no bottle recognised)",
   pair_hide: "Hide suggestion",
@@ -5282,6 +5307,8 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  dm_rating: "Valoración (obligatoria)",
+  rating_need: "Indica primero una valoración (1–5 estrellas)",
   photo_replace_ask: "Ya hay una foto guardada. ¿Sustituirla por la nueva?\n\nAceptar = sustituir\nCancelar = conservar la foto anterior",
   photo_noframe: "Foto guardada, sin recorte (no se reconoció ninguna botella)",
   pair_hide: "Ocultar sugerencia",
@@ -5780,6 +5807,8 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  dm_rating: "Betyg (obligatoriskt)",
+  rating_need: "Ge först ett betyg (1–5 stjärnor)",
   photo_replace_ask: "Ett foto är redan sparat. Ska det nya fotot ersätta det?\n\nOK = ersätt\nAvbryt = behåll det gamla fotot",
   photo_noframe: "Foto sparat utan beskärning (ingen flaska hittades)",
   pair_hide: "Dölj förslaget",
@@ -6278,6 +6307,8 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  dm_rating: "Bedømmelse (påkrævet)",
+  rating_need: "Giv først en bedømmelse (1–5 stjerner)",
   photo_replace_ask: "Der er allerede gemt et foto. Skal det nye foto erstatte det?\n\nOK = erstat\nAnnuller = behold det gamle foto",
   photo_noframe: "Foto gemt uden beskæring (ingen flaske fundet)",
   pair_hide: "Skjul forslaget",
@@ -6776,6 +6807,8 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  dm_rating: "Arvio (pakollinen)",
+  rating_need: "Anna ensin arvio (1–5 tähteä)",
   photo_replace_ask: "Kuva on jo tallennettu. Korvataanko se uudella kuvalla?\n\nOK = korvaa\nPeruuta = säilytä vanha kuva",
   photo_noframe: "Kuva tallennettu ilman rajausta (pulloa ei tunnistettu)",
   pair_hide: "Piilota ehdotus",
@@ -7274,6 +7307,8 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  dm_rating: "Оценка (обязательно)",
+  rating_need: "Сначала поставьте оценку (1–5 звёзд)",
   photo_replace_ask: "Фото уже сохранено. Заменить его новым?\n\nOK = заменить\nОтмена = оставить старое фото",
   photo_noframe: "Фото сохранено без обрезки (бутылка не найдена)",
   pair_hide: "Скрыть подсказку",
@@ -7772,6 +7807,8 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  dm_rating: "Valutazione (obbligatoria)",
+  rating_need: "Dai prima una valutazione (1–5 stelle)",
   photo_replace_ask: "È già salvata una foto. Sostituirla con la nuova?\n\nOK = sostituisci\nAnnulla = mantieni la foto precedente",
   photo_noframe: "Foto salvata senza ritaglio (nessuna bottiglia riconosciuta)",
   pair_hide: "Nascondi suggerimento",
@@ -8270,6 +8307,8 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  dm_rating: "Note (obligatoire)",
+  rating_need: "Donnez d’abord une note (1 à 5 étoiles)",
   photo_replace_ask: "Une photo est déjà enregistrée. La remplacer par la nouvelle ?\n\nOK = remplacer\nAnnuler = garder l’ancienne photo",
   photo_noframe: "Photo enregistrée sans recadrage (aucune bouteille reconnue)",
   pair_hide: "Masquer la suggestion",
@@ -8768,6 +8807,8 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  dm_rating: "Ocena (wymagana)",
+  rating_need: "Najpierw wystaw ocenę (1–5 gwiazdek)",
   photo_replace_ask: "Zdjęcie jest już zapisane. Zastąpić je nowym?\n\nOK = zastąp\nAnuluj = zachowaj stare zdjęcie",
   photo_noframe: "Zdjęcie zapisane bez przycięcia (nie rozpoznano butelki)",
   pair_hide: "Ukryj propozycję",
@@ -9266,6 +9307,8 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  dm_rating: "Értékelés (kötelező)",
+  rating_need: "Előbb adj értékelést (1–5 csillag)",
   photo_replace_ask: "Már van elmentett fotó. Lecseréli az újra?\n\nOK = csere\nMégse = a régi fotó marad",
   photo_noframe: "A fotó mentve vágás nélkül (nem találtam üveget)",
   pair_hide: "Javaslat elrejtése",
@@ -9764,6 +9807,8 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  dm_rating: "Hodnocení (povinné)",
+  rating_need: "Nejprve zadejte hodnocení (1–5 hvězdiček)",
   photo_replace_ask: "Fotka je již uložena. Nahradit ji novou?\n\nOK = nahradit\nZrušit = ponechat starou fotku",
   photo_noframe: "Fotka uložena bez oříznutí (láhev nebyla rozpoznána)",
   pair_hide: "Skrýt návrh",
@@ -10262,6 +10307,8 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  dm_rating: "Hodnotenie (povinné)",
+  rating_need: "Najprv zadajte hodnotenie (1–5 hviezdičiek)",
   photo_replace_ask: "Fotka je už uložená. Nahradiť ju novou?\n\nOK = nahradiť\nZrušiť = ponechať starú fotku",
   photo_noframe: "Fotka uložená bez orezania (fľaša nebola rozpoznaná)",
   pair_hide: "Skryť návrh",
@@ -10760,6 +10807,8 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  dm_rating: "Evaluare (obligatorie)",
+  rating_need: "Acordă mai întâi o evaluare (1–5 stele)",
   photo_replace_ask: "Există deja o fotografie salvată. O înlocuiți cu cea nouă?\n\nOK = înlocuiește\nAnulare = păstrează fotografia veche",
   photo_noframe: "Fotografie salvată fără decupare (nicio sticlă recunoscută)",
   pair_hide: "Ascunde sugestia",
@@ -11258,6 +11307,8 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  dm_rating: "Ocjena (obavezna)",
+  rating_need: "Prvo dodijelite ocjenu (1–5 zvjezdica)",
   photo_replace_ask: "Fotografija je već spremljena. Zamijeniti je novom?\n\nOK = zamijeni\nOdustani = zadrži staru fotografiju",
   photo_noframe: "Fotografija spremljena bez obrezivanja (boca nije prepoznata)",
   pair_hide: "Sakrij prijedlog",
@@ -11756,6 +11807,8 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  dm_rating: "Avaliação (obrigatória)",
+  rating_need: "Dê primeiro uma avaliação (1–5 estrelas)",
   photo_replace_ask: "Já existe uma foto guardada. Substituí-la pela nova?\n\nOK = substituir\nCancelar = manter a foto antiga",
   photo_noframe: "Foto guardada sem recorte (nenhuma garrafa reconhecida)",
   pair_hide: "Ocultar sugestão",
@@ -12254,6 +12307,8 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  dm_rating: "Vurdering (påkrevd)",
+  rating_need: "Gi først en vurdering (1–5 stjerner)",
   photo_replace_ask: "Et bilde er allerede lagret. Skal det nye bildet erstatte det?\n\nOK = erstatt\nAvbryt = behold det gamle bildet",
   photo_noframe: "Bildet er lagret uten beskjæring (ingen flaske funnet)",
   pair_hide: "Skjul forslaget",
@@ -12752,6 +12807,8 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  dm_rating: "Beoordeling (verplicht)",
+  rating_need: "Geef eerst een beoordeling (1–5 sterren)",
   photo_replace_ask: "Er is al een foto opgeslagen. Vervangen door de nieuwe?\n\nOK = vervangen\nAnnuleren = oude foto behouden",
   photo_noframe: "Foto opgeslagen zonder bijsnijden (geen fles herkend)",
   pair_hide: "Suggestie verbergen",
@@ -13250,6 +13307,8 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  dm_rating: "Βαθμολογία (υποχρεωτική)",
+  rating_need: "Δώστε πρώτα μια βαθμολογία (1–5 αστέρια)",
   photo_replace_ask: "Υπάρχει ήδη αποθηκευμένη φωτογραφία. Να αντικατασταθεί με τη νέα;\n\nOK = αντικατάσταση\nΑκύρωση = διατήρηση της παλιάς φωτογραφίας",
   photo_noframe: "Η φωτογραφία αποθηκεύτηκε χωρίς περικοπή (δεν αναγνωρίστηκε μπουκάλι)",
   pair_hide: "Απόκρυψη πρότασης",
@@ -13748,6 +13807,8 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  dm_rating: "Оцінка (обов’язково)",
+  rating_need: "Спершу поставте оцінку (1–5 зірок)",
   photo_replace_ask: "Фото вже збережено. Замінити його новим?\n\nOK = замінити\nСкасувати = залишити старе фото",
   photo_noframe: "Фото збережено без обрізання (пляшку не знайдено)",
   pair_hide: "Приховати підказку",
@@ -14246,6 +14307,8 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  dm_rating: "評価（必須）",
+  rating_need: "先に評価をつけてください（星1〜5）",
   photo_replace_ask: "すでに写真が保存されています。新しい写真に置き換えますか？\n\nOK = 置き換える\nキャンセル = 元の写真を残す",
   photo_noframe: "写真を保存しました（ボトルが見つからず、トリミングなし）",
   pair_hide: "提案を非表示",
@@ -14744,6 +14807,8 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  dm_rating: "평점(필수)",
+  rating_need: "먼저 평점을 남겨 주세요(별 1~5개)",
   photo_replace_ask: "이미 저장된 사진이 있어요. 새 사진으로 바꿀까요?\n\n확인 = 바꾸기\n취소 = 기존 사진 유지",
   photo_noframe: "사진을 저장했어요(병을 찾지 못해 자르지 않음)",
   pair_hide: "추천 숨기기",
@@ -15242,6 +15307,8 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  dm_rating: "评分（必填）",
+  rating_need: "请先评分（1–5 星）",
   photo_replace_ask: "已保存了一张照片。要用新照片替换吗？\n\n确定 = 替换\n取消 = 保留旧照片",
   photo_noframe: "照片已保存，未裁剪（未识别到酒瓶）",
   pair_hide: "隐藏建议",
@@ -15740,6 +15807,8 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  dm_rating: "रेटिंग (अनिवार्य)",
+  rating_need: "कृपया पहले रेटिंग दें (1–5 सितारे)",
   photo_replace_ask: "एक फ़ोटो पहले से सहेजी हुई है। क्या नई फ़ोटो से बदलें?\n\nठीक है = बदलें\nरद्द करें = पुरानी फ़ोटो रखें",
   photo_noframe: "फ़ोटो सहेजी गई, बिना क्रॉप किए (बोतल नहीं मिली)",
   pair_hide: "सुझाव छिपाएँ",
@@ -16743,11 +16812,18 @@ function setupDrinkSlots(w, presetRef) {
   }
   wrap.style.display = vp.length ? 'block' : 'none';
 }
+var ratingVal = { 'drink': 0, 'hist-edit': 0 };
+function rateSet(p, n) {
+  ratingVal[p] = n;
+  document.querySelectorAll('#' + p + '-rating .star-btn').forEach((b, i) => b.classList.toggle('active', i < n));
+  const box = document.getElementById(p + '-rating'); if (box) box.classList.remove('rating-missing');
+}
 function drinkOne(id, presetRef) {
   const w = wines.find(x => x.id === id);
   if (!w) return;
   drinkId = id;
   document.getElementById('drink-with').value = '';
+  rateSet('drink', w.rating || 0);   // bisherige Bewertung des Weins vorbelegen; ohne Bewertung muss eine gewählt werden
   document.getElementById('drink-meal').value = '';
   document.getElementById('drink-tnote').value = '';
   tasteOpen('drink', null);
@@ -16763,6 +16839,11 @@ function drinkOne(id, presetRef) {
 function confirmDrink() {
   const w = wines.find(x => x.id === drinkId);
   if (!w) { closeModal('drink-modal'); return; }
+  if (!ratingVal.drink) {   // Bewertung ist Pflicht
+    const box = document.getElementById('drink-rating'); if (box) { box.classList.add('rating-missing'); try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+    showToast(t('rating_need')); return;
+  }
+  w.rating = ratingVal.drink;   // die Bewertung gilt auch für den Wein selbst (neueste Einschätzung) und kommt in die Historie
   const companions = document.getElementById('drink-with').value.trim();
   const meal = document.getElementById('drink-meal').value.trim().slice(0, 200);
   const tnote = document.getElementById('drink-tnote').value.trim().slice(0, 1000), tphoto = tasteCommit('drink');
@@ -16994,7 +17075,7 @@ function closeModal(id) { if (id === 'drink-modal') tasteDiscard('drink'); if (i
 
 function setStar(n) {
   currentStar = n;
-  document.querySelectorAll('.star-btn').forEach((btn,i) => {
+  document.querySelectorAll('#star-select .star-btn').forEach((btn,i) => {
     btn.classList.toggle('active', i < n);
   });
 }
@@ -17620,7 +17701,7 @@ function renderHistory() {
       const d = dt.toLocaleDateString(dateLocale());
       const time = dt.toLocaleTimeString(dateLocale(), {hour:'2-digit', minute:'2-digit'});
       html += `<div class="stats-card" onclick="editHistory('${w.id}')" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer">
-        <div><div style="font-size:13px">${esc(w.name)} <span style="font-size:11px;color:var(--text-dim)">✏️</span></div><div style="font-size:11px;color:var(--text-muted)">${w.year||''}${w.grape?' · '+esc(w.grape):''}${w.location?' · 📍 '+esc(w.location):''}${w.companions?' · 👥 '+esc(w.companions):''}${w.meal?' · 🍽 '+esc(w.meal):''}${(w.occasions&&w.occasions.length)?' · 🎉 '+esc(occLabels(w.occasions)):''}</div>${w.tnote?'<div class="hist-note">'+esc(w.tnote)+'</div>':''}${(w.tphoto&&photoCache.has(w.tphoto))?'<img class="hist-thumb" loading="lazy" alt="" src="'+photoCache.get(w.tphoto)+'" onclick="event.stopPropagation();showPhoto(\''+esc(w.tphoto)+'\')">':''}</div>
+        <div><div style="font-size:13px">${esc(w.name)} <span style="font-size:11px;color:var(--text-dim)">✏️</span></div><div style="font-size:11px;color:var(--text-muted)">${w.year||''}${w.grape?' · '+esc(w.grape):''}${w.location?' · 📍 '+esc(w.location):''}${w.companions?' · 👥 '+esc(w.companions):''}${w.rating?' · '+'★'.repeat(w.rating):''}${w.meal?' · 🍽 '+esc(w.meal):''}${(w.occasions&&w.occasions.length)?' · 🎉 '+esc(occLabels(w.occasions)):''}</div>${w.tnote?'<div class="hist-note">'+esc(w.tnote)+'</div>':''}${(w.tphoto&&photoCache.has(w.tphoto))?'<img class="hist-thumb" loading="lazy" alt="" src="'+photoCache.get(w.tphoto)+'" onclick="event.stopPropagation();showPhoto(\''+esc(w.tphoto)+'\')">':''}</div>
         <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;text-align:right">${d}<br>${time}</div>
       </div>`;
     });
@@ -17636,6 +17717,7 @@ function editHistory(id) {
   document.getElementById('hist-edit-wine').textContent = w.name + (w.year ? ' · ' + w.year : '');
   document.getElementById('hist-edit-with').value = w.companions || '';
   document.getElementById('hist-edit-meal').value = w.meal || '';
+  rateSet('hist-edit', w.rating || 0);
   document.getElementById('hist-edit-tnote').value = w.tnote || '';
   tasteOpen('hist-edit', w.tphoto || null);
   document.querySelectorAll('#hist-edit-occasions .occ-chip').forEach(c =>
@@ -17647,6 +17729,7 @@ function saveHistoryEdit() {
   if (!w) { closeModal('hist-edit-modal'); return; }
   w.companions = document.getElementById('hist-edit-with').value.trim();
   w.meal = document.getElementById('hist-edit-meal').value.trim().slice(0, 200);
+  w.rating = ratingVal['hist-edit'] || 0;
   w.tnote = document.getElementById('hist-edit-tnote').value.trim().slice(0, 1000);
   const prevPhoto = w.tphoto || null, newPhoto = tasteCommit('hist-edit');
   w.tphoto = newPhoto; w.tcloud = !!newPhoto && (newPhoto === prevPhoto ? !!w.tcloud : photoCloudOn());
