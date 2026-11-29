@@ -611,6 +611,43 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-clear-btn { border-color: var(--danger, #c0392b); color: var(--danger, #e57373); }
 .wine-temp, .ripeness-temp { font-size: 12px; font-weight: 600; color: var(--sparkling); margin: 0 0 8px; }
 .wine-pair { margin: 0 0 8px; }
+.tast-card { cursor: pointer; margin-bottom: 8px; display: flex; flex-direction: column; gap: 3px; }
+.tast-card small, .tast-sub { color: var(--text-muted); font-size: 12px; }
+.tast-sub { display: block; margin-bottom: 8px; }
+.tast-card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.tast-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; }
+.tast-badge.done { color: var(--green); border-color: var(--green); }
+.tast-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.tast-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.07); border: 1px solid var(--border); border-radius: 14px; padding: 4px 6px 4px 10px; font-size: 13px; }
+.tast-chip button { background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 2px 4px; }
+.tast-addrow { display: flex; gap: 8px; margin: 6px 0; }
+.tast-addrow input, .tast-rate input { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; }
+.tast-addrow input { flex: 1; min-width: 0; }
+.tast-addrow .btn-secondary { flex: 0 0 auto; width: auto; padding: 8px 12px; }
+.tast-wine, .tast-rate, .tast-pick-row { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.tast-wine { display: flex; align-items: center; gap: 8px; }
+.tast-wname { flex: 1; min-width: 0; font-size: 14px; }
+.tast-wname small, .tast-pick-row small { display: block; color: var(--text-muted); font-size: 11px; }
+.tast-no { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(212,175,90,.18); color: var(--gold-light, var(--gold)); font-size: 12px; font-weight: 700; margin-right: 8px; flex: 0 0 auto; }
+.tast-wine .tast-no { margin-right: 0; }
+.tast-ctl { display: flex; align-items: center; gap: 3px; }
+.tast-ctl button { background: rgba(255,255,255,.07); border: 1px solid var(--border); color: var(--text); border-radius: 8px; min-width: 28px; height: 28px; font-size: 12px; cursor: pointer; }
+.tast-ctl button:disabled { opacity: .3; cursor: default; }
+.tast-ctl b { min-width: 18px; text-align: center; font-size: 13px; }
+.tast-rate input { width: 100%; margin-top: 6px; }
+.tast-rate .star-select { margin-top: 6px; }
+.tast-pick-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+.tast-progress { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.tast-res { margin-bottom: 8px; }
+.tast-res.best { border-color: var(--gold); }
+.tast-fav { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.tast-bar { height: 8px; background: rgba(255,255,255,.08); border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
+.tast-bar i { display: block; height: 100%; background: var(--gold); border-radius: 4px; }
+.tast-avg { font-size: 12px; color: var(--text-muted); }
+.tast-quote { font-size: 12px; margin-top: 4px; line-height: 1.4; }
+.tast-fin { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 6px 0; cursor: pointer; }
+.tast-fin small { display: block; color: var(--text-muted); font-size: 11px; }
+.tast-fin input { margin-top: 3px; flex: 0 0 auto; }
 .rating-missing { outline: 2px solid var(--red-alert, #d9534f); outline-offset: 4px; border-radius: 10px; }
 .taste-box { margin-top: 8px; }
 .photo-wrap { position: relative; display: inline-block; max-width: 100%; }
@@ -1658,6 +1695,14 @@ input[type="file"] { display: none; }
     </div>
   </div>
 </div>
+<div class="modal-overlay" id="tasting-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 id="tasting-head" data-i18n="tast_title">Weinproben</h2>
+    <div id="tasting-body"></div>
+    <div class="btn-row" id="tasting-foot" style="flex-wrap:wrap;gap:8px;margin-top:14px"></div>
+  </div>
+</div>
 <div id="photo-overlay" onclick="this.classList.remove('show')"><img id="photo-view-img" alt=""></div>
 
 <div id="scan-overlay"><div id="scan-hint"></div><div id="scan-reader"></div><button id="scan-cancel" class="btn-secondary" data-i18n="btn_cancel">Abbrechen</button></div>
@@ -1962,6 +2007,7 @@ input[type="file"] { display: none; }
         <button type="button" class="occ-chip" data-occ="birthday" onclick="this.classList.toggle('active')" data-i18n="occ_birthday">Geburtstag</button>
         <button type="button" class="occ-chip" data-occ="party" onclick="this.classList.toggle('active')" data-i18n="occ_party">Party</button>
         <button type="button" class="occ-chip" data-occ="justbecause" onclick="this.classList.toggle('active')" data-i18n="occ_justbecause">Nur so</button>
+        <button type="button" class="occ-chip" data-occ="tasting" onclick="this.classList.toggle('active')" data-i18n="occ_tasting">Weinprobe</button>
       </div>
     </div>
     <div class="btn-row">
@@ -2013,6 +2059,7 @@ input[type="file"] { display: none; }
         <button type="button" class="occ-chip" data-occ="birthday" onclick="this.classList.toggle('active')" data-i18n="occ_birthday">Geburtstag</button>
         <button type="button" class="occ-chip" data-occ="party" onclick="this.classList.toggle('active')" data-i18n="occ_party">Party</button>
         <button type="button" class="occ-chip" data-occ="justbecause" onclick="this.classList.toggle('active')" data-i18n="occ_justbecause">Nur so</button>
+        <button type="button" class="occ-chip" data-occ="tasting" onclick="this.classList.toggle('active')" data-i18n="occ_tasting">Weinprobe</button>
       </div>
     </div>
     <div class="btn-row">
@@ -2031,6 +2078,7 @@ const SCAN_PROXY_URL = 'https://weinkeller-scan-proxy.scan-proxy.workers.dev';
 const STORE_KEY = 'weinkeller_v2';
 const WISH_KEY  = 'weinkeller_v2_wish';
 const DRUNK_KEY = 'weinkeller_v2_drunk';
+const TASTING_KEY = 'weinkeller_v2_tastings';
 const SETTINGS_KEY = 'weinkeller_v2_settings';
 // ── Daten bereinigen: schützt vor beschädigtem Speicher, Fehlimporten und manipulierten Cloud-Daten ──
 // Alles, was von außen kommt (Speicher, Import, Cloud), läuft durch diese Funktionen. So sind Typen, Zahlenbereiche
@@ -2226,6 +2274,35 @@ function cleanDrunk(arr) {
     date: Number.isFinite(Date.parse(d.date)) ? new Date(Date.parse(d.date)).toISOString() : new Date().toISOString()
   }));
 }
+// Weinproben: Gäste (src 'local' | 'online' für spätere Online-Teilnahme), Weine mit Reihenfolge, Bewertungen je Gast und Wein
+function cleanTastings(arr) {
+  if (!Array.isArray(arr)) return [];
+  const used = new Set();
+  return arr.filter(x => x && typeof x === 'object').slice(0, 300).map(x => {
+    const gUsed = new Set(), wUsed = new Set();
+    const guests = (Array.isArray(x.guests) ? x.guests : []).slice(0, 80).filter(g => g && cleanStr(g.name, 60).trim()).map(g => ({ id: cleanId(g.id, gUsed), name: cleanStr(g.name, 60).trim(), src: g.src === 'online' ? 'online' : 'local' }));
+    const tw = (Array.isArray(x.wines) ? x.wines : []).slice(0, 60).filter(w => w && cleanStr(w.name, 200).trim()).map(w => ({
+      id: cleanId(w.id, wUsed), wineId: ID_RE.test(String(w.wineId || '')) ? String(w.wineId) : null, name: cleanStr(w.name, 200).trim(),
+      year: cleanInt(w.year, 1000, 2200), type: VALID_TYPES.includes(w.type) ? w.type : 'other',
+      grape: cleanStr(w.grape, 120), region: cleanStr(w.region, 120), country: cleanStr(w.country, 120), qty: cleanInt(w.qty, 1, 24) || 1
+    }));
+    const gIds = new Set(guests.map(g => g.id)), wIds = new Set(tw.map(w => w.id)), ratings = {};
+    if (x.ratings && typeof x.ratings === 'object' && !Array.isArray(x.ratings)) Object.keys(x.ratings).forEach(gid => {
+      if (!gIds.has(gid)) return;
+      const rr = x.ratings[gid]; if (!rr || typeof rr !== 'object') return;
+      Object.keys(rr).forEach(wid => { if (!wIds.has(wid)) return; const v = rr[wid], sv = cleanInt(v && v.s, 1, 5) || 0, nv = cleanStr(v && v.n, 300); if (!sv && !nv) return; (ratings[gid] = ratings[gid] || {})[wid] = { s: sv, n: nv }; });
+    });
+    const d = String(x.date || '').slice(0, 10), o = x.online && typeof x.online === 'object' ? x.online : null;
+    return {
+      id: cleanId(x.id, used), title: cleanStr(x.title, 120), date: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : new Date().toISOString().slice(0, 10),
+      place: cleanStr(x.place, 120), theme: cleanStr(x.theme, 120), note: cleanStr(x.note, 1000), status: x.status === 'done' ? 'done' : 'plan',
+      guests, wines: tw, ratings,
+      online: o && cleanStr(o.code, 12) ? { code: cleanStr(o.code, 12), hostToken: cleanStr(o.hostToken, 80), at: cleanStr(o.at, 40) } : null,
+      doneAt: Number.isFinite(Date.parse(x.doneAt)) ? new Date(Date.parse(x.doneAt)).toISOString() : null,
+      created: Number.isFinite(Date.parse(x.created)) ? new Date(Date.parse(x.created)).toISOString() : new Date().toISOString()
+    };
+  });
+}
 function cleanRacks(arr) {
   if (!Array.isArray(arr)) return [];
   const names = new Set(), ids = new Set();
@@ -2280,6 +2357,7 @@ function safeSet(key, value) {
 let wines = cleanWines(safeParse(STORE_KEY, []));
 let wishes = cleanWishes(safeParse(WISH_KEY, []));
 let drunkWines = cleanDrunk(safeParse(DRUNK_KEY, []));
+let tastings = cleanTastings(safeParse(TASTING_KEY, []));
 const DEFAULT_OWNER = "Ocho";
 const STAMP_KEY = 'weinkeller_v2_stamp';
 const SYNCBASE_KEY = 'weinkeller_v2_syncbase';
@@ -2316,7 +2394,7 @@ function touchData() {
 // CLOUD-SYNC (newest wins)
 // ═══════════════════════════════════════
 function collectData() {
-  return { dv: 4, wines, wishes, drunkWines, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '', prefs: collectPrefs() };
+  return { dv: 5, wines, wishes, drunkWines, tastings, gone: settings.gone || {}, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '', prefs: collectPrefs() };
 }
 // Einstellungen, die mit in die Cloud gehen (gerätegebundenes bleibt draußen: Sync-Code und Speicherort, E-Mail, KI-Einwilligung, Gerätekennung)
 const PREF_KEYS = ['lang', 'currency', 'font', 'celeb', 'tempUnit', 'blinkUrgent', 'blinkOver', 'blinkPeak', 'blinkOptimal'];
@@ -2349,16 +2427,19 @@ function persistAll() {
   safeSet(STORE_KEY, JSON.stringify(wines));
   safeSet(WISH_KEY, JSON.stringify(wishes));
   safeSet(DRUNK_KEY, JSON.stringify(drunkWines));
+  safeSet(TASTING_KEY, JSON.stringify(tastings));
   saveSettings();
 }
 // Cloud-Stand übernehmen (ersetzt die lokalen Daten); alles wird vorher bereinigt
 function applyData(d) {
   if (!d || typeof d !== 'object') return;
   wines = cleanWines(d.wines); wishes = cleanWishes(d.wishes); drunkWines = cleanDrunk(d.drunkWines);
+  if (Array.isArray(d.tastings)) tastings = cleanTastings(d.tastings);   // ältere Geräte schicken keine Weinproben mit: dann bleiben die lokalen erhalten
   settings.cellars = cleanCellars(d.cellars);
   settings.racks = cleanRacks(d.racks);
   fixRackCellars();
   settings.owner = cleanStr(d.owner, 60);
+  mergeGone(d.gone); dropAllGone();   // Löschvermerke von allen Geräten beachten, auch wenn ein älteres Gerät den Wein noch mitschickt
   persistAll();
   adoptPrefs(d.prefs);
 }
@@ -2372,14 +2453,40 @@ function mergeData(d) {
   wines = mergeById(wines, cleanWines(d.wines));
   wishes = mergeById(wishes, cleanWishes(d.wishes));
   drunkWines = mergeById(drunkWines, cleanDrunk(d.drunkWines));
+  if (Array.isArray(d.tastings)) tastings = mergeById(tastings, cleanTastings(d.tastings));
   const haveN = new Set(settings.racks.map(r => r.name)), haveI = new Set(settings.racks.map(r => r.id));
   settings.racks = settings.racks.concat(cleanRacks(d.racks).filter(r => !haveN.has(r.name) && !haveI.has(r.id)));
   const haveC = new Set(settings.cellars.map(c => c.id));
   settings.cellars = settings.cellars.concat(cleanCellars(d.cellars).filter(c => !haveC.has(c.id)));
   fixRackCellars();
   if (!settings.owner && d.owner) settings.owner = cleanStr(d.owner, 60);
+  mergeGone(d.gone); dropAllGone();   // gelöscht bleibt gelöscht, auch wenn das andere Gerät den Wein noch hat
   persistAll();
 }
+// ── Löschvermerke ──
+function goneMap(kind) { const g = settings.gone || (settings.gone = {}); return g[kind] || (g[kind] = {}); }
+function markGone(kind, id) {
+  if (!id) return;
+  const m = goneMap(kind), now = Date.now(), lim = now - 180 * 86400000;
+  m[id] = now; Object.keys(m).forEach(k => { if (m[k] < lim) delete m[k]; });
+  saveSettings();
+}
+function cleanGone(o) {
+  const out = {};
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+  ['wines', 'wishes', 'tastings'].forEach(kind => {
+    const m = o[kind]; if (!m || typeof m !== 'object' || Array.isArray(m)) return;
+    Object.keys(m).forEach(id => { const v = Number(m[id]); if (ID_RE.test(id) && Number.isFinite(v) && v > 0) (out[kind] = out[kind] || {})[id] = v; });
+  });
+  return out;
+}
+function mergeGone(remote) {
+  const c = cleanGone(remote), lim = Date.now() - 180 * 86400000;
+  Object.keys(c).forEach(kind => { const m = goneMap(kind); Object.keys(c[kind]).forEach(id => { if (c[kind][id] > lim && !(m[id] >= c[kind][id])) m[id] = c[kind][id]; }); });
+  saveSettings();
+}
+function dropGone(kind, list) { const m = (settings.gone || {})[kind]; return m ? list.filter(x => !m[x.id]) : list; }
+function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wishes', wishes); tastings = dropGone('tastings', tastings); }
 function setStamp(v) { dataStamp = v; safeSet(STAMP_KEY, String(v)); }
 function setSyncBase(v) { syncBase = v; try { localStorage.setItem(SYNCBASE_KEY, String(v)); } catch (e) {} }
 async function cloudCall(op, extra) {
@@ -4307,6 +4414,65 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  tast_btn: "🥂 Weinproben",
+  tast_title: "Weinproben",
+  tast_new: "Neue Weinprobe",
+  tast_untitled: "Weinprobe ohne Titel",
+  tast_empty: "Noch keine Weinprobe. Lege eine an: Weine aus dem Keller wählen, Gäste eintragen und gemeinsam bewerten.",
+  tast_meta: "{w} Weine · {g} Gäste",
+  tast_plan: "Geplant",
+  tast_done: "Abgeschlossen",
+  tast_f_title: "Titel",
+  tast_title_ph: "z. B. Rioja-Abend",
+  tast_f_date: "Datum",
+  tast_f_place: "Ort",
+  tast_f_theme: "Thema / Anlass",
+  tast_f_note: "Notiz",
+  tast_guests: "Gäste",
+  tast_guest_ph: "Name des Gastes",
+  tast_guest_add: "Hinzufügen",
+  tast_me: "Ich",
+  tast_remove: "Entfernen",
+  tast_wines: "Weine in der Reihenfolge der Probe",
+  tast_no_wines: "Noch keine Weine. Füge Weine hinzu.",
+  tast_add_cellar: "+ Wein aus dem Keller",
+  tast_add_hand: "+ Wein von Hand",
+  tast_hand_ph: "Name des Weins",
+  tast_qty: "Flaschen",
+  tast_pick_title: "Wein aus dem Keller wählen",
+  tast_pick_ph: "Suchen …",
+  tast_pick_none: "Keine Weine gefunden.",
+  tast_rate_btn: "Bewertungen eintragen",
+  tast_rate_title: "Bewertungen",
+  tast_rate_for: "Bewertung von",
+  tast_rate_hint: "Tippe auf die Sterne. Ein zweiter Tipp auf dieselbe Zahl löscht die Bewertung.",
+  tast_note_ph: "Notiz (optional)",
+  tast_progress: "{n} von {m} Weinen bewertet",
+  tast_result_btn: "Ergebnis ansehen",
+  tast_result_title: "Ergebnis",
+  tast_fav: "Lieblingswein des Abends",
+  tast_avg: "Ø {a} · {n} Bewertungen",
+  tast_no_ratings: "Noch keine Bewertungen",
+  tast_pdf_sheet: "Probierbogen (PDF)",
+  tast_pdf_result: "Ergebnis (PDF)",
+  tast_pdf_sheet_h: "Probierbogen",
+  tast_pdf_result_h: "Ergebnis der Weinprobe",
+  tast_pdf_rating: "Bewertung",
+  tast_pdf_notes: "Notizen",
+  tast_pdf_guests: "Gäste",
+  tast_finish_btn: "Probe abschließen",
+  tast_finish_title: "Weinprobe abschließen",
+  tast_finish_text: "Die getrunkenen Flaschen kommen in die Historie (Anlass „Weinprobe“, Gäste, Bewertung) und werden aus dem Bestand abgezogen. Wähle, welche Weine das betrifft.",
+  tast_deduct: "{q} Fl. abziehen und in die Historie",
+  tast_not_cellar: "nicht im Keller – wird nur im Protokoll geführt",
+  tast_finish_go: "Abschließen",
+  tast_finished: "Weinprobe abgeschlossen ✓",
+  tast_need_wines: "Füge zuerst mindestens einen Wein hinzu.",
+  tast_delete: "Probe löschen",
+  tast_delete_confirm: "Diese Weinprobe wirklich löschen? Bereits angelegte Historie-Einträge bleiben erhalten.",
+  tast_back: "Zurück",
+  tast_hist_note: "Weinprobe „{t}“ · Ø {a} von {n} Gästen",
+  occ_tasting: "Weinprobe",
   pair_noconsent: "Ohne deine Einwilligung kann die KI nichts vorschlagen.",
   dm_rating: "Bewertung (Pflicht)",
   rating_need: "Bitte zuerst eine Bewertung geben (1–5 Sterne)",
@@ -4808,6 +4974,65 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  tast_btn: "🥂 Tastings",
+  tast_title: "Wine tastings",
+  tast_new: "New tasting",
+  tast_untitled: "Untitled tasting",
+  tast_empty: "No tasting yet. Create one: pick wines from your cellar, add guests and rate together.",
+  tast_meta: "{w} wines · {g} guests",
+  tast_plan: "Planned",
+  tast_done: "Finished",
+  tast_f_title: "Title",
+  tast_title_ph: "e.g. Rioja evening",
+  tast_f_date: "Date",
+  tast_f_place: "Place",
+  tast_f_theme: "Theme / occasion",
+  tast_f_note: "Note",
+  tast_guests: "Guests",
+  tast_guest_ph: "Guest name",
+  tast_guest_add: "Add",
+  tast_me: "Me",
+  tast_remove: "Remove",
+  tast_wines: "Wines in tasting order",
+  tast_no_wines: "No wines yet. Add some wines.",
+  tast_add_cellar: "+ Wine from the cellar",
+  tast_add_hand: "+ Wine by hand",
+  tast_hand_ph: "Wine name",
+  tast_qty: "Bottles",
+  tast_pick_title: "Choose a wine from the cellar",
+  tast_pick_ph: "Search …",
+  tast_pick_none: "No wines found.",
+  tast_rate_btn: "Enter ratings",
+  tast_rate_title: "Ratings",
+  tast_rate_for: "Rating by",
+  tast_rate_hint: "Tap the stars. Tapping the same number again clears the rating.",
+  tast_note_ph: "Note (optional)",
+  tast_progress: "{n} of {m} wines rated",
+  tast_result_btn: "View result",
+  tast_result_title: "Result",
+  tast_fav: "Favourite of the evening",
+  tast_avg: "Avg {a} · {n} ratings",
+  tast_no_ratings: "No ratings yet",
+  tast_pdf_sheet: "Tasting sheet (PDF)",
+  tast_pdf_result: "Result (PDF)",
+  tast_pdf_sheet_h: "Tasting sheet",
+  tast_pdf_result_h: "Tasting result",
+  tast_pdf_rating: "Rating",
+  tast_pdf_notes: "Notes",
+  tast_pdf_guests: "Guests",
+  tast_finish_btn: "Finish tasting",
+  tast_finish_title: "Finish tasting",
+  tast_finish_text: "The bottles drunk go into the history (occasion “Tasting”, guests, rating) and are taken out of your stock. Choose which wines this applies to.",
+  tast_deduct: "Take {q} bt. from stock and add to history",
+  tast_not_cellar: "not in the cellar – kept in the record only",
+  tast_finish_go: "Finish",
+  tast_finished: "Tasting finished ✓",
+  tast_need_wines: "Add at least one wine first.",
+  tast_delete: "Delete tasting",
+  tast_delete_confirm: "Really delete this tasting? History entries already created are kept.",
+  tast_back: "Back",
+  tast_hist_note: "Tasting “{t}” · avg {a} from {n} guests",
+  occ_tasting: "Tasting",
   pair_noconsent: "Without your consent the AI cannot make suggestions.",
   dm_rating: "Rating (required)",
   rating_need: "Please give a rating first (1–5 stars)",
@@ -5309,6 +5534,65 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  tast_btn: "🥂 Catas",
+  tast_title: "Catas de vino",
+  tast_new: "Nueva cata",
+  tast_untitled: "Cata sin título",
+  tast_empty: "Aún no hay ninguna cata. Crea una: elige vinos de la bodega, añade invitados y valorad juntos.",
+  tast_meta: "{w} vinos · {g} invitados",
+  tast_plan: "Planificada",
+  tast_done: "Finalizada",
+  tast_f_title: "Título",
+  tast_title_ph: "p. ej. Velada de Rioja",
+  tast_f_date: "Fecha",
+  tast_f_place: "Lugar",
+  tast_f_theme: "Tema / ocasión",
+  tast_f_note: "Nota",
+  tast_guests: "Invitados",
+  tast_guest_ph: "Nombre del invitado",
+  tast_guest_add: "Añadir",
+  tast_me: "Yo",
+  tast_remove: "Quitar",
+  tast_wines: "Vinos en el orden de la cata",
+  tast_no_wines: "Aún no hay vinos. Añade algunos.",
+  tast_add_cellar: "+ Vino de la bodega",
+  tast_add_hand: "+ Vino a mano",
+  tast_hand_ph: "Nombre del vino",
+  tast_qty: "Botellas",
+  tast_pick_title: "Elegir un vino de la bodega",
+  tast_pick_ph: "Buscar …",
+  tast_pick_none: "No se encontraron vinos.",
+  tast_rate_btn: "Introducir valoraciones",
+  tast_rate_title: "Valoraciones",
+  tast_rate_for: "Valoración de",
+  tast_rate_hint: "Toca las estrellas. Si vuelves a tocar el mismo número, se borra la valoración.",
+  tast_note_ph: "Nota (opcional)",
+  tast_progress: "{n} de {m} vinos valorados",
+  tast_result_btn: "Ver resultado",
+  tast_result_title: "Resultado",
+  tast_fav: "Vino favorito de la velada",
+  tast_avg: "Ø {a} · {n} valoraciones",
+  tast_no_ratings: "Aún no hay valoraciones",
+  tast_pdf_sheet: "Hoja de cata (PDF)",
+  tast_pdf_result: "Resultado (PDF)",
+  tast_pdf_sheet_h: "Hoja de cata",
+  tast_pdf_result_h: "Resultado de la cata",
+  tast_pdf_rating: "Valoración",
+  tast_pdf_notes: "Notas",
+  tast_pdf_guests: "Invitados",
+  tast_finish_btn: "Finalizar cata",
+  tast_finish_title: "Finalizar cata",
+  tast_finish_text: "Las botellas bebidas pasan al historial (ocasión «Cata», invitados, valoración) y se descuentan del stock. Elige a qué vinos afecta.",
+  tast_deduct: "Descontar {q} bot. del stock y pasar al historial",
+  tast_not_cellar: "no está en la bodega – solo consta en el registro",
+  tast_finish_go: "Finalizar",
+  tast_finished: "Cata finalizada ✓",
+  tast_need_wines: "Añade primero al menos un vino.",
+  tast_delete: "Eliminar cata",
+  tast_delete_confirm: "¿Seguro que quieres eliminar esta cata? Las entradas del historial ya creadas se conservan.",
+  tast_back: "Atrás",
+  tast_hist_note: "Cata «{t}» · Ø {a} de {n} invitados",
+  occ_tasting: "Cata",
   pair_noconsent: "Sin tu consentimiento la IA no puede hacer sugerencias.",
   dm_rating: "Valoración (obligatoria)",
   rating_need: "Indica primero una valoración (1–5 estrellas)",
@@ -5810,6 +6094,65 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  tast_btn: "🥂 Provningar",
+  tast_title: "Vinprovningar",
+  tast_new: "Ny provning",
+  tast_untitled: "Provning utan titel",
+  tast_empty: "Ingen provning än. Skapa en: välj viner ur källaren, lägg till gäster och betygsätt tillsammans.",
+  tast_meta: "{w} viner · {g} gäster",
+  tast_plan: "Planerad",
+  tast_done: "Avslutad",
+  tast_f_title: "Titel",
+  tast_title_ph: "t.ex. Rioja-kväll",
+  tast_f_date: "Datum",
+  tast_f_place: "Plats",
+  tast_f_theme: "Tema / tillfälle",
+  tast_f_note: "Anteckning",
+  tast_guests: "Gäster",
+  tast_guest_ph: "Gästens namn",
+  tast_guest_add: "Lägg till",
+  tast_me: "Jag",
+  tast_remove: "Ta bort",
+  tast_wines: "Viner i provningsordning",
+  tast_no_wines: "Inga viner än. Lägg till några.",
+  tast_add_cellar: "+ Vin från källaren",
+  tast_add_hand: "+ Vin manuellt",
+  tast_hand_ph: "Vinets namn",
+  tast_qty: "Flaskor",
+  tast_pick_title: "Välj ett vin från källaren",
+  tast_pick_ph: "Sök …",
+  tast_pick_none: "Inga viner hittades.",
+  tast_rate_btn: "Ange betyg",
+  tast_rate_title: "Betyg",
+  tast_rate_for: "Betyg från",
+  tast_rate_hint: "Tryck på stjärnorna. Trycker du på samma siffra igen tas betyget bort.",
+  tast_note_ph: "Anteckning (valfritt)",
+  tast_progress: "{n} av {m} viner betygsatta",
+  tast_result_btn: "Visa resultat",
+  tast_result_title: "Resultat",
+  tast_fav: "Kvällens favoritvin",
+  tast_avg: "Ø {a} · {n} betyg",
+  tast_no_ratings: "Inga betyg än",
+  tast_pdf_sheet: "Provningsblad (PDF)",
+  tast_pdf_result: "Resultat (PDF)",
+  tast_pdf_sheet_h: "Provningsblad",
+  tast_pdf_result_h: "Provningens resultat",
+  tast_pdf_rating: "Betyg",
+  tast_pdf_notes: "Anteckningar",
+  tast_pdf_guests: "Gäster",
+  tast_finish_btn: "Avsluta provning",
+  tast_finish_title: "Avsluta vinprovning",
+  tast_finish_text: "De druckna flaskorna läggs i historiken (tillfälle ”Vinprovning”, gäster, betyg) och dras av från lagret. Välj vilka viner det gäller.",
+  tast_deduct: "Dra av {q} fl. från lagret och lägg i historiken",
+  tast_not_cellar: "inte i källaren – förs bara i protokollet",
+  tast_finish_go: "Avsluta",
+  tast_finished: "Vinprovning avslutad ✓",
+  tast_need_wines: "Lägg först till minst ett vin.",
+  tast_delete: "Ta bort provning",
+  tast_delete_confirm: "Vill du verkligen ta bort den här provningen? Redan skapade poster i historiken finns kvar.",
+  tast_back: "Tillbaka",
+  tast_hist_note: "Vinprovning ”{t}” · Ø {a} från {n} gäster",
+  occ_tasting: "Vinprovning",
   pair_noconsent: "Utan ditt samtycke kan AI inte ge förslag.",
   dm_rating: "Betyg (obligatoriskt)",
   rating_need: "Ge först ett betyg (1–5 stjärnor)",
@@ -6311,6 +6654,65 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  tast_btn: "🥂 Vinsmagninger",
+  tast_title: "Vinsmagninger",
+  tast_new: "Ny vinsmagning",
+  tast_untitled: "Vinsmagning uden titel",
+  tast_empty: "Ingen vinsmagning endnu. Opret en: vælg vine fra kælderen, tilføj gæster og bedøm sammen.",
+  tast_meta: "{w} vine · {g} gæster",
+  tast_plan: "Planlagt",
+  tast_done: "Afsluttet",
+  tast_f_title: "Titel",
+  tast_title_ph: "f.eks. Rioja-aften",
+  tast_f_date: "Dato",
+  tast_f_place: "Sted",
+  tast_f_theme: "Tema / anledning",
+  tast_f_note: "Note",
+  tast_guests: "Gæster",
+  tast_guest_ph: "Gæstens navn",
+  tast_guest_add: "Tilføj",
+  tast_me: "Mig",
+  tast_remove: "Fjern",
+  tast_wines: "Vine i smagningsrækkefølge",
+  tast_no_wines: "Ingen vine endnu. Tilføj nogle.",
+  tast_add_cellar: "+ Vin fra kælderen",
+  tast_add_hand: "+ Vin manuelt",
+  tast_hand_ph: "Vinens navn",
+  tast_qty: "Flasker",
+  tast_pick_title: "Vælg en vin fra kælderen",
+  tast_pick_ph: "Søg …",
+  tast_pick_none: "Ingen vine fundet.",
+  tast_rate_btn: "Indtast bedømmelser",
+  tast_rate_title: "Bedømmelser",
+  tast_rate_for: "Bedømmelse af",
+  tast_rate_hint: "Tryk på stjernerne. Et nyt tryk på det samme tal fjerner bedømmelsen.",
+  tast_note_ph: "Note (valgfrit)",
+  tast_progress: "{n} af {m} vine bedømt",
+  tast_result_btn: "Se resultat",
+  tast_result_title: "Resultat",
+  tast_fav: "Aftenens yndlingsvin",
+  tast_avg: "Ø {a} · {n} bedømmelser",
+  tast_no_ratings: "Ingen bedømmelser endnu",
+  tast_pdf_sheet: "Smageark (PDF)",
+  tast_pdf_result: "Resultat (PDF)",
+  tast_pdf_sheet_h: "Smageark",
+  tast_pdf_result_h: "Vinsmagningens resultat",
+  tast_pdf_rating: "Bedømmelse",
+  tast_pdf_notes: "Noter",
+  tast_pdf_guests: "Gæster",
+  tast_finish_btn: "Afslut smagning",
+  tast_finish_title: "Afslut vinsmagning",
+  tast_finish_text: "De drukne flasker kommer i historikken (anledning »Vinsmagning«, gæster, bedømmelse) og trækkes fra beholdningen. Vælg, hvilke vine det gælder.",
+  tast_deduct: "Træk {q} fl. fra beholdningen og tilføj til historikken",
+  tast_not_cellar: "ikke i kælderen – føres kun i protokollen",
+  tast_finish_go: "Afslut",
+  tast_finished: "Vinsmagning afsluttet ✓",
+  tast_need_wines: "Tilføj først mindst én vin.",
+  tast_delete: "Slet smagning",
+  tast_delete_confirm: "Vil du virkelig slette denne vinsmagning? Allerede oprettede historikposter bevares.",
+  tast_back: "Tilbage",
+  tast_hist_note: "Vinsmagning »{t}« · Ø {a} fra {n} gæster",
+  occ_tasting: "Vinsmagning",
   pair_noconsent: "Uden dit samtykke kan AI’en ikke give forslag.",
   dm_rating: "Bedømmelse (påkrævet)",
   rating_need: "Giv først en bedømmelse (1–5 stjerner)",
@@ -6812,6 +7214,65 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  tast_btn: "🥂 Viinitastingit",
+  tast_title: "Viinitastingit",
+  tast_new: "Uusi viinitasting",
+  tast_untitled: "Nimetön viinitasting",
+  tast_empty: "Ei vielä viinitastingia. Luo yksi: valitse viinit kellarista, lisää vieraat ja arvioikaa yhdessä.",
+  tast_meta: "{w} viiniä · {g} vierasta",
+  tast_plan: "Suunniteltu",
+  tast_done: "Päättynyt",
+  tast_f_title: "Otsikko",
+  tast_title_ph: "esim. Rioja-ilta",
+  tast_f_date: "Päivämäärä",
+  tast_f_place: "Paikka",
+  tast_f_theme: "Teema / tilaisuus",
+  tast_f_note: "Muistiinpano",
+  tast_guests: "Vieraat",
+  tast_guest_ph: "Vieraan nimi",
+  tast_guest_add: "Lisää",
+  tast_me: "Minä",
+  tast_remove: "Poista",
+  tast_wines: "Viinit maistelujärjestyksessä",
+  tast_no_wines: "Ei vielä viinejä. Lisää muutama.",
+  tast_add_cellar: "+ Viini kellarista",
+  tast_add_hand: "+ Viini käsin",
+  tast_hand_ph: "Viinin nimi",
+  tast_qty: "Pulloja",
+  tast_pick_title: "Valitse viini kellarista",
+  tast_pick_ph: "Hae …",
+  tast_pick_none: "Viinejä ei löytynyt.",
+  tast_rate_btn: "Syötä arviot",
+  tast_rate_title: "Arviot",
+  tast_rate_for: "Arvion antaja",
+  tast_rate_hint: "Napauta tähtiä. Napauttamalla samaa lukua uudelleen arvio poistuu.",
+  tast_note_ph: "Muistiinpano (valinnainen)",
+  tast_progress: "{n} / {m} viiniä arvioitu",
+  tast_result_btn: "Näytä tulos",
+  tast_result_title: "Tulos",
+  tast_fav: "Illan suosikkiviini",
+  tast_avg: "Ø {a} · {n} arviota",
+  tast_no_ratings: "Ei vielä arvioita",
+  tast_pdf_sheet: "Maistelulomake (PDF)",
+  tast_pdf_result: "Tulos (PDF)",
+  tast_pdf_sheet_h: "Maistelulomake",
+  tast_pdf_result_h: "Viinitastingin tulos",
+  tast_pdf_rating: "Arvio",
+  tast_pdf_notes: "Muistiinpanot",
+  tast_pdf_guests: "Vieraat",
+  tast_finish_btn: "Päätä tasting",
+  tast_finish_title: "Päätä viinitasting",
+  tast_finish_text: "Juodut pullot siirtyvät historiaan (tilaisuus ”Viinitasting”, vieraat, arvio) ja vähennetään varastosta. Valitse, mitä viinejä tämä koskee.",
+  tast_deduct: "Vähennä {q} pll. varastosta ja lisää historiaan",
+  tast_not_cellar: "ei kellarissa – kirjataan vain pöytäkirjaan",
+  tast_finish_go: "Päätä",
+  tast_finished: "Viinitasting päättynyt ✓",
+  tast_need_wines: "Lisää ensin vähintään yksi viini.",
+  tast_delete: "Poista tasting",
+  tast_delete_confirm: "Poistetaanko tämä viinitasting varmasti? Jo luodut historiamerkinnät säilyvät.",
+  tast_back: "Takaisin",
+  tast_hist_note: "Viinitasting ”{t}” · Ø {a}, {n} vierasta",
+  occ_tasting: "Viinitasting",
   pair_noconsent: "Ilman suostumustasi tekoäly ei voi tehdä ehdotuksia.",
   dm_rating: "Arvio (pakollinen)",
   rating_need: "Anna ensin arvio (1–5 tähteä)",
@@ -7313,6 +7774,65 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  tast_btn: "🥂 Дегустации",
+  tast_title: "Дегустации вина",
+  tast_new: "Новая дегустация",
+  tast_untitled: "Дегустация без названия",
+  tast_empty: "Дегустаций пока нет. Создайте первую: выберите вина из погреба, добавьте гостей и оценивайте вместе.",
+  tast_meta: "{w} вин · {g} гостей",
+  tast_plan: "Запланирована",
+  tast_done: "Завершена",
+  tast_f_title: "Название",
+  tast_title_ph: "напр. Вечер Риохи",
+  tast_f_date: "Дата",
+  tast_f_place: "Место",
+  tast_f_theme: "Тема / повод",
+  tast_f_note: "Заметка",
+  tast_guests: "Гости",
+  tast_guest_ph: "Имя гостя",
+  tast_guest_add: "Добавить",
+  tast_me: "Я",
+  tast_remove: "Убрать",
+  tast_wines: "Вина в порядке дегустации",
+  tast_no_wines: "Вин пока нет. Добавьте несколько.",
+  tast_add_cellar: "+ Вино из погреба",
+  tast_add_hand: "+ Вино вручную",
+  tast_hand_ph: "Название вина",
+  tast_qty: "Бутылки",
+  tast_pick_title: "Выберите вино из погреба",
+  tast_pick_ph: "Поиск …",
+  tast_pick_none: "Вина не найдены.",
+  tast_rate_btn: "Внести оценки",
+  tast_rate_title: "Оценки",
+  tast_rate_for: "Оценка от",
+  tast_rate_hint: "Нажимайте на звёзды. Повторное нажатие на ту же оценку сбрасывает её.",
+  tast_note_ph: "Заметка (необязательно)",
+  tast_progress: "Оценено вин: {n} из {m}",
+  tast_result_btn: "Показать итог",
+  tast_result_title: "Итог",
+  tast_fav: "Любимое вино вечера",
+  tast_avg: "Ø {a} · оценок: {n}",
+  tast_no_ratings: "Оценок пока нет",
+  tast_pdf_sheet: "Дегустационный лист (PDF)",
+  tast_pdf_result: "Итог (PDF)",
+  tast_pdf_sheet_h: "Дегустационный лист",
+  tast_pdf_result_h: "Итоги дегустации",
+  tast_pdf_rating: "Оценка",
+  tast_pdf_notes: "Заметки",
+  tast_pdf_guests: "Гости",
+  tast_finish_btn: "Завершить дегустацию",
+  tast_finish_title: "Завершить дегустацию",
+  tast_finish_text: "Выпитые бутылки попадут в историю (повод «Дегустация», гости, оценка) и будут списаны со склада. Выберите, каких вин это касается.",
+  tast_deduct: "Списать {q} бут. со склада и добавить в историю",
+  tast_not_cellar: "нет в погребе – только запись в протоколе",
+  tast_finish_go: "Завершить",
+  tast_finished: "Дегустация завершена ✓",
+  tast_need_wines: "Сначала добавьте хотя бы одно вино.",
+  tast_delete: "Удалить дегустацию",
+  tast_delete_confirm: "Действительно удалить эту дегустацию? Уже созданные записи в истории сохранятся.",
+  tast_back: "Назад",
+  tast_hist_note: "Дегустация «{t}» · Ø {a} от гостей: {n}",
+  occ_tasting: "Дегустация",
   pair_noconsent: "Без вашего согласия ИИ не может давать предложения.",
   dm_rating: "Оценка (обязательно)",
   rating_need: "Сначала поставьте оценку (1–5 звёзд)",
@@ -7814,6 +8334,65 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  tast_btn: "🥂 Degustazioni",
+  tast_title: "Degustazioni di vino",
+  tast_new: "Nuova degustazione",
+  tast_untitled: "Degustazione senza titolo",
+  tast_empty: "Ancora nessuna degustazione. Creane una: scegli i vini dalla cantina, aggiungi gli ospiti e valutate insieme.",
+  tast_meta: "{w} vini · {g} ospiti",
+  tast_plan: "Pianificata",
+  tast_done: "Conclusa",
+  tast_f_title: "Titolo",
+  tast_title_ph: "es. Serata Rioja",
+  tast_f_date: "Data",
+  tast_f_place: "Luogo",
+  tast_f_theme: "Tema / occasione",
+  tast_f_note: "Nota",
+  tast_guests: "Ospiti",
+  tast_guest_ph: "Nome dell'ospite",
+  tast_guest_add: "Aggiungi",
+  tast_me: "Io",
+  tast_remove: "Rimuovi",
+  tast_wines: "Vini nell'ordine di degustazione",
+  tast_no_wines: "Ancora nessun vino. Aggiungine qualcuno.",
+  tast_add_cellar: "+ Vino dalla cantina",
+  tast_add_hand: "+ Vino a mano",
+  tast_hand_ph: "Nome del vino",
+  tast_qty: "Bottiglie",
+  tast_pick_title: "Scegli un vino dalla cantina",
+  tast_pick_ph: "Cerca …",
+  tast_pick_none: "Nessun vino trovato.",
+  tast_rate_btn: "Inserisci valutazioni",
+  tast_rate_title: "Valutazioni",
+  tast_rate_for: "Valutazione di",
+  tast_rate_hint: "Tocca le stelle. Toccando di nuovo lo stesso numero la valutazione viene cancellata.",
+  tast_note_ph: "Nota (facoltativa)",
+  tast_progress: "{n} di {m} vini valutati",
+  tast_result_btn: "Vedi risultato",
+  tast_result_title: "Risultato",
+  tast_fav: "Vino preferito della serata",
+  tast_avg: "Ø {a} · {n} valutazioni",
+  tast_no_ratings: "Ancora nessuna valutazione",
+  tast_pdf_sheet: "Scheda di degustazione (PDF)",
+  tast_pdf_result: "Risultato (PDF)",
+  tast_pdf_sheet_h: "Scheda di degustazione",
+  tast_pdf_result_h: "Risultato della degustazione",
+  tast_pdf_rating: "Valutazione",
+  tast_pdf_notes: "Note",
+  tast_pdf_guests: "Ospiti",
+  tast_finish_btn: "Concludi degustazione",
+  tast_finish_title: "Concludi degustazione",
+  tast_finish_text: "Le bottiglie bevute vanno nella cronologia (occasione «Degustazione», ospiti, valutazione) e vengono scalate dalla scorta. Scegli a quali vini si applica.",
+  tast_deduct: "Scala {q} bott. dalla scorta e aggiungi alla cronologia",
+  tast_not_cellar: "non è in cantina – viene registrato solo nel verbale",
+  tast_finish_go: "Concludi",
+  tast_finished: "Degustazione conclusa ✓",
+  tast_need_wines: "Aggiungi prima almeno un vino.",
+  tast_delete: "Elimina degustazione",
+  tast_delete_confirm: "Vuoi davvero eliminare questa degustazione? Le voci della cronologia già create vengono mantenute.",
+  tast_back: "Indietro",
+  tast_hist_note: "Degustazione «{t}» · Ø {a} da {n} ospiti",
+  occ_tasting: "Degustazione",
   pair_noconsent: "Senza il tuo consenso l’IA non può fare suggerimenti.",
   dm_rating: "Valutazione (obbligatoria)",
   rating_need: "Dai prima una valutazione (1–5 stelle)",
@@ -8315,6 +8894,65 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  tast_btn: "🥂 Dégustations",
+  tast_title: "Dégustations",
+  tast_new: "Nouvelle dégustation",
+  tast_untitled: "Dégustation sans titre",
+  tast_empty: "Aucune dégustation pour l'instant. Créez-en une : choisissez des vins de la cave, ajoutez des invités et notez ensemble.",
+  tast_meta: "{w} vins · {g} invités",
+  tast_plan: "Prévue",
+  tast_done: "Terminée",
+  tast_f_title: "Titre",
+  tast_title_ph: "ex. Soirée Rioja",
+  tast_f_date: "Date",
+  tast_f_place: "Lieu",
+  tast_f_theme: "Thème / occasion",
+  tast_f_note: "Remarque",
+  tast_guests: "Invités",
+  tast_guest_ph: "Nom de l'invité",
+  tast_guest_add: "Ajouter",
+  tast_me: "Moi",
+  tast_remove: "Retirer",
+  tast_wines: "Vins dans l'ordre de la dégustation",
+  tast_no_wines: "Aucun vin pour l'instant. Ajoutez-en.",
+  tast_add_cellar: "+ Vin de la cave",
+  tast_add_hand: "+ Vin saisi à la main",
+  tast_hand_ph: "Nom du vin",
+  tast_qty: "Bouteilles",
+  tast_pick_title: "Choisir un vin de la cave",
+  tast_pick_ph: "Rechercher …",
+  tast_pick_none: "Aucun vin trouvé.",
+  tast_rate_btn: "Saisir les notes",
+  tast_rate_title: "Notes",
+  tast_rate_for: "Note de",
+  tast_rate_hint: "Touchez les étoiles. Un second appui sur le même chiffre efface la note.",
+  tast_note_ph: "Remarque (facultatif)",
+  tast_progress: "{n} vins sur {m} notés",
+  tast_result_btn: "Voir le résultat",
+  tast_result_title: "Résultat",
+  tast_fav: "Coup de cœur de la soirée",
+  tast_avg: "Ø {a} · {n} notes",
+  tast_no_ratings: "Aucune note pour l'instant",
+  tast_pdf_sheet: "Fiche de dégustation (PDF)",
+  tast_pdf_result: "Résultat (PDF)",
+  tast_pdf_sheet_h: "Fiche de dégustation",
+  tast_pdf_result_h: "Résultat de la dégustation",
+  tast_pdf_rating: "Note",
+  tast_pdf_notes: "Remarques",
+  tast_pdf_guests: "Invités",
+  tast_finish_btn: "Clôturer la dégustation",
+  tast_finish_title: "Clôturer la dégustation",
+  tast_finish_text: "Les bouteilles bues sont ajoutées à l'historique (occasion « Dégustation », invités, note) et retirées du stock. Choisissez les vins concernés.",
+  tast_deduct: "Retirer {q} bt. du stock et ajouter à l'historique",
+  tast_not_cellar: "pas en cave – conservé uniquement dans le compte rendu",
+  tast_finish_go: "Clôturer",
+  tast_finished: "Dégustation clôturée ✓",
+  tast_need_wines: "Ajoutez d'abord au moins un vin.",
+  tast_delete: "Supprimer la dégustation",
+  tast_delete_confirm: "Vraiment supprimer cette dégustation ? Les entrées d'historique déjà créées sont conservées.",
+  tast_back: "Retour",
+  tast_hist_note: "Dégustation « {t} » · Ø {a} de {n} invités",
+  occ_tasting: "Dégustation",
   pair_noconsent: "Sans votre accord, l’IA ne peut pas faire de suggestions.",
   dm_rating: "Note (obligatoire)",
   rating_need: "Donnez d’abord une note (1 à 5 étoiles)",
@@ -8816,6 +9454,65 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  tast_btn: "🥂 Degustacje",
+  tast_title: "Degustacje",
+  tast_new: "Nowa degustacja",
+  tast_untitled: "Degustacja bez tytułu",
+  tast_empty: "Brak degustacji. Utwórz ją: wybierz wina z piwnicy, dodaj gości i oceniajcie razem.",
+  tast_meta: "{w} win · {g} gości",
+  tast_plan: "Zaplanowana",
+  tast_done: "Zakończona",
+  tast_f_title: "Tytuł",
+  tast_title_ph: "np. Wieczór z Rioją",
+  tast_f_date: "Data",
+  tast_f_place: "Miejsce",
+  tast_f_theme: "Temat / okazja",
+  tast_f_note: "Notatka",
+  tast_guests: "Goście",
+  tast_guest_ph: "Imię gościa",
+  tast_guest_add: "Dodaj",
+  tast_me: "Ja",
+  tast_remove: "Usuń",
+  tast_wines: "Wina w kolejności degustacji",
+  tast_no_wines: "Brak win. Dodaj wina.",
+  tast_add_cellar: "+ Wino z piwnicy",
+  tast_add_hand: "+ Wino ręcznie",
+  tast_hand_ph: "Nazwa wina",
+  tast_qty: "Butelki",
+  tast_pick_title: "Wybierz wino z piwnicy",
+  tast_pick_ph: "Szukaj …",
+  tast_pick_none: "Nie znaleziono win.",
+  tast_rate_btn: "Wpisz oceny",
+  tast_rate_title: "Oceny",
+  tast_rate_for: "Ocena od",
+  tast_rate_hint: "Dotknij gwiazdek. Ponowne dotknięcie tej samej liczby usuwa ocenę.",
+  tast_note_ph: "Notatka (opcjonalnie)",
+  tast_progress: "Oceniono {n} z {m} win",
+  tast_result_btn: "Zobacz wynik",
+  tast_result_title: "Wynik",
+  tast_fav: "Ulubione wino wieczoru",
+  tast_avg: "Ø {a} · {n} ocen",
+  tast_no_ratings: "Brak ocen",
+  tast_pdf_sheet: "Karta degustacyjna (PDF)",
+  tast_pdf_result: "Wynik (PDF)",
+  tast_pdf_sheet_h: "Karta degustacyjna",
+  tast_pdf_result_h: "Wynik degustacji",
+  tast_pdf_rating: "Ocena",
+  tast_pdf_notes: "Notatki",
+  tast_pdf_guests: "Goście",
+  tast_finish_btn: "Zakończ degustację",
+  tast_finish_title: "Zakończ degustację",
+  tast_finish_text: "Wypite butelki trafiają do historii (okazja „Degustacja”, goście, ocena) i są odejmowane od zapasu. Wybierz, których win to dotyczy.",
+  tast_deduct: "Odejmij {q} but. od zapasu i dodaj do historii",
+  tast_not_cellar: "nie ma w piwnicy – tylko w protokole",
+  tast_finish_go: "Zakończ",
+  tast_finished: "Degustacja zakończona ✓",
+  tast_need_wines: "Najpierw dodaj co najmniej jedno wino.",
+  tast_delete: "Usuń degustację",
+  tast_delete_confirm: "Na pewno usunąć tę degustację? Już utworzone wpisy w historii zostaną zachowane.",
+  tast_back: "Wstecz",
+  tast_hist_note: "Degustacja „{t}” · Ø {a} od {n} gości",
+  occ_tasting: "Degustacja",
   pair_noconsent: "Bez Twojej zgody AI nie może przedstawiać propozycji.",
   dm_rating: "Ocena (wymagana)",
   rating_need: "Najpierw wystaw ocenę (1–5 gwiazdek)",
@@ -9317,6 +10014,65 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  tast_btn: "🥂 Borkóstolók",
+  tast_title: "Borkóstolók",
+  tast_new: "Új borkóstoló",
+  tast_untitled: "Cím nélküli borkóstoló",
+  tast_empty: "Még nincs borkóstoló. Hozz létre egyet: válassz borokat a pincéből, add meg a vendégeket, és értékeljetek együtt.",
+  tast_meta: "{w} bor · {g} vendég",
+  tast_plan: "Tervezett",
+  tast_done: "Lezárt",
+  tast_f_title: "Cím",
+  tast_title_ph: "pl. Rioja-est",
+  tast_f_date: "Dátum",
+  tast_f_place: "Hely",
+  tast_f_theme: "Téma / alkalom",
+  tast_f_note: "Megjegyzés",
+  tast_guests: "Vendégek",
+  tast_guest_ph: "A vendég neve",
+  tast_guest_add: "Hozzáadás",
+  tast_me: "Én",
+  tast_remove: "Eltávolítás",
+  tast_wines: "Borok a kóstolás sorrendjében",
+  tast_no_wines: "Még nincs bor. Adj hozzá borokat.",
+  tast_add_cellar: "+ Bor a pincéből",
+  tast_add_hand: "+ Bor kézzel",
+  tast_hand_ph: "A bor neve",
+  tast_qty: "Palackok",
+  tast_pick_title: "Válassz bort a pincéből",
+  tast_pick_ph: "Keresés …",
+  tast_pick_none: "Nem található bor.",
+  tast_rate_btn: "Értékelések rögzítése",
+  tast_rate_title: "Értékelések",
+  tast_rate_for: "Értékelte:",
+  tast_rate_hint: "Koppints a csillagokra. Ugyanarra a számra újra koppintva törlődik az értékelés.",
+  tast_note_ph: "Megjegyzés (opcionális)",
+  tast_progress: "{n} / {m} bor értékelve",
+  tast_result_btn: "Eredmény megtekintése",
+  tast_result_title: "Eredmény",
+  tast_fav: "Az est kedvenc bora",
+  tast_avg: "Ø {a} · {n} értékelés",
+  tast_no_ratings: "Még nincs értékelés",
+  tast_pdf_sheet: "Kóstolólap (PDF)",
+  tast_pdf_result: "Eredmény (PDF)",
+  tast_pdf_sheet_h: "Kóstolólap",
+  tast_pdf_result_h: "A borkóstoló eredménye",
+  tast_pdf_rating: "Értékelés",
+  tast_pdf_notes: "Jegyzetek",
+  tast_pdf_guests: "Vendégek",
+  tast_finish_btn: "Kóstoló lezárása",
+  tast_finish_title: "Borkóstoló lezárása",
+  tast_finish_text: "A megivott palackok bekerülnek a naplóba („Borkóstoló” alkalom, vendégek, értékelés), és levonódnak a készletből. Válaszd ki, mely borokra vonatkozik ez.",
+  tast_deduct: "{q} pal. levonása a készletből és felvétel a naplóba",
+  tast_not_cellar: "nincs a pincében – csak a jegyzőkönyvben szerepel",
+  tast_finish_go: "Lezárás",
+  tast_finished: "Borkóstoló lezárva ✓",
+  tast_need_wines: "Előbb adj hozzá legalább egy bort.",
+  tast_delete: "Kóstoló törlése",
+  tast_delete_confirm: "Biztosan törlöd ezt a borkóstolót? A már létrehozott naplóbejegyzések megmaradnak.",
+  tast_back: "Vissza",
+  tast_hist_note: "Borkóstoló „{t}” · Ø {a}, {n} vendégtől",
+  occ_tasting: "Borkóstoló",
   pair_noconsent: "A hozzájárulásod nélkül az MI nem tud javaslatot tenni.",
   dm_rating: "Értékelés (kötelező)",
   rating_need: "Előbb adj értékelést (1–5 csillag)",
@@ -9818,6 +10574,65 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  tast_btn: "🥂 Degustace",
+  tast_title: "Degustace",
+  tast_new: "Nová degustace",
+  tast_untitled: "Degustace bez názvu",
+  tast_empty: "Zatím žádná degustace. Vytvořte ji: vyberte vína ze sklepa, přidejte hosty a hodnoťte společně.",
+  tast_meta: "{w} vín · {g} hostů",
+  tast_plan: "Plánovaná",
+  tast_done: "Dokončená",
+  tast_f_title: "Název",
+  tast_title_ph: "např. Večer s Riojou",
+  tast_f_date: "Datum",
+  tast_f_place: "Místo",
+  tast_f_theme: "Téma / příležitost",
+  tast_f_note: "Poznámka",
+  tast_guests: "Hosté",
+  tast_guest_ph: "Jméno hosta",
+  tast_guest_add: "Přidat",
+  tast_me: "Já",
+  tast_remove: "Odebrat",
+  tast_wines: "Vína v pořadí degustace",
+  tast_no_wines: "Zatím žádná vína. Přidejte nějaká.",
+  tast_add_cellar: "+ Víno ze sklepa",
+  tast_add_hand: "+ Víno ručně",
+  tast_hand_ph: "Název vína",
+  tast_qty: "Lahve",
+  tast_pick_title: "Vybrat víno ze sklepa",
+  tast_pick_ph: "Hledat …",
+  tast_pick_none: "Žádná vína nenalezena.",
+  tast_rate_btn: "Zadat hodnocení",
+  tast_rate_title: "Hodnocení",
+  tast_rate_for: "Hodnotí",
+  tast_rate_hint: "Klepněte na hvězdičky. Opětovné klepnutí na stejné číslo hodnocení smaže.",
+  tast_note_ph: "Poznámka (volitelné)",
+  tast_progress: "Ohodnoceno {n} z {m} vín",
+  tast_result_btn: "Zobrazit výsledek",
+  tast_result_title: "Výsledek",
+  tast_fav: "Oblíbené víno večera",
+  tast_avg: "Ø {a} · {n} hodnocení",
+  tast_no_ratings: "Zatím žádná hodnocení",
+  tast_pdf_sheet: "Degustační list (PDF)",
+  tast_pdf_result: "Výsledek (PDF)",
+  tast_pdf_sheet_h: "Degustační list",
+  tast_pdf_result_h: "Výsledek degustace",
+  tast_pdf_rating: "Hodnocení",
+  tast_pdf_notes: "Poznámky",
+  tast_pdf_guests: "Hosté",
+  tast_finish_btn: "Ukončit degustaci",
+  tast_finish_title: "Ukončit degustaci",
+  tast_finish_text: "Vypité lahve se zapíší do historie (příležitost „Degustace“, hosté, hodnocení) a odečtou se ze zásoby. Vyberte, kterých vín se to týká.",
+  tast_deduct: "Odečíst {q} lah. ze zásoby a zapsat do historie",
+  tast_not_cellar: "není ve sklepě – vede se jen v záznamu",
+  tast_finish_go: "Ukončit",
+  tast_finished: "Degustace ukončena ✓",
+  tast_need_wines: "Nejprve přidejte alespoň jedno víno.",
+  tast_delete: "Smazat degustaci",
+  tast_delete_confirm: "Opravdu smazat tuto degustaci? Již vytvořené záznamy v historii zůstanou zachovány.",
+  tast_back: "Zpět",
+  tast_hist_note: "Degustace „{t}“ · Ø {a} od {n} hostů",
+  occ_tasting: "Degustace",
   pair_noconsent: "Bez vašeho souhlasu nemůže AI navrhovat.",
   dm_rating: "Hodnocení (povinné)",
   rating_need: "Nejprve zadejte hodnocení (1–5 hvězdiček)",
@@ -10319,6 +11134,65 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  tast_btn: "🥂 Degustácie",
+  tast_title: "Degustácie",
+  tast_new: "Nová degustácia",
+  tast_untitled: "Degustácia bez názvu",
+  tast_empty: "Zatiaľ žiadna degustácia. Vytvorte ju: vyberte vína z pivnice, pridajte hostí a hodnoťte spoločne.",
+  tast_meta: "{w} vín · {g} hostí",
+  tast_plan: "Plánovaná",
+  tast_done: "Dokončená",
+  tast_f_title: "Názov",
+  tast_title_ph: "napr. Večer s Riojou",
+  tast_f_date: "Dátum",
+  tast_f_place: "Miesto",
+  tast_f_theme: "Téma / príležitosť",
+  tast_f_note: "Poznámka",
+  tast_guests: "Hostia",
+  tast_guest_ph: "Meno hosťa",
+  tast_guest_add: "Pridať",
+  tast_me: "Ja",
+  tast_remove: "Odstrániť",
+  tast_wines: "Vína v poradí degustácie",
+  tast_no_wines: "Zatiaľ žiadne vína. Pridajte nejaké.",
+  tast_add_cellar: "+ Víno z pivnice",
+  tast_add_hand: "+ Víno ručne",
+  tast_hand_ph: "Názov vína",
+  tast_qty: "Fľaše",
+  tast_pick_title: "Vybrať víno z pivnice",
+  tast_pick_ph: "Hľadať …",
+  tast_pick_none: "Nenašli sa žiadne vína.",
+  tast_rate_btn: "Zadať hodnotenia",
+  tast_rate_title: "Hodnotenia",
+  tast_rate_for: "Hodnotí",
+  tast_rate_hint: "Klepnite na hviezdičky. Opätovné klepnutie na rovnaké číslo hodnotenie zmaže.",
+  tast_note_ph: "Poznámka (voliteľné)",
+  tast_progress: "Ohodnotených {n} z {m} vín",
+  tast_result_btn: "Zobraziť výsledok",
+  tast_result_title: "Výsledok",
+  tast_fav: "Obľúbené víno večera",
+  tast_avg: "Ø {a} · {n} hodnotení",
+  tast_no_ratings: "Zatiaľ žiadne hodnotenia",
+  tast_pdf_sheet: "Degustačný list (PDF)",
+  tast_pdf_result: "Výsledok (PDF)",
+  tast_pdf_sheet_h: "Degustačný list",
+  tast_pdf_result_h: "Výsledok degustácie",
+  tast_pdf_rating: "Hodnotenie",
+  tast_pdf_notes: "Poznámky",
+  tast_pdf_guests: "Hostia",
+  tast_finish_btn: "Ukončiť degustáciu",
+  tast_finish_title: "Ukončiť degustáciu",
+  tast_finish_text: "Vypité fľaše sa zapíšu do histórie (príležitosť „Degustácia“, hostia, hodnotenie) a odpočítajú sa zo zásoby. Vyberte, ktorých vín sa to týka.",
+  tast_deduct: "Odpočítať {q} fľ. zo zásoby a zapísať do histórie",
+  tast_not_cellar: "nie je v pivnici – vedie sa len v zázname",
+  tast_finish_go: "Ukončiť",
+  tast_finished: "Degustácia ukončená ✓",
+  tast_need_wines: "Najprv pridajte aspoň jedno víno.",
+  tast_delete: "Zmazať degustáciu",
+  tast_delete_confirm: "Naozaj zmazať túto degustáciu? Už vytvorené záznamy v histórii zostanú zachované.",
+  tast_back: "Späť",
+  tast_hist_note: "Degustácia „{t}“ · Ø {a} od {n} hostí",
+  occ_tasting: "Degustácia",
   pair_noconsent: "Bez vášho súhlasu nemôže AI navrhovať.",
   dm_rating: "Hodnotenie (povinné)",
   rating_need: "Najprv zadajte hodnotenie (1–5 hviezdičiek)",
@@ -10820,6 +11694,65 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  tast_btn: "🥂 Degustări",
+  tast_title: "Degustări",
+  tast_new: "Degustare nouă",
+  tast_untitled: "Degustare fără titlu",
+  tast_empty: "Nicio degustare încă. Creeaz-o: alege vinuri din pivniță, adaugă invitați și evaluați împreună.",
+  tast_meta: "{w} vinuri · {g} invitați",
+  tast_plan: "Planificată",
+  tast_done: "Încheiată",
+  tast_f_title: "Titlu",
+  tast_title_ph: "ex. Seară Rioja",
+  tast_f_date: "Data",
+  tast_f_place: "Locul",
+  tast_f_theme: "Tema / ocazia",
+  tast_f_note: "Notă",
+  tast_guests: "Invitați",
+  tast_guest_ph: "Numele invitatului",
+  tast_guest_add: "Adaugă",
+  tast_me: "Eu",
+  tast_remove: "Elimină",
+  tast_wines: "Vinurile în ordinea degustării",
+  tast_no_wines: "Niciun vin încă. Adaugă vinuri.",
+  tast_add_cellar: "+ Vin din pivniță",
+  tast_add_hand: "+ Vin introdus manual",
+  tast_hand_ph: "Numele vinului",
+  tast_qty: "Sticle",
+  tast_pick_title: "Alege un vin din pivniță",
+  tast_pick_ph: "Caută …",
+  tast_pick_none: "Nu s-a găsit niciun vin.",
+  tast_rate_btn: "Introdu evaluările",
+  tast_rate_title: "Evaluări",
+  tast_rate_for: "Evaluare de la",
+  tast_rate_hint: "Atinge stelele. A doua atingere pe același număr șterge evaluarea.",
+  tast_note_ph: "Notă (opțional)",
+  tast_progress: "{n} din {m} vinuri evaluate",
+  tast_result_btn: "Vezi rezultatul",
+  tast_result_title: "Rezultat",
+  tast_fav: "Vinul preferat al serii",
+  tast_avg: "Ø {a} · {n} evaluări",
+  tast_no_ratings: "Nicio evaluare încă",
+  tast_pdf_sheet: "Fișă de degustare (PDF)",
+  tast_pdf_result: "Rezultat (PDF)",
+  tast_pdf_sheet_h: "Fișă de degustare",
+  tast_pdf_result_h: "Rezultatul degustării",
+  tast_pdf_rating: "Evaluare",
+  tast_pdf_notes: "Notițe",
+  tast_pdf_guests: "Invitați",
+  tast_finish_btn: "Încheie degustarea",
+  tast_finish_title: "Încheie degustarea",
+  tast_finish_text: "Sticlele băute intră în istoric (ocazia „Degustare”, invitați, evaluare) și se scad din stoc. Alege la ce vinuri se aplică.",
+  tast_deduct: "Scade {q} st. din stoc și adaugă în istoric",
+  tast_not_cellar: "nu e în pivniță – doar în procesul-verbal",
+  tast_finish_go: "Încheie",
+  tast_finished: "Degustare încheiată ✓",
+  tast_need_wines: "Adaugă mai întâi cel puțin un vin.",
+  tast_delete: "Șterge degustarea",
+  tast_delete_confirm: "Sigur ștergi această degustare? Intrările din istoric deja create rămân păstrate.",
+  tast_back: "Înapoi",
+  tast_hist_note: "Degustare „{t}” · Ø {a} de la {n} invitați",
+  occ_tasting: "Degustare",
   pair_noconsent: "Fără acordul tău, IA nu poate face sugestii.",
   dm_rating: "Evaluare (obligatorie)",
   rating_need: "Acordă mai întâi o evaluare (1–5 stele)",
@@ -11321,6 +12254,65 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  tast_btn: "🥂 Degustacije",
+  tast_title: "Degustacije vina",
+  tast_new: "Nova degustacija",
+  tast_untitled: "Degustacija bez naslova",
+  tast_empty: "Još nema degustacije. Napravi je: odaberi vina iz podruma, upiši goste i zajedno ih ocijenite.",
+  tast_meta: "Vina: {w} · Gosti: {g}",
+  tast_plan: "Planirano",
+  tast_done: "Završeno",
+  tast_f_title: "Naslov",
+  tast_title_ph: "npr. Večer uz Rioju",
+  tast_f_date: "Datum",
+  tast_f_place: "Mjesto",
+  tast_f_theme: "Tema / prigoda",
+  tast_f_note: "Bilješka",
+  tast_guests: "Gosti",
+  tast_guest_ph: "Ime gosta",
+  tast_guest_add: "Dodaj",
+  tast_me: "Ja",
+  tast_remove: "Ukloni",
+  tast_wines: "Vina redoslijedom degustacije",
+  tast_no_wines: "Još nema vina. Dodaj vina.",
+  tast_add_cellar: "+ Vino iz podruma",
+  tast_add_hand: "+ Vino ručno",
+  tast_hand_ph: "Naziv vina",
+  tast_qty: "Boce",
+  tast_pick_title: "Odaberi vino iz podruma",
+  tast_pick_ph: "Traži …",
+  tast_pick_none: "Nije pronađeno nijedno vino.",
+  tast_rate_btn: "Unesi ocjene",
+  tast_rate_title: "Ocjene",
+  tast_rate_for: "Ocjena od",
+  tast_rate_hint: "Dodirni zvjezdice. Ponovni dodir iste ocjene briše ocjenu.",
+  tast_note_ph: "Bilješka (neobavezno)",
+  tast_progress: "Ocijenjeno vina: {n} od {m}",
+  tast_result_btn: "Prikaži rezultat",
+  tast_result_title: "Rezultat",
+  tast_fav: "Favorit večeri",
+  tast_avg: "Ø {a} · ocjena: {n}",
+  tast_no_ratings: "Još nema ocjena",
+  tast_pdf_sheet: "Listić za degustaciju (PDF)",
+  tast_pdf_result: "Rezultat (PDF)",
+  tast_pdf_sheet_h: "Listić za degustaciju",
+  tast_pdf_result_h: "Rezultat degustacije",
+  tast_pdf_rating: "Ocjena",
+  tast_pdf_notes: "Bilješke",
+  tast_pdf_guests: "Gosti",
+  tast_finish_btn: "Završi degustaciju",
+  tast_finish_title: "Završi degustaciju",
+  tast_finish_text: "Popijene boce idu u povijest (prigoda „Degustacija“, gosti, ocjena) i odbijaju se od zaliha. Odaberi na koja se vina to odnosi.",
+  tast_deduct: "Odbij {q} boc. od zaliha i dodaj u povijest",
+  tast_not_cellar: "nije u podrumu – vodi se samo u zapisniku",
+  tast_finish_go: "Završi",
+  tast_finished: "Degustacija završena ✓",
+  tast_need_wines: "Najprije dodaj barem jedno vino.",
+  tast_delete: "Izbriši degustaciju",
+  tast_delete_confirm: "Doista izbrisati ovu degustaciju? Već stvoreni unosi u povijesti ostaju sačuvani.",
+  tast_back: "Natrag",
+  tast_hist_note: "Degustacija „{t}“ · Ø {a} od {n} gostiju",
+  occ_tasting: "Degustacija",
   pair_noconsent: "Bez vašeg pristanka UI ne može davati prijedloge.",
   dm_rating: "Ocjena (obavezna)",
   rating_need: "Prvo dodijelite ocjenu (1–5 zvjezdica)",
@@ -11822,6 +12814,65 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  tast_btn: "🥂 Provas",
+  tast_title: "Provas de vinhos",
+  tast_new: "Nova prova",
+  tast_untitled: "Prova sem título",
+  tast_empty: "Ainda não há provas. Crie uma: escolha vinhos da adega, adicione convidados e avaliem em conjunto.",
+  tast_meta: "{w} vinhos · {g} convidados",
+  tast_plan: "Planeada",
+  tast_done: "Concluída",
+  tast_f_title: "Título",
+  tast_title_ph: "ex.: Noite de Rioja",
+  tast_f_date: "Data",
+  tast_f_place: "Local",
+  tast_f_theme: "Tema / ocasião",
+  tast_f_note: "Nota",
+  tast_guests: "Convidados",
+  tast_guest_ph: "Nome do convidado",
+  tast_guest_add: "Adicionar",
+  tast_me: "Eu",
+  tast_remove: "Remover",
+  tast_wines: "Vinhos pela ordem da prova",
+  tast_no_wines: "Ainda não há vinhos. Adicione vinhos.",
+  tast_add_cellar: "+ Vinho da adega",
+  tast_add_hand: "+ Vinho manualmente",
+  tast_hand_ph: "Nome do vinho",
+  tast_qty: "Garrafas",
+  tast_pick_title: "Escolher um vinho da adega",
+  tast_pick_ph: "Procurar …",
+  tast_pick_none: "Nenhum vinho encontrado.",
+  tast_rate_btn: "Registar avaliações",
+  tast_rate_title: "Avaliações",
+  tast_rate_for: "Avaliação de",
+  tast_rate_hint: "Toque nas estrelas. Tocar outra vez no mesmo número apaga a avaliação.",
+  tast_note_ph: "Nota (opcional)",
+  tast_progress: "{n} de {m} vinhos avaliados",
+  tast_result_btn: "Ver resultado",
+  tast_result_title: "Resultado",
+  tast_fav: "Vinho preferido da noite",
+  tast_avg: "Ø {a} · {n} avaliações",
+  tast_no_ratings: "Ainda não há avaliações",
+  tast_pdf_sheet: "Folha de prova (PDF)",
+  tast_pdf_result: "Resultado (PDF)",
+  tast_pdf_sheet_h: "Folha de prova",
+  tast_pdf_result_h: "Resultado da prova",
+  tast_pdf_rating: "Avaliação",
+  tast_pdf_notes: "Notas",
+  tast_pdf_guests: "Convidados",
+  tast_finish_btn: "Concluir prova",
+  tast_finish_title: "Concluir prova",
+  tast_finish_text: "As garrafas bebidas passam para o histórico (ocasião “Prova”, convidados, avaliação) e são retiradas do stock. Escolha os vinhos a que isto se aplica.",
+  tast_deduct: "Retirar {q} gf. do stock e juntar ao histórico",
+  tast_not_cellar: "não está na adega – fica apenas no registo",
+  tast_finish_go: "Concluir",
+  tast_finished: "Prova concluída ✓",
+  tast_need_wines: "Adicione primeiro pelo menos um vinho.",
+  tast_delete: "Eliminar prova",
+  tast_delete_confirm: "Eliminar mesmo esta prova? As entradas do histórico já criadas são mantidas.",
+  tast_back: "Voltar",
+  tast_hist_note: "Prova “{t}” · Ø {a} de {n} convidados",
+  occ_tasting: "Prova",
   pair_noconsent: "Sem o seu consentimento, a IA não pode fazer sugestões.",
   dm_rating: "Avaliação (obrigatória)",
   rating_need: "Dê primeiro uma avaliação (1–5 estrelas)",
@@ -12323,6 +13374,65 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  tast_btn: "🥂 Vinsmakinger",
+  tast_title: "Vinsmakinger",
+  tast_new: "Ny vinsmaking",
+  tast_untitled: "Vinsmaking uten tittel",
+  tast_empty: "Ingen vinsmaking ennå. Opprett en: velg viner fra kjelleren, legg til gjester og vurder sammen.",
+  tast_meta: "{w} viner · {g} gjester",
+  tast_plan: "Planlagt",
+  tast_done: "Avsluttet",
+  tast_f_title: "Tittel",
+  tast_title_ph: "f.eks. Rioja-kveld",
+  tast_f_date: "Dato",
+  tast_f_place: "Sted",
+  tast_f_theme: "Tema / anledning",
+  tast_f_note: "Notat",
+  tast_guests: "Gjester",
+  tast_guest_ph: "Gjestens navn",
+  tast_guest_add: "Legg til",
+  tast_me: "Meg",
+  tast_remove: "Fjern",
+  tast_wines: "Viner i smakingsrekkefølge",
+  tast_no_wines: "Ingen viner ennå. Legg til viner.",
+  tast_add_cellar: "+ Vin fra kjelleren",
+  tast_add_hand: "+ Vin manuelt",
+  tast_hand_ph: "Vinens navn",
+  tast_qty: "Flasker",
+  tast_pick_title: "Velg en vin fra kjelleren",
+  tast_pick_ph: "Søk …",
+  tast_pick_none: "Ingen viner funnet.",
+  tast_rate_btn: "Legg inn vurderinger",
+  tast_rate_title: "Vurderinger",
+  tast_rate_for: "Vurdering av",
+  tast_rate_hint: "Trykk på stjernene. Trykker du på samme tall igjen, fjernes vurderingen.",
+  tast_note_ph: "Notat (valgfritt)",
+  tast_progress: "{n} av {m} viner vurdert",
+  tast_result_btn: "Se resultat",
+  tast_result_title: "Resultat",
+  tast_fav: "Kveldens favorittvin",
+  tast_avg: "Ø {a} · {n} vurderinger",
+  tast_no_ratings: "Ingen vurderinger ennå",
+  tast_pdf_sheet: "Smakingsark (PDF)",
+  tast_pdf_result: "Resultat (PDF)",
+  tast_pdf_sheet_h: "Smakingsark",
+  tast_pdf_result_h: "Resultat av vinsmakingen",
+  tast_pdf_rating: "Vurdering",
+  tast_pdf_notes: "Notater",
+  tast_pdf_guests: "Gjester",
+  tast_finish_btn: "Avslutt smakingen",
+  tast_finish_title: "Avslutt vinsmaking",
+  tast_finish_text: "Flaskene som er drukket, havner i historikken (anledning «Vinsmaking», gjester, vurdering) og trekkes fra beholdningen. Velg hvilke viner dette gjelder.",
+  tast_deduct: "Trekk {q} fl. fra beholdningen og legg til i historikken",
+  tast_not_cellar: "ikke i kjelleren – føres bare i protokollen",
+  tast_finish_go: "Avslutt",
+  tast_finished: "Vinsmaking avsluttet ✓",
+  tast_need_wines: "Legg først til minst én vin.",
+  tast_delete: "Slett smakingen",
+  tast_delete_confirm: "Vil du virkelig slette denne vinsmakingen? Historikkoppføringer som allerede er opprettet, beholdes.",
+  tast_back: "Tilbake",
+  tast_hist_note: "Vinsmaking «{t}» · Ø {a} fra {n} gjester",
+  occ_tasting: "Vinsmaking",
   pair_noconsent: "Uten ditt samtykke kan KI ikke gi forslag.",
   dm_rating: "Vurdering (påkrevd)",
   rating_need: "Gi først en vurdering (1–5 stjerner)",
@@ -12824,6 +13934,65 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  tast_btn: "🥂 Wijnproeverijen",
+  tast_title: "Wijnproeverijen",
+  tast_new: "Nieuwe wijnproeverij",
+  tast_untitled: "Wijnproeverij zonder titel",
+  tast_empty: "Nog geen wijnproeverij. Maak er een: kies wijnen uit je kelder, voeg gasten toe en beoordeel samen.",
+  tast_meta: "{w} wijnen · {g} gasten",
+  tast_plan: "Gepland",
+  tast_done: "Afgerond",
+  tast_f_title: "Titel",
+  tast_title_ph: "bijv. Rioja-avond",
+  tast_f_date: "Datum",
+  tast_f_place: "Plaats",
+  tast_f_theme: "Thema / gelegenheid",
+  tast_f_note: "Notitie",
+  tast_guests: "Gasten",
+  tast_guest_ph: "Naam van de gast",
+  tast_guest_add: "Toevoegen",
+  tast_me: "Ik",
+  tast_remove: "Verwijderen",
+  tast_wines: "Wijnen in volgorde van de proeverij",
+  tast_no_wines: "Nog geen wijnen. Voeg wijnen toe.",
+  tast_add_cellar: "+ Wijn uit de kelder",
+  tast_add_hand: "+ Wijn handmatig",
+  tast_hand_ph: "Naam van de wijn",
+  tast_qty: "Flessen",
+  tast_pick_title: "Kies een wijn uit de kelder",
+  tast_pick_ph: "Zoeken …",
+  tast_pick_none: "Geen wijnen gevonden.",
+  tast_rate_btn: "Beoordelingen invoeren",
+  tast_rate_title: "Beoordelingen",
+  tast_rate_for: "Beoordeling van",
+  tast_rate_hint: "Tik op de sterren. Nogmaals op hetzelfde getal tikken wist de beoordeling.",
+  tast_note_ph: "Notitie (optioneel)",
+  tast_progress: "{n} van {m} wijnen beoordeeld",
+  tast_result_btn: "Resultaat bekijken",
+  tast_result_title: "Resultaat",
+  tast_fav: "Favoriet van de avond",
+  tast_avg: "Ø {a} · {n} beoordelingen",
+  tast_no_ratings: "Nog geen beoordelingen",
+  tast_pdf_sheet: "Proefformulier (PDF)",
+  tast_pdf_result: "Resultaat (PDF)",
+  tast_pdf_sheet_h: "Proefformulier",
+  tast_pdf_result_h: "Resultaat van de wijnproeverij",
+  tast_pdf_rating: "Beoordeling",
+  tast_pdf_notes: "Notities",
+  tast_pdf_guests: "Gasten",
+  tast_finish_btn: "Proeverij afronden",
+  tast_finish_title: "Wijnproeverij afronden",
+  tast_finish_text: "De gedronken flessen komen in de geschiedenis (gelegenheid „Wijnproeverij”, gasten, beoordeling) en worden van de voorraad afgetrokken. Kies voor welke wijnen dit geldt.",
+  tast_deduct: "{q} fl. van de voorraad aftrekken en aan de geschiedenis toevoegen",
+  tast_not_cellar: "niet in de kelder – wordt alleen in het verslag bijgehouden",
+  tast_finish_go: "Afronden",
+  tast_finished: "Wijnproeverij afgerond ✓",
+  tast_need_wines: "Voeg eerst minstens één wijn toe.",
+  tast_delete: "Proeverij verwijderen",
+  tast_delete_confirm: "Deze wijnproeverij echt verwijderen? Reeds aangemaakte geschiedenisitems blijven behouden.",
+  tast_back: "Terug",
+  tast_hist_note: "Wijnproeverij „{t}” · Ø {a} van {n} gasten",
+  occ_tasting: "Wijnproeverij",
   pair_noconsent: "Zonder jouw toestemming kan de AI geen suggesties doen.",
   dm_rating: "Beoordeling (verplicht)",
   rating_need: "Geef eerst een beoordeling (1–5 sterren)",
@@ -13325,6 +14494,65 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  tast_btn: "🥂 Γευσιγνωσίες",
+  tast_title: "Γευσιγνωσίες κρασιού",
+  tast_new: "Νέα γευσιγνωσία",
+  tast_untitled: "Γευσιγνωσία χωρίς τίτλο",
+  tast_empty: "Δεν υπάρχει ακόμη γευσιγνωσία. Δημιουργήστε μία: επιλέξτε κρασιά από το κελάρι, προσθέστε καλεσμένους και βαθμολογήστε μαζί.",
+  tast_meta: "{w} κρασιά · {g} καλεσμένοι",
+  tast_plan: "Προγραμματισμένη",
+  tast_done: "Ολοκληρωμένη",
+  tast_f_title: "Τίτλος",
+  tast_title_ph: "π.χ. Βραδιά Rioja",
+  tast_f_date: "Ημερομηνία",
+  tast_f_place: "Τόπος",
+  tast_f_theme: "Θέμα / περίσταση",
+  tast_f_note: "Σημείωση",
+  tast_guests: "Καλεσμένοι",
+  tast_guest_ph: "Όνομα καλεσμένου",
+  tast_guest_add: "Προσθήκη",
+  tast_me: "Εγώ",
+  tast_remove: "Αφαίρεση",
+  tast_wines: "Κρασιά με τη σειρά της γευσιγνωσίας",
+  tast_no_wines: "Δεν υπάρχουν ακόμη κρασιά. Προσθέστε κρασιά.",
+  tast_add_cellar: "+ Κρασί από το κελάρι",
+  tast_add_hand: "+ Κρασί χειροκίνητα",
+  tast_hand_ph: "Όνομα κρασιού",
+  tast_qty: "Φιάλες",
+  tast_pick_title: "Επιλογή κρασιού από το κελάρι",
+  tast_pick_ph: "Αναζήτηση …",
+  tast_pick_none: "Δεν βρέθηκαν κρασιά.",
+  tast_rate_btn: "Καταχώριση βαθμολογιών",
+  tast_rate_title: "Βαθμολογίες",
+  tast_rate_for: "Βαθμολογία από",
+  tast_rate_hint: "Πατήστε τα αστέρια. Ένα δεύτερο πάτημα στον ίδιο αριθμό διαγράφει τη βαθμολογία.",
+  tast_note_ph: "Σημείωση (προαιρετικά)",
+  tast_progress: "{n} από {m} κρασιά βαθμολογήθηκαν",
+  tast_result_btn: "Προβολή αποτελέσματος",
+  tast_result_title: "Αποτέλεσμα",
+  tast_fav: "Αγαπημένο κρασί της βραδιάς",
+  tast_avg: "Ø {a} · {n} βαθμολογίες",
+  tast_no_ratings: "Καμία βαθμολογία ακόμη",
+  tast_pdf_sheet: "Φύλλο γευσιγνωσίας (PDF)",
+  tast_pdf_result: "Αποτέλεσμα (PDF)",
+  tast_pdf_sheet_h: "Φύλλο γευσιγνωσίας",
+  tast_pdf_result_h: "Αποτέλεσμα της γευσιγνωσίας",
+  tast_pdf_rating: "Βαθμολογία",
+  tast_pdf_notes: "Σημειώσεις",
+  tast_pdf_guests: "Καλεσμένοι",
+  tast_finish_btn: "Ολοκλήρωση γευσιγνωσίας",
+  tast_finish_title: "Ολοκλήρωση γευσιγνωσίας",
+  tast_finish_text: "Οι φιάλες που ήπιατε μπαίνουν στο ιστορικό (περίσταση «Γευσιγνωσία», καλεσμένοι, βαθμολογία) και αφαιρούνται από το απόθεμα. Επιλέξτε σε ποια κρασιά αφορά.",
+  tast_deduct: "Αφαίρεση {q} φιαλ. από το απόθεμα και προσθήκη στο ιστορικό",
+  tast_not_cellar: "δεν είναι στο κελάρι – καταγράφεται μόνο στο πρακτικό",
+  tast_finish_go: "Ολοκλήρωση",
+  tast_finished: "Η γευσιγνωσία ολοκληρώθηκε ✓",
+  tast_need_wines: "Προσθέστε πρώτα τουλάχιστον ένα κρασί.",
+  tast_delete: "Διαγραφή γευσιγνωσίας",
+  tast_delete_confirm: "Να διαγραφεί πράγματι αυτή η γευσιγνωσία; Οι εγγραφές ιστορικού που έχουν ήδη δημιουργηθεί διατηρούνται.",
+  tast_back: "Πίσω",
+  tast_hist_note: "Γευσιγνωσία «{t}» · Ø {a} από {n} καλεσμένους",
+  occ_tasting: "Γευσιγνωσία",
   pair_noconsent: "Χωρίς τη συγκατάθεσή σας, η AI δεν μπορεί να κάνει προτάσεις.",
   dm_rating: "Βαθμολογία (υποχρεωτική)",
   rating_need: "Δώστε πρώτα μια βαθμολογία (1–5 αστέρια)",
@@ -13826,6 +15054,65 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  tast_btn: "🥂 Дегустації",
+  tast_title: "Дегустації вин",
+  tast_new: "Нова дегустація",
+  tast_untitled: "Дегустація без назви",
+  tast_empty: "Дегустацій ще немає. Створіть першу: оберіть вина з погреба, додайте гостей і оцінюйте разом.",
+  tast_meta: "Вин: {w} · Гостей: {g}",
+  tast_plan: "Заплановано",
+  tast_done: "Завершено",
+  tast_f_title: "Назва",
+  tast_title_ph: "напр. Вечір Ріохи",
+  tast_f_date: "Дата",
+  tast_f_place: "Місце",
+  tast_f_theme: "Тема / нагода",
+  tast_f_note: "Нотатка",
+  tast_guests: "Гості",
+  tast_guest_ph: "Ім’я гостя",
+  tast_guest_add: "Додати",
+  tast_me: "Я",
+  tast_remove: "Прибрати",
+  tast_wines: "Вина в порядку дегустації",
+  tast_no_wines: "Вин ще немає. Додайте вина.",
+  tast_add_cellar: "+ Вино з погреба",
+  tast_add_hand: "+ Вино вручну",
+  tast_hand_ph: "Назва вина",
+  tast_qty: "Пляшки",
+  tast_pick_title: "Оберіть вино з погреба",
+  tast_pick_ph: "Пошук …",
+  tast_pick_none: "Вин не знайдено.",
+  tast_rate_btn: "Внести оцінки",
+  tast_rate_title: "Оцінки",
+  tast_rate_for: "Оцінка від",
+  tast_rate_hint: "Торкніться зірок. Повторний дотик до того самого числа скасовує оцінку.",
+  tast_note_ph: "Нотатка (необов’язково)",
+  tast_progress: "Оцінено вин: {n} з {m}",
+  tast_result_btn: "Переглянути результат",
+  tast_result_title: "Результат",
+  tast_fav: "Улюблене вино вечора",
+  tast_avg: "Ø {a} · оцінок: {n}",
+  tast_no_ratings: "Оцінок ще немає",
+  tast_pdf_sheet: "Аркуш дегустації (PDF)",
+  tast_pdf_result: "Результат (PDF)",
+  tast_pdf_sheet_h: "Аркуш дегустації",
+  tast_pdf_result_h: "Результат дегустації",
+  tast_pdf_rating: "Оцінка",
+  tast_pdf_notes: "Нотатки",
+  tast_pdf_guests: "Гості",
+  tast_finish_btn: "Завершити дегустацію",
+  tast_finish_title: "Завершити дегустацію",
+  tast_finish_text: "Випиті пляшки потрапляють в історію (нагода «Дегустація», гості, оцінка) і списуються із запасу. Оберіть, яких вин це стосується.",
+  tast_deduct: "Списати {q} пл. із запасу та додати в історію",
+  tast_not_cellar: "немає в погребі – лише в протоколі",
+  tast_finish_go: "Завершити",
+  tast_finished: "Дегустацію завершено ✓",
+  tast_need_wines: "Спочатку додайте принаймні одне вино.",
+  tast_delete: "Видалити дегустацію",
+  tast_delete_confirm: "Справді видалити цю дегустацію? Уже створені записи в історії залишаться.",
+  tast_back: "Назад",
+  tast_hist_note: "Дегустація «{t}» · Ø {a} від {n} гостей",
+  occ_tasting: "Дегустація",
   pair_noconsent: "Без вашої згоди ШІ не може пропонувати.",
   dm_rating: "Оцінка (обов’язково)",
   rating_need: "Спершу поставте оцінку (1–5 зірок)",
@@ -14327,6 +15614,65 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  tast_btn: "🥂 試飲会",
+  tast_title: "試飲会",
+  tast_new: "新しい試飲会",
+  tast_untitled: "無題の試飲会",
+  tast_empty: "試飲会はまだありません。作成しましょう：セラーからワインを選び、ゲストを追加して、みんなで評価します。",
+  tast_meta: "{w}本のワイン · ゲスト{g}人",
+  tast_plan: "予定",
+  tast_done: "完了",
+  tast_f_title: "タイトル",
+  tast_title_ph: "例：リオハの夕べ",
+  tast_f_date: "日付",
+  tast_f_place: "場所",
+  tast_f_theme: "テーマ / シーン",
+  tast_f_note: "メモ",
+  tast_guests: "ゲスト",
+  tast_guest_ph: "ゲストの名前",
+  tast_guest_add: "追加",
+  tast_me: "自分",
+  tast_remove: "削除",
+  tast_wines: "試飲するワイン（順番）",
+  tast_no_wines: "ワインがまだありません。ワインを追加してください。",
+  tast_add_cellar: "+ セラーからワインを追加",
+  tast_add_hand: "+ ワインを手入力",
+  tast_hand_ph: "ワイン名",
+  tast_qty: "本数",
+  tast_pick_title: "セラーからワインを選ぶ",
+  tast_pick_ph: "検索…",
+  tast_pick_none: "ワインが見つかりません。",
+  tast_rate_btn: "評価を入力",
+  tast_rate_title: "評価",
+  tast_rate_for: "評価者",
+  tast_rate_hint: "星をタップしてください。同じ数をもう一度タップすると評価が消えます。",
+  tast_note_ph: "メモ（任意）",
+  tast_progress: "{m}本中{n}本を評価済み",
+  tast_result_btn: "結果を見る",
+  tast_result_title: "結果",
+  tast_fav: "今夜のお気に入り",
+  tast_avg: "Ø {a} · 評価{n}件",
+  tast_no_ratings: "評価はまだありません",
+  tast_pdf_sheet: "テイスティングシート（PDF）",
+  tast_pdf_result: "結果（PDF）",
+  tast_pdf_sheet_h: "テイスティングシート",
+  tast_pdf_result_h: "試飲会の結果",
+  tast_pdf_rating: "評価",
+  tast_pdf_notes: "メモ",
+  tast_pdf_guests: "ゲスト",
+  tast_finish_btn: "試飲会を完了",
+  tast_finish_title: "試飲会を完了",
+  tast_finish_text: "飲んだボトルは履歴（シーン「試飲会」、ゲスト、評価）に記録され、在庫から差し引かれます。対象にするワインを選んでください。",
+  tast_deduct: "{q}本を在庫から差し引き、履歴に追加",
+  tast_not_cellar: "セラーにありません – 記録のみに残ります",
+  tast_finish_go: "完了",
+  tast_finished: "試飲会を完了しました ✓",
+  tast_need_wines: "まずワインを1本以上追加してください。",
+  tast_delete: "試飲会を削除",
+  tast_delete_confirm: "この試飲会を本当に削除しますか？すでに作成された履歴の記録は残ります。",
+  tast_back: "戻る",
+  tast_hist_note: "試飲会「{t}」 · ゲスト{n}人の平均 Ø {a}",
+  occ_tasting: "試飲会",
   pair_noconsent: "同意がないと、AIは提案できません。",
   dm_rating: "評価（必須）",
   rating_need: "先に評価をつけてください（星1〜5）",
@@ -14828,6 +16174,65 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  tast_btn: "🥂 와인 시음회",
+  tast_title: "와인 시음회",
+  tast_new: "새 시음회",
+  tast_untitled: "제목 없는 시음회",
+  tast_empty: "아직 시음회가 없어요. 하나 만들어 보세요: 셀러에서 와인을 고르고, 게스트를 추가하고, 함께 평가해 보세요.",
+  tast_meta: "와인 {w}병 · 게스트 {g}명",
+  tast_plan: "예정",
+  tast_done: "완료",
+  tast_f_title: "제목",
+  tast_title_ph: "예: 리오하의 밤",
+  tast_f_date: "날짜",
+  tast_f_place: "장소",
+  tast_f_theme: "주제 / 계기",
+  tast_f_note: "메모",
+  tast_guests: "게스트",
+  tast_guest_ph: "게스트 이름",
+  tast_guest_add: "추가",
+  tast_me: "나",
+  tast_remove: "삭제",
+  tast_wines: "시음 순서대로 정렬한 와인",
+  tast_no_wines: "아직 와인이 없어요. 와인을 추가해 주세요.",
+  tast_add_cellar: "+ 셀러에서 와인 추가",
+  tast_add_hand: "+ 와인 직접 입력",
+  tast_hand_ph: "와인 이름",
+  tast_qty: "병",
+  tast_pick_title: "셀러에서 와인 선택",
+  tast_pick_ph: "검색 …",
+  tast_pick_none: "와인을 찾지 못했어요.",
+  tast_rate_btn: "평점 입력",
+  tast_rate_title: "평점",
+  tast_rate_for: "평가자",
+  tast_rate_hint: "별을 탭하세요. 같은 숫자를 다시 탭하면 평점이 지워져요.",
+  tast_note_ph: "메모(선택)",
+  tast_progress: "와인 {m}개 중 {n}개 평가함",
+  tast_result_btn: "결과 보기",
+  tast_result_title: "결과",
+  tast_fav: "오늘 저녁의 최애 와인",
+  tast_avg: "Ø {a} · 평가 {n}건",
+  tast_no_ratings: "아직 평가가 없어요",
+  tast_pdf_sheet: "시음 시트(PDF)",
+  tast_pdf_result: "결과(PDF)",
+  tast_pdf_sheet_h: "시음 시트",
+  tast_pdf_result_h: "시음회 결과",
+  tast_pdf_rating: "평점",
+  tast_pdf_notes: "메모",
+  tast_pdf_guests: "게스트",
+  tast_finish_btn: "시음회 마무리",
+  tast_finish_title: "시음회 마무리",
+  tast_finish_text: "마신 병은 기록(계기 “시음회”, 게스트, 평점)에 저장되고 재고에서 차감돼요. 해당하는 와인을 선택하세요.",
+  tast_deduct: "{q}병을 재고에서 차감하고 기록에 추가",
+  tast_not_cellar: "셀러에 없음 – 기록에만 남아요",
+  tast_finish_go: "마무리",
+  tast_finished: "시음회를 마무리했어요 ✓",
+  tast_need_wines: "먼저 와인을 하나 이상 추가하세요.",
+  tast_delete: "시음회 삭제",
+  tast_delete_confirm: "이 시음회를 정말 삭제할까요? 이미 만들어진 기록 항목은 그대로 남아요.",
+  tast_back: "뒤로",
+  tast_hist_note: "시음회 “{t}” · 게스트 {n}명 평균 Ø {a}",
+  occ_tasting: "시음회",
   pair_noconsent: "동의하지 않으면 AI가 추천할 수 없어요.",
   dm_rating: "평점(필수)",
   rating_need: "먼저 평점을 남겨 주세요(별 1~5개)",
@@ -15329,6 +16734,65 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  tast_btn: "🥂 品酒会",
+  tast_title: "品酒会",
+  tast_new: "新建品酒会",
+  tast_untitled: "未命名品酒会",
+  tast_empty: "还没有品酒会。创建一场吧：从酒窖中挑选葡萄酒，添加客人，一起评分。",
+  tast_meta: "{w}款酒 · {g}位客人",
+  tast_plan: "计划中",
+  tast_done: "已完成",
+  tast_f_title: "标题",
+  tast_title_ph: "例如：里奥哈之夜",
+  tast_f_date: "日期",
+  tast_f_place: "地点",
+  tast_f_theme: "主题 / 场合",
+  tast_f_note: "备注",
+  tast_guests: "客人",
+  tast_guest_ph: "客人姓名",
+  tast_guest_add: "添加",
+  tast_me: "我",
+  tast_remove: "移除",
+  tast_wines: "按品鉴顺序排列的葡萄酒",
+  tast_no_wines: "还没有葡萄酒。请添加葡萄酒。",
+  tast_add_cellar: "+ 从酒窖添加葡萄酒",
+  tast_add_hand: "+ 手动添加葡萄酒",
+  tast_hand_ph: "葡萄酒名称",
+  tast_qty: "瓶数",
+  tast_pick_title: "从酒窖中选择葡萄酒",
+  tast_pick_ph: "搜索 …",
+  tast_pick_none: "未找到葡萄酒。",
+  tast_rate_btn: "录入评分",
+  tast_rate_title: "评分",
+  tast_rate_for: "评分人",
+  tast_rate_hint: "点按星星即可评分。再次点按相同的数字会清除评分。",
+  tast_note_ph: "备注（可选）",
+  tast_progress: "已评 {n}/{m} 款酒",
+  tast_result_btn: "查看结果",
+  tast_result_title: "结果",
+  tast_fav: "今晚最爱",
+  tast_avg: "Ø {a} · {n}个评分",
+  tast_no_ratings: "暂无评分",
+  tast_pdf_sheet: "品鉴表（PDF）",
+  tast_pdf_result: "结果（PDF）",
+  tast_pdf_sheet_h: "品鉴表",
+  tast_pdf_result_h: "品酒会结果",
+  tast_pdf_rating: "评分",
+  tast_pdf_notes: "备注",
+  tast_pdf_guests: "客人",
+  tast_finish_btn: "结束品酒会",
+  tast_finish_title: "结束品酒会",
+  tast_finish_text: "已喝掉的酒瓶将记入历史（场合“品酒会”、客人、评分），并从库存中扣除。请选择涉及的葡萄酒。",
+  tast_deduct: "从库存扣除{q}瓶并记入历史",
+  tast_not_cellar: "不在酒窖中 – 仅记录在案",
+  tast_finish_go: "结束",
+  tast_finished: "品酒会已结束 ✓",
+  tast_need_wines: "请先至少添加一款葡萄酒。",
+  tast_delete: "删除品酒会",
+  tast_delete_confirm: "确定要删除这场品酒会吗？已创建的历史记录会保留。",
+  tast_back: "返回",
+  tast_hist_note: "品酒会“{t}” · {n}位客人平均 Ø {a}",
+  occ_tasting: "品酒会",
   pair_noconsent: "未经您同意，AI 无法提供建议。",
   dm_rating: "评分（必填）",
   rating_need: "请先评分（1–5 星）",
@@ -15830,6 +17294,65 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  tast_btn: "🥂 वाइन टेस्टिंग",
+  tast_title: "वाइन टेस्टिंग",
+  tast_new: "नई वाइन टेस्टिंग",
+  tast_untitled: "बिना शीर्षक की टेस्टिंग",
+  tast_empty: "अभी कोई वाइन टेस्टिंग नहीं है। एक बनाइए: सेलर से वाइन चुनें, मेहमान जोड़ें और साथ मिलकर रेटिंग दें।",
+  tast_meta: "{w} वाइन · {g} मेहमान",
+  tast_plan: "नियोजित",
+  tast_done: "पूर्ण",
+  tast_f_title: "शीर्षक",
+  tast_title_ph: "जैसे रियोहा की शाम",
+  tast_f_date: "तारीख़",
+  tast_f_place: "स्थान",
+  tast_f_theme: "थीम / अवसर",
+  tast_f_note: "नोट",
+  tast_guests: "मेहमान",
+  tast_guest_ph: "मेहमान का नाम",
+  tast_guest_add: "जोड़ें",
+  tast_me: "मैं",
+  tast_remove: "हटाएँ",
+  tast_wines: "टेस्टिंग के क्रम में वाइन",
+  tast_no_wines: "अभी कोई वाइन नहीं है। वाइन जोड़ें।",
+  tast_add_cellar: "+ सेलर से वाइन",
+  tast_add_hand: "+ हाथ से वाइन जोड़ें",
+  tast_hand_ph: "वाइन का नाम",
+  tast_qty: "बोतलें",
+  tast_pick_title: "सेलर से वाइन चुनें",
+  tast_pick_ph: "खोजें …",
+  tast_pick_none: "कोई वाइन नहीं मिली।",
+  tast_rate_btn: "रेटिंग दर्ज करें",
+  tast_rate_title: "रेटिंग",
+  tast_rate_for: "रेटिंग देने वाले",
+  tast_rate_hint: "सितारों पर टैप करें। उसी संख्या पर दोबारा टैप करने से रेटिंग हट जाती है।",
+  tast_note_ph: "नोट (वैकल्पिक)",
+  tast_progress: "{m} में से {n} वाइन को रेटिंग मिली",
+  tast_result_btn: "नतीजा देखें",
+  tast_result_title: "नतीजा",
+  tast_fav: "शाम की पसंदीदा वाइन",
+  tast_avg: "Ø {a} · {n} रेटिंग",
+  tast_no_ratings: "अभी कोई रेटिंग नहीं",
+  tast_pdf_sheet: "टेस्टिंग शीट (PDF)",
+  tast_pdf_result: "नतीजा (PDF)",
+  tast_pdf_sheet_h: "टेस्टिंग शीट",
+  tast_pdf_result_h: "वाइन टेस्टिंग का नतीजा",
+  tast_pdf_rating: "रेटिंग",
+  tast_pdf_notes: "नोट",
+  tast_pdf_guests: "मेहमान",
+  tast_finish_btn: "टेस्टिंग पूरी करें",
+  tast_finish_title: "वाइन टेस्टिंग पूरी करें",
+  tast_finish_text: "पी गई बोतलें इतिहास में दर्ज होंगी (अवसर “वाइन टेस्टिंग”, मेहमान, रेटिंग) और स्टॉक से घटा दी जाएँगी। चुनें कि यह किन वाइन पर लागू हो।",
+  tast_deduct: "स्टॉक से {q} बोतल घटाएँ और इतिहास में जोड़ें",
+  tast_not_cellar: "सेलर में नहीं – केवल रिकॉर्ड में रहेगी",
+  tast_finish_go: "पूरी करें",
+  tast_finished: "वाइन टेस्टिंग पूरी हुई ✓",
+  tast_need_wines: "पहले कम से कम एक वाइन जोड़ें।",
+  tast_delete: "टेस्टिंग हटाएँ",
+  tast_delete_confirm: "क्या आप सच में यह वाइन टेस्टिंग हटाना चाहते हैं? पहले से बनी इतिहास की प्रविष्टियाँ बनी रहेंगी।",
+  tast_back: "वापस",
+  tast_hist_note: "वाइन टेस्टिंग “{t}” · {n} मेहमानों से औसत Ø {a}",
+  occ_tasting: "वाइन टेस्टिंग",
   pair_noconsent: "आपकी सहमति के बिना AI सुझाव नहीं दे सकता।",
   dm_rating: "रेटिंग (अनिवार्य)",
   rating_need: "कृपया पहले रेटिंग दें (1–5 सितारे)",
@@ -16528,6 +18051,276 @@ async function tonightAsk() {
   }
   if (go) go.disabled = false;
 }
+// ── Weinproben (lokal; Online-Teilnahme ist im Datenmodell vorbereitet: guests[].src, tasting.online, tastMergeRatings) ──
+var tastView = { mode: 'list', id: null, guest: null, pickQ: '' }, tastSaveTimer = null;
+function saveTastings() { safeSet(TASTING_KEY, JSON.stringify(tastings)); touchData(); }
+function tastSaveSoon() { clearTimeout(tastSaveTimer); tastSaveTimer = setTimeout(saveTastings, 400); }
+function tastById(id) { return tastings.find(x => x.id === id); }
+function tastNewId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function tastToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function tastDateStr(x) { const p = String(x.date || '').split('-'); const d = new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); return Number.isFinite(d.getTime()) ? d.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }
+function tastTitleOf(x) { return x.title || t('tast_untitled'); }
+// Bewertung eines Gastes für einen Wein: { s: 1..5 | 0, n: Notiz }
+function tastRating(x, gid, wid) { return ((x.ratings || {})[gid] || {})[wid] || { s: 0, n: '' }; }
+// Durchschnitt, Anzahl und Notizen je Wein
+function tastStats(x, w) {
+  let sum = 0, n = 0; const notes = [];
+  x.guests.forEach(g => { const r = tastRating(x, g.id, w.id); if (r.s) { sum += r.s; n++; } if (r.n) notes.push({ guest: g.name, n: r.n }); });
+  return { avg: n ? sum / n : 0, n, notes };
+}
+const tastAvgStr = (a) => (Math.round(a * 10) / 10).toLocaleString(dateLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// Fremde (z. B. spätere Online-)Bewertungen einmischen: ein Gast pro ID, vorhandene Bewertungen desselben Gastes werden je Wein überschrieben
+function tastMergeRatings(x, incoming) {
+  (incoming || []).forEach(g => {
+    if (!g || !g.id) return;
+    let guest = x.guests.find(q => q.id === g.id);
+    if (!guest) { guest = { id: cleanId(g.id), name: cleanStr(g.name, 60).trim() || '?', src: 'online' }; x.guests.push(guest); }
+    Object.keys(g.ratings || {}).forEach(wid => { if (!x.wines.some(w => w.id === wid)) return; const v = g.ratings[wid]; (x.ratings[guest.id] = x.ratings[guest.id] || {})[wid] = { s: cleanInt(v && v.s, 1, 5) || 0, n: cleanStr(v && v.n, 300) }; });
+  });
+}
+function openTastings() {
+  tastView = { mode: 'list', id: null, guest: null, pickQ: '' };
+  renderTasting();
+  document.getElementById('tasting-modal').classList.add('show');
+}
+function tastCreate() {
+  const host = (settings.owner || '').trim() || t('tast_me');
+  const x = { id: tastNewId('t'), title: '', date: tastToday(), place: '', theme: '', note: '', status: 'plan', guests: [{ id: tastNewId('g'), name: host, src: 'local' }], wines: [], ratings: {}, online: null, doneAt: null, created: new Date().toISOString() };
+  tastings.unshift(x); saveTastings();
+  tastView = { mode: 'edit', id: x.id, guest: null, pickQ: '' };
+  renderTasting();
+}
+function tastOpen(id) { const x = tastById(id); if (!x) return; tastView = { mode: x.status === 'done' ? 'result' : 'edit', id, guest: null, pickQ: '' }; renderTasting(); }
+function tastGo(mode) {
+  const x = tastById(tastView.id);
+  if (mode === 'rate' && x && !x.wines.length) { showToast(t('tast_need_wines')); return; }
+  if (mode === 'rate' && x && !tastView.guest) tastView.guest = (x.guests[0] || {}).id || null;
+  tastView.mode = mode; renderTasting();
+}
+// Zurück: aus Unteransichten zur Planung; aus der Planung zur Liste (leere, nie ausgefüllte Entwürfe verschwinden dabei)
+function tastBack() {
+  const x = tastById(tastView.id);
+  if (tastView.mode === 'edit' || (tastView.mode === 'result' && x && x.status === 'done') || !x) {
+    if (x && x.status === 'plan' && !x.title && !x.wines.length && !x.theme && !x.place && x.guests.length <= 1 && !Object.keys(x.ratings).length) { tastings = tastings.filter(q => q.id !== x.id); saveTastings(); }
+    tastView = { mode: 'list', id: null, guest: null, pickQ: '' };
+  } else tastView.mode = x && x.status === 'done' ? 'result' : 'edit';
+  renderTasting();
+}
+function tastSet(key, v) { const x = tastById(tastView.id); if (!x) return; x[key] = key === 'date' ? String(v).slice(0, 10) : cleanStr(v, key === 'note' ? 1000 : 120); tastSaveSoon(); }
+function tastGuestAdd() {
+  const x = tastById(tastView.id), inp = document.getElementById('tast-guest-in');
+  const name = cleanStr(inp && inp.value, 60).trim();
+  if (!x || !name) return;
+  if (x.guests.length >= 80) return;
+  x.guests.push({ id: tastNewId('g'), name, src: 'local' }); saveTastings(); renderTasting();
+  const again = document.getElementById('tast-guest-in'); if (again) again.focus();
+}
+function tastGuestDel(gid) {
+  const x = tastById(tastView.id); if (!x) return;
+  x.guests = x.guests.filter(g => g.id !== gid); delete x.ratings[gid];
+  if (tastView.guest === gid) tastView.guest = null;
+  saveTastings(); renderTasting();
+}
+function tastAddWine(entry) { const x = tastById(tastView.id); if (!x || x.wines.length >= 60) return; x.wines.push(Object.assign({ id: tastNewId('w'), wineId: null, year: null, type: 'other', grape: '', region: '', country: '', qty: 1 }, entry)); saveTastings(); }
+function tastAddCellar(wineId) {
+  const w = wines.find(q => q.id === wineId); if (!w) return;
+  tastAddWine({ wineId: w.id, name: w.name, year: w.year || null, type: w.type || 'other', grape: w.grape || '', region: w.region || '', country: w.country || '', qty: 1 });
+  tastView.mode = 'edit'; renderTasting();
+}
+function tastAddHand() {
+  const inp = document.getElementById('tast-hand-in'), name = cleanStr(inp && inp.value, 200).trim();
+  if (!name) return;
+  tastAddWine({ name }); renderTasting();
+  const again = document.getElementById('tast-hand-in'); if (again) again.focus();
+}
+function tastQty(wid, d) { const x = tastById(tastView.id); const w = x && x.wines.find(q => q.id === wid); if (!w) return; w.qty = Math.min(24, Math.max(1, (w.qty || 1) + d)); saveTastings(); renderTasting(); }
+function tastMove(wid, d) { const x = tastById(tastView.id); if (!x) return; const i = x.wines.findIndex(q => q.id === wid), j = i + d; if (i < 0 || j < 0 || j >= x.wines.length) return; const [w] = x.wines.splice(i, 1); x.wines.splice(j, 0, w); saveTastings(); renderTasting(); }
+function tastWineDel(wid) {
+  const x = tastById(tastView.id); if (!x) return;
+  x.wines = x.wines.filter(w => w.id !== wid);
+  Object.keys(x.ratings).forEach(g => { delete x.ratings[g][wid]; });
+  saveTastings(); renderTasting();
+}
+function tastDelete() {
+  const x = tastById(tastView.id); if (!x || !confirm(t('tast_delete_confirm'))) return;
+  tastings = tastings.filter(q => q.id !== x.id); markGone('tastings', x.id); saveTastings();
+  tastView = { mode: 'list', id: null, guest: null, pickQ: '' }; renderTasting();
+}
+function tastGuestSel(gid) { tastView.guest = gid; renderTasting(); }
+function tastStarsHtml(v) { let h = ''; for (let i = 1; i <= 5; i++) h += '<button type="button" class="star-btn' + (i <= v ? ' active' : '') + '" onclick="TASTRATE(' + i + ')">★</button>'; return h; }
+function tastRate(wid, n) {
+  const x = tastById(tastView.id), gid = tastView.guest; if (!x || !gid) return;
+  const cur = tastRating(x, gid, wid), s = cur.s === n ? 0 : n;
+  if (!s && !cur.n) { if (x.ratings[gid]) delete x.ratings[gid][wid]; } else (x.ratings[gid] = x.ratings[gid] || {})[wid] = { s, n: cur.n };
+  saveTastings();
+  const row = document.getElementById('tr-' + wid);
+  if (row) row.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('active', i < s));
+  tastProgressUpdate();
+}
+function tastNote(wid, v) {
+  const x = tastById(tastView.id), gid = tastView.guest; if (!x || !gid) return;
+  const cur = tastRating(x, gid, wid), n = cleanStr(v, 300);
+  if (!cur.s && !n) { if (x.ratings[gid]) delete x.ratings[gid][wid]; } else (x.ratings[gid] = x.ratings[gid] || {})[wid] = { s: cur.s, n };
+  tastSaveSoon(); tastProgressUpdate();
+}
+function tastProgressUpdate() {
+  const x = tastById(tastView.id), el = document.getElementById('tast-progress'); if (!x || !el) return;
+  el.textContent = t('tast_progress', { n: x.wines.filter(w => tastRating(x, tastView.guest, w.id).s).length, m: x.wines.length });
+}
+function tastPickRender() {
+  const q = String(tastView.pickQ || '').toLowerCase(), x = tastById(tastView.id), box = document.getElementById('tast-pick-list'); if (!box || !x) return;
+  const have = new Set(x.wines.map(w => w.wineId).filter(Boolean));
+  const list = wines.filter(w => !have.has(w.id) && (!q || (w.name + ' ' + (w.year || '') + ' ' + (w.grape || '') + ' ' + (w.region || '') + ' ' + (w.country || '')).toLowerCase().includes(q)))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), dateLocale())).slice(0, 80);
+  box.innerHTML = list.length ? list.map(w => '<div class="tast-pick-row" onclick="tastAddCellar(\'' + w.id + '\')"><div>' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '<small>' + esc([w.grape, w.region].filter(Boolean).join(' · ')) + '</small></div><span>' + (w.count || 1) + '×</span></div>').join('') : '<div class="lvl-empty">' + esc(t('tast_pick_none')) + '</div>';
+}
+function tastPickSearch(v) { tastView.pickQ = v; tastPickRender(); }
+// Abschluss: getrunkene Flaschen aus dem Bestand in die Historie
+function tastFinishDo() {
+  const x = tastById(tastView.id); if (!x) return;
+  const when = new Date(x.date + 'T20:00:00'), iso = (Number.isFinite(when.getTime()) ? when : new Date()).toISOString();
+  const names = x.guests.map(g => g.name).join(', ');
+  x.wines.forEach(e => {
+    const cb = document.getElementById('tf-' + e.id);
+    if (!cb || !cb.checked) return;
+    const w = wines.find(q => q.id === e.wineId); if (!w) return;
+    const st = tastStats(x, e);
+    const rating = st.n ? Math.min(5, Math.max(1, Math.round(st.avg))) : (w.rating || 0);
+    const take = Math.min(e.qty || 1, w.count || 1);
+    for (let i = 0; i < take; i++) {
+      drunkWines.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 7), name: w.name, year: w.year || null, type: w.type || 'other', region: w.region || '', country: w.country || '', grape: w.grape || '', location: formatLocation(w), price: w.price || 0, rating, companions: names, meal: '', tnote: t('tast_hist_note', { t: tastTitleOf(x), a: st.n ? tastAvgStr(st.avg) : '–', n: st.n }), tphoto: null, tcloud: false, occasions: ['tasting'], date: iso });
+    }
+    if ((w.count || 1) <= take) { wines = wines.filter(q => q.id !== w.id); markGone('wines', w.id); }
+    else { w.count = (w.count || 1) - take; if ((w.placements || []).length > w.count) setPlacements(w, validPlacements(w)); }
+  });
+  x.status = 'done'; x.doneAt = new Date().toISOString();
+  save(); saveDrunk(); saveTastings();
+  tastView.mode = 'result'; renderTasting();
+  showToast(t('tast_finished'));
+  try { rerenderActive(); } catch (e) {}
+}
+function renderTasting() {
+  const x = tastById(tastView.id), body = document.getElementById('tasting-body'), foot = document.getElementById('tasting-foot'), head = document.getElementById('tasting-head');
+  if (!body || !foot || !head) return;
+  const btn = (cls, fn, key, extra) => '<button class="' + cls + '" onclick="' + fn + '"' + (extra || '') + '>' + esc(t(key)) + '</button>';
+  let h = '', f = '';
+  if (tastView.mode === 'list' || !x) {
+    head.textContent = t('tast_title');
+    const list = tastings.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.created).localeCompare(String(a.created)));
+    h = list.length ? list.map(q => '<div class="stats-card tast-card" onclick="tastOpen(\'' + q.id + '\')"><div class="tast-card-top"><b>' + esc(tastTitleOf(q)) + '</b><span class="tast-badge ' + q.status + '">' + esc(t(q.status === 'done' ? 'tast_done' : 'tast_plan')) + '</span></div><small>' + esc(tastDateStr(q)) + (q.place ? ' · ' + esc(q.place) : '') + '</small><small>' + esc(t('tast_meta', { w: q.wines.length, g: q.guests.length })) + '</small></div>').join('') : '<div class="lvl-empty">' + esc(t('tast_empty')) + '</div>';
+    f = btn('btn-secondary', "closeModal('tasting-modal')", 'qr_close') + btn('btn-primary', 'tastCreate()', 'tast_new');
+  } else if (tastView.mode === 'pick') {
+    head.textContent = t('tast_pick_title');
+    h = '<div class="form-group"><input id="tast-pick-q" type="text" autocomplete="off" placeholder="' + esc(t('tast_pick_ph')) + '" value="' + esc(tastView.pickQ || '') + '" oninput="tastPickSearch(this.value)"></div><div id="tast-pick-list"></div>';
+    f = btn('btn-secondary', 'tastBack()', 'tast_back');
+  } else if (tastView.mode === 'edit') {
+    head.textContent = tastTitleOf(x);
+    const fld = (key, label, ph, type) => '<div class="form-group"><label>' + esc(t(label)) + '</label><input type="' + (type || 'text') + '" maxlength="120" autocomplete="off" value="' + esc(x[key]) + '"' + (ph ? ' placeholder="' + esc(t(ph)) + '"' : '') + ' oninput="tastSet(\'' + key + '\', this.value)"></div>';
+    h = fld('title', 'tast_f_title', 'tast_title_ph') + '<div class="form-row">' + fld('date', 'tast_f_date', '', 'date') + fld('place', 'tast_f_place') + '</div>' + fld('theme', 'tast_f_theme') +
+      '<div class="form-group"><label>' + esc(t('tast_f_note')) + '</label><textarea maxlength="1000" oninput="tastSet(\'note\', this.value)">' + esc(x.note) + '</textarea></div>' +
+      '<div class="stats-title" style="margin-top:6px">' + esc(t('tast_guests')) + ' (' + x.guests.length + ')</div><div class="tast-chips">' + x.guests.map(g => '<span class="tast-chip">' + esc(g.name) + (g.src === 'online' ? ' 🌐' : '') + '<button type="button" aria-label="' + esc(t('tast_remove')) + '" onclick="tastGuestDel(\'' + g.id + '\')">✕</button></span>').join('') + '</div>' +
+      '<div class="tast-addrow"><input id="tast-guest-in" type="text" maxlength="60" autocomplete="off" placeholder="' + esc(t('tast_guest_ph')) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();tastGuestAdd()}">' + btn('btn-secondary', 'tastGuestAdd()', 'tast_guest_add') + '</div>' +
+      '<div class="stats-title" style="margin-top:14px">' + esc(t('tast_wines')) + ' (' + x.wines.length + ')</div>' +
+      (x.wines.length ? x.wines.map((w, i) => '<div class="tast-wine"><span class="tast-no">' + (i + 1) + '</span><div class="tast-wname">' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '<small>' + esc([w.grape, w.region].filter(Boolean).join(' · ')) + '</small></div><div class="tast-ctl"><button type="button" aria-label="−" onclick="tastQty(\'' + w.id + '\',-1)">−</button><b title="' + esc(t('tast_qty')) + '">' + (w.qty || 1) + '</b><button type="button" aria-label="+" onclick="tastQty(\'' + w.id + '\',1)">+</button><button type="button" aria-label="▲" onclick="tastMove(\'' + w.id + '\',-1)"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" aria-label="▼" onclick="tastMove(\'' + w.id + '\',1)"' + (i === x.wines.length - 1 ? ' disabled' : '') + '>▼</button><button type="button" aria-label="' + esc(t('tast_remove')) + '" onclick="tastWineDel(\'' + w.id + '\')">✕</button></div></div>').join('') : '<div class="lvl-empty">' + esc(t('tast_no_wines')) + '</div>') +
+      '<div class="tast-addrow" style="margin-top:8px">' + btn('btn-secondary', "tastGo('pick')", 'tast_add_cellar') + '</div>' +
+      '<div class="tast-addrow"><input id="tast-hand-in" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(t('tast_hand_ph')) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();tastAddHand()}">' + btn('btn-secondary', 'tastAddHand()', 'tast_add_hand') + '</div>';
+    f = btn('btn-secondary', 'tastBack()', 'tast_back') + btn('btn-secondary', "tastPdf('sheet')", 'tast_pdf_sheet') + btn('btn-primary', "tastGo('rate')", 'tast_rate_btn', ' style="flex-basis:100%"') + btn('btn-secondary', 'tastDelete()', 'tast_delete', ' style="flex-basis:100%;color:var(--red-text)"');
+  } else if (tastView.mode === 'rate') {
+    head.textContent = t('tast_rate_title');
+    const gid = tastView.guest || (x.guests[0] || {}).id;
+    h = '<div class="stats-title" style="margin-bottom:6px">' + esc(t('tast_rate_for')) + '</div><div class="tast-chips">' + x.guests.map(g => '<button type="button" class="filter-chip' + (g.id === gid ? ' active' : '') + '" onclick="tastGuestSel(\'' + g.id + '\')">' + esc(g.name) + '</button>').join('') + '</div>' +
+      '<div class="qr-hint" style="margin:8px 0">' + esc(t('tast_rate_hint')) + '</div><div id="tast-progress" class="tast-progress"></div>' +
+      x.wines.map((w, i) => { const r = tastRating(x, gid, w.id); return '<div class="tast-rate" id="tr-' + w.id + '"><div class="tast-wname"><span class="tast-no">' + (i + 1) + '</span>' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '<small>' + esc([w.grape, w.region].filter(Boolean).join(' · ')) + '</small></div><div class="star-select">' + tastStarsHtml(r.s).replace(/TASTRATE\((\d)\)/g, (m, n) => "tastRate('" + w.id + "'," + n + ')') + '</div><input type="text" maxlength="300" autocomplete="off" placeholder="' + esc(t('tast_note_ph')) + '" value="' + esc(r.n) + '" oninput="tastNote(\'' + w.id + '\', this.value)"></div>'; }).join('');
+    f = btn('btn-secondary', 'tastBack()', 'tast_back') + btn('btn-primary', "tastGo('result')", 'tast_result_btn');
+  } else if (tastView.mode === 'result') {
+    head.textContent = t('tast_result_title') + ' · ' + tastTitleOf(x);
+    const rows = x.wines.map(w => ({ w, st: tastStats(x, w) })).sort((a, b) => b.st.avg - a.st.avg || b.st.n - a.st.n);
+    const best = rows.length && rows[0].st.n ? rows[0].w.id : null;
+    h = '<small class="tast-sub">' + esc(tastDateStr(x)) + (x.place ? ' · ' + esc(x.place) : '') + (x.theme ? ' · ' + esc(x.theme) : '') + '</small>' + rows.map(({ w, st }, i) =>
+      '<div class="stats-card tast-res' + (w.id === best ? ' best' : '') + '">' + (w.id === best ? '<div class="tast-fav">🏆 ' + esc(t('tast_fav')) + '</div>' : '') + '<div class="tast-wname"><span class="tast-no">' + (i + 1) + '</span>' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '</div>' +
+      (st.n ? '<div class="tast-bar"><i style="width:' + Math.round(st.avg / 5 * 100) + '%"></i></div><div class="tast-avg">' + '★'.repeat(Math.round(st.avg)) + '☆'.repeat(5 - Math.round(st.avg)) + ' ' + esc(t('tast_avg', { a: tastAvgStr(st.avg), n: st.n })) + '</div>' : '<div class="tast-avg">' + esc(t('tast_no_ratings')) + '</div>') +
+      st.notes.map(n => '<div class="tast-quote"><b>' + esc(n.guest) + ':</b> ' + esc(n.n) + '</div>').join('') + '</div>').join('');
+    f = btn('btn-secondary', 'tastBack()', 'tast_back') + btn('btn-secondary', "tastPdf('result')", 'tast_pdf_result') +
+      (x.status === 'plan' ? btn('btn-secondary', "tastGo('rate')", 'tast_rate_title') + btn('btn-primary', "tastGo('finish')", 'tast_finish_btn') : '');
+  } else if (tastView.mode === 'finish') {
+    head.textContent = t('tast_finish_title');
+    h = '<div class="qr-hint" style="margin-bottom:10px">' + esc(t('tast_finish_text')) + '</div>' + x.wines.map(e => {
+      const w = wines.find(q => q.id === e.wineId), q = Math.min(e.qty || 1, w ? (w.count || 1) : 0);
+      return '<label class="tast-fin"><input type="checkbox" id="tf-' + e.id + '"' + (w ? ' checked' : ' disabled') + '><span><b>' + esc(e.name) + (e.year ? ' · ' + e.year : '') + '</b><small>' + esc(w ? t('tast_deduct', { q }) : t('tast_not_cellar')) + '</small></span></label>';
+    }).join('');
+    f = btn('btn-secondary', 'tastBack()', 'tast_back') + btn('btn-primary', 'tastFinishDo()', 'tast_finish_go');
+  }
+  body.innerHTML = h; foot.innerHTML = f;
+  if (tastView.mode === 'pick') tastPickRender();
+  if (tastView.mode === 'rate') tastProgressUpdate();
+}
+// ── PDF: Probierbogen (zum Ausdrucken) und Ergebnis ──
+async function buildTastingPages(x, mode) {
+  const W = 1240, H = 1754, M = 90;
+  const FB = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif', FH = '"Playfair Display", Georgia, serif';
+  try { await Promise.all(['400 22px ' + FB, '700 24px ' + FB, '700 60px ' + FH].map(f => document.fonts.load(f))); } catch (e) {}
+  const GOLD = '#b9972f', INK = '#1d1710', MUTE = '#6b6258', LINE = '#e4ddd0';
+  const mkPage = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; return { c, g }; };
+  const font = (g, w, px, fam) => { g.font = w + ' ' + px + 'px ' + (fam || FB); };
+  const fit = (g, text, maxW) => { text = String(text == null ? '' : text); if (g.measureText(text).width <= maxW) return text; while (text.length > 1 && g.measureText(text + '…').width > maxW) text = text.slice(0, -1); return text + '…'; };
+  const wrap = (g, text, maxW) => { const tk = String(text).split(' ').map((w, i, a) => (i < a.length - 1 ? w + ' ' : w)); const lines = []; let line = ''; tk.forEach(s => { if (line && g.measureText(line + s).width > maxW) { lines.push(line.trimEnd()); line = s; } else line += s; }); if (line) lines.push(line.trimEnd()); return lines; };
+  const txt = (g, s, px, py, color, align) => { g.fillStyle = color; g.textAlign = align || 'left'; g.fillText(s, px, py); };
+  const detail = (w) => [w.grape, w.region, w.country].filter(Boolean).join(' · ');
+  const rows = mode === 'result' ? x.wines.map(w => ({ w, st: tastStats(x, w) })).sort((a, b) => b.st.avg - a.st.avg || b.st.n - a.st.n) : x.wines.map(w => ({ w, st: null }));
+  const pages = []; let cur = null, y = 0;
+  const header = (first) => {
+    const p = mkPage(); pages.push(p); const g = p.g;
+    if (first) {
+      font(g, 700, 54, FH); txt(g, fit(g, tastTitleOf(x), W - 2 * M), M, M + 56, INK);
+      font(g, 400, 30, FH); txt(g, t(mode === 'result' ? 'tast_pdf_result_h' : 'tast_pdf_sheet_h'), M, M + 100, GOLD);
+      font(g, 400, 24); txt(g, fit(g, [tastDateStr(x), x.place, x.theme].filter(Boolean).join(' · '), W - 2 * M), M, M + 138, MUTE);
+      let yy = M + 176;
+      if (mode === 'sheet' && x.guests.length) { font(g, 700, 22); txt(g, t('tast_pdf_guests') + ':', M, yy, INK); font(g, 400, 22); wrap(g, x.guests.map(q => q.name).join(', '), W - 2 * M - 130).slice(0, 3).forEach((ln, i) => { txt(g, ln, M + 130, yy + i * 30, INK); yy += i ? 30 : 0; }); yy += 34; }
+      g.fillStyle = GOLD; g.fillRect(M, yy, W - 2 * M, 3); y = yy + 36;
+    } else { font(g, 700, 22, FH); txt(g, fit(g, tastTitleOf(x), W - 2 * M - 300), M, M + 20, MUTE); g.fillStyle = LINE; g.fillRect(M, M + 36, W - 2 * M, 2); y = M + 70; }
+    cur = p;
+  };
+  header(true);
+  const BOT = H - M - 50;
+  rows.forEach(({ w, st }, i) => {
+    let g = cur.g;
+    font(g, 400, 20); const notes = st ? st.notes.slice(0, 3) : [];
+    const h = mode === 'result' ? 120 + notes.length * 34 : 170;
+    if (y + h > BOT) { header(false); g = cur.g; }
+    // Nummer
+    g.fillStyle = '#f7f2e7'; g.beginPath(); g.arc(M + 28, y + 34, 28, 0, Math.PI * 2); g.fill();
+    font(g, 700, 28); txt(g, String(i + 1), M + 28, y + 45, INK, 'center');
+    font(g, 700, 30); txt(g, fit(g, w.name + (w.year ? ' · ' + w.year : ''), mode === 'result' ? 700 : W - 2 * M - 400), M + 80, y + 30, INK);
+    font(g, 400, 22); txt(g, fit(g, detail(w), 700), M + 80, y + 64, MUTE);
+    if (mode === 'result') {
+      font(g, 400, 40); txt(g, st && st.n ? '★'.repeat(Math.round(st.avg)) + '☆'.repeat(5 - Math.round(st.avg)) : '', W - M, y + 32, GOLD, 'right');
+      font(g, 400, 22); txt(g, st && st.n ? t('tast_avg', { a: tastAvgStr(st.avg), n: st.n }) : t('tast_no_ratings'), W - M, y + 66, MUTE, 'right');
+      font(g, 400, 21);
+      notes.forEach((n, k) => txt(g, fit(g, n.guest + ': ' + n.n, W - 2 * M - 80), M + 80, y + 104 + k * 34, INK));
+    } else {
+      font(g, 400, 22); txt(g, t('tast_pdf_rating'), W - M - 330, y + 28, MUTE);
+      for (let s = 0; s < 5; s++) { g.strokeStyle = GOLD; g.lineWidth = 2; g.strokeRect(W - M - 330 + s * 62, y + 42, 50, 50); }
+      font(g, 400, 22); txt(g, t('tast_pdf_notes'), M + 80, y + 104, MUTE);
+      g.fillStyle = LINE; g.fillRect(M + 80, y + 118, W - 2 * M - 80, 2); g.fillRect(M + 80, y + 150, W - 2 * M - 80, 2);
+    }
+    g.fillStyle = LINE; g.fillRect(M, y + h - 8, W - 2 * M, 1);
+    y += h;
+  });
+  pages.forEach((p, i) => { const g = p.g; font(g, 400, 20); txt(g, t('book_page', { n: i + 1, m: pages.length }), M, H - M + 6, MUTE); txt(g, t('tast_title'), W - M, H - M + 6, MUTE, 'right'); });
+  return pages.map(p => p.c.toDataURL('image/jpeg', 0.88));
+}
+async function tastPdf(mode) {
+  const x = tastById(tastView.id); if (!x) return;
+  if (!x.wines.length) { showToast(t('tast_need_wines')); return; }
+  try { await loadLib('pdf'); } catch { showToast(t('toast_exportfail')); return; }
+  try {
+    const pages = await buildTastingPages(x, mode), { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    pages.forEach((src, i) => { if (i) doc.addPage(); doc.addImage(src, 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); });
+    const slug = (tastTitleOf(x) || 'weinprobe').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'weinprobe';
+    await saveFile('weinprobe-' + slug + (mode === 'result' ? '-ergebnis' : '') + '.pdf', doc.output('blob'));
+    showToast(t('toast_pdf'));
+  } catch (err) { exportFailed(err); }
+}
 function setLanguage(l) {
   const was = settings.lang, oldCur = settings.currency;
   settings.lang = l;
@@ -16693,6 +18486,7 @@ function renderKeller() {
     <button class="filter-chip ${viewMode==='list'?'active':''}" onclick="toggleViewMode()">${t('list_chip')}</button>
     ${shoppingChipHtml()}
     <button class="filter-chip" onclick="openTonight()">${t('tonight_btn')}</button>
+    <button class="filter-chip" onclick="openTastings()">${t('tast_btn')}</button>
   `;
 
   // list
@@ -16882,7 +18676,7 @@ function confirmDrink() {
   const ref = drinkSlotRef; drinkSlotRef = null;
   const rr = ref && rackById(ref.rack);
   const where = rr ? t('ph_regal') + ' ' + rr.name + ' · ' + t('ph_ebene') + ' ' + ref.e + ' · ' + t('loc_slot') + ' ' + ref.p : null;   // aus dem Regal getrunken: genau dieser Platz kommt in die Historie
-  if ((w.count||1) <= 1) wines = wines.filter(x => x.id !== drinkId);
+  if ((w.count||1) <= 1) { wines = wines.filter(x => x.id !== drinkId); markGone('wines', drinkId); }
   else {
     w.count = (w.count||1) - 1;
     if (ref) {   // der Platz der getrunkenen Flasche wird frei
@@ -16987,7 +18781,7 @@ async function handleDrinkScan(e) {
 
 function deleteWine(id) {
   if (!confirm(t('confirm_del'))) return;
-  wines = wines.filter(w => w.id !== id);
+  wines = wines.filter(w => w.id !== id); markGone('wines', id);
   save(); renderKeller(); showToast(t('toast_removed'));
 }
 
@@ -17698,7 +19492,7 @@ function foldStatSections(box) {
 // ═══════════════════════════════════════
 // HISTORIE
 // ═══════════════════════════════════════
-const OCCASIONS = ['spring','summer','autumn','winter','birthday','party','justbecause'];
+const OCCASIONS = ['spring','summer','autumn','winter','birthday','party','justbecause','tasting'];
 function setHistFilterType(v) { histFilterType = v; renderHistory(); }
 function setHistFilterOcc(v) { histFilterOcc = v; renderHistory(); }
 
@@ -18206,7 +20000,7 @@ function deleteWineFromRack(id) {
   const w = wines.find(x => x.id === id);
   if (!w) return;
   if (!confirm(w.name + (w.year ? ' ' + w.year : '') + ((w.count || 1) > 1 ? ' (×' + w.count + ')' : '') + ' – ' + t('confirm_del'))) return;
-  wines = wines.filter(x => x.id !== id);
+  wines = wines.filter(x => x.id !== id); markGone('wines', id);
   save(); rackFilledSlot = null; renderRacks(); showToast(t('toast_removed'));
 }
 function toggleRackBlink(key) { key = 'blink' + (key || 'Urgent'); settings[key] = !settings[key]; saveSettings(); touchData(); renderRacks(); }
@@ -19129,7 +20923,7 @@ function toggleWish(id) {
 }
 
 function deleteWish(id) {
-  wishes = wishes.filter(w=>w.id!==id);
+  wishes = wishes.filter(w=>w.id!==id); markGone('wishes', id);
   saveWishes(); renderWishlist(); showToast(t('toast_removed'));
 }
 
@@ -19152,7 +20946,7 @@ function wishToKeller(id) {
     wines.push(target);
   }
   save();
-  wishes = wishes.filter(x=>x.id!==id);
+  wishes = wishes.filter(x=>x.id!==id); markGone('wishes', id);
   saveWishes();
   renderWishlist();
   showToast(t('toast_moved'));
@@ -19383,7 +21177,7 @@ async function exportPDF() {
 }
 
 async function exportJSON() {
-  const backup = { app: 'weinkeller', version: 2, dv: 2, exportedAt: new Date().toISOString(), wines, wishes, drunkWines, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '', photos: Object.fromEntries(wines.map(w => w.photo).concat(drunkWines.map(d => d.tphoto)).filter(id => id && photoCache.has(id)).map(id => [id, photoCache.get(id)])) };
+  const backup = { app: 'weinkeller', version: 2, dv: 2, exportedAt: new Date().toISOString(), wines, wishes, drunkWines, tastings, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '', photos: Object.fromEntries(wines.map(w => w.photo).concat(drunkWines.map(d => d.tphoto)).filter(id => id && photoCache.has(id)).map(id => [id, photoCache.get(id)])) };
   try {
     await saveFile('weinkeller_backup.json', new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' }));
     showToast(t('toast_backup'));
@@ -19410,8 +21204,11 @@ function importJSON(e) {
       const nw = hasW ? cleanWines(data.wines) : null, nwish = hasWish ? cleanWishes(data.wishes) : null, nd = hasD ? cleanDrunk(data.drunkWines) : null;
       if ((wines.length || wishes.length || drunkWines.length) &&
           !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }))) { input.value = ''; return; }
+      if (nw) { nw.forEach(w => { delete goneMap('wines')[w.id]; }); saveSettings(); }
+      if (nwish) { nwish.forEach(w => { delete goneMap('wishes')[w.id]; }); saveSettings(); }
       if (nw) { wines = nw; save(); restorePhotos(data.photos, nw).then(() => { try { rerenderActive(); } catch (e) {} }); }
       if (nwish) { wishes = nwish; saveWishes(); }
+      if (Array.isArray(data.tastings)) { tastings = cleanTastings(data.tastings); saveTastings(); }
       if (nd) { drunkWines = nd; saveDrunk(); restorePhotos(data.photos, nd).then(() => { try { rerenderActive(); } catch (e) {} }); }
       if (Array.isArray(data.racks)) { settings.cellars = cleanCellars(data.cellars); settings.racks = cleanRacks(data.racks); fixRackCellars(); saveSettings(); }
       if (typeof data.owner === 'string') { settings.owner = cleanStr(data.owner, 60); saveSettings(); }
