@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5-->
 <p class="back"><span class="toapp"><a href="index.html">← Till källaren</a> &nbsp;·&nbsp; </span><a href="support.html">← Tillbaka till supporten</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html" selected>Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Användarguide – Weinkeller</h1>
-<p><small>Uppdaterad: 28 november 2026 · Appversion 2.0</small></p>
+<p><small>Uppdaterad: 29 november 2026 · Appversion 2.0</small></p>
 
 <div class="toc">
 
@@ -108,6 +108,16 @@
 <h3>Måltidsförslag (AI)</h3>
 <p>På varje vinkort ber <em>Passar till …</em> AI:n om tre till fyra rätter som passar till vinet (ett AI-anrop, sparas på den här enheten). <strong>↻</strong> ger ett nytt förslag; <strong>✕</strong> döljer förslaget igen – <em>Passar till …</em> visar då det sparade förslaget på nytt, utan nytt AI-anrop.</p>
 <p><em>Vad passar ikväll?</em> i källaren: skriv in vad du lagar, så väljer AI:n ett till tre viner ur din egen källare, helst sådana som snart bör drickas (överskridna eller på topp). Ett tryck på ett resultat öppnar vinet.</p>
+<h3>Vinprovningar</h3>
+<p>Med <em>🥂 Provningar</em> i källaren (bredvid <em>Vad passar ikväll?</em>) planerar och håller du en provningskväll:</p>
+<ul>
+<li><strong>Planera:</strong> titel, datum, plats och tema; välj viner från din källare (eller lägg till ett vin manuellt), ställ in ordningen med ▲ ▼ och antal flaskor per vin.</li>
+<li><strong>Gäster:</strong> lägg till varje gäst med namn; du själv står i listan från början.</li>
+<li><strong>Betyg:</strong> välj en gäst och ge varje vin 1 till 5 stjärnor och vid behov en anteckning – lämna runt telefonen eller ange betygen själv. Ett andra tryck på samma stjärna tar bort den.</li>
+<li><strong>Resultat:</strong> rangordning efter medelbetyg med kvällens favoritvin och gästernas anteckningar.</li>
+<li><strong>PDF:</strong> ett utskrivbart provningsblad (vinerna i ordning, rutor för stjärnor, linjer för anteckningar) och resultatet som PDF.</li>
+<li><strong>Avsluta:</strong> välj vilka viner som verkligen drickits; de flaskorna tas bort från lagret och läggs till i Historik (tillfälle ”Vinprovning”, gäster, medelbetyg).</li>
+</ul>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Dricka ett vin</h2>
@@ -119,7 +129,7 @@
 <li><strong>Vad åt ni till (valfritt)</strong> – rätten du drack vinet till.</li>
 <li><strong>Provningsanteckning (valfritt)</strong> – ditt intryck med egna ord, på önskemål med foto (taget eller valt; det behandlas som ett vins eget foto: flaskan frilagd, uppriktad och centrerad).</li>
 <li><strong>Betyg (obligatoriskt)</strong> – 1 till 5 stjärnor; ”Drick” fungerar först när ett betyg har satts. Har vinet redan ett betyg är det förvalt och du kan ändra det. Betyget hamnar i Historik och blir vinets senaste betyg.</li>
-<li><strong>Tillfälle</strong> – Vår, Sommar, Höst, Vinter, Födelsedag, Fest eller ”Bara så” (flera går att välja).</li>
+<li><strong>Tillfälle</strong> – Vår, Sommar, Höst, Vinter, Födelsedag, Fest, ”Bara så” eller Vinprovning (flera går att välja).</li>
 </ul>
 <p><em>Drick</em> tar bort en flaska och skapar en post i <a href="#history">Historik</a>. Konfetti och ljud firar det (kan stängas av i Setup). Är det den <strong>sista flaskan</strong> meddelar appen det: vinet försvinner då från källaren (men finns kvar i Historik).</p>
 <div class="tip"><strong>Snabbt med skanning:</strong> Den runda 🥂-knappen i källaren fotograferar en etikett, känner igen vinet i din källare och öppnar Drick-dialogen direkt.</div>
@@ -245,7 +255,7 @@
 <li><strong>Andra enheten:</strong> Setup → Lagringsplats → <em>Moln</em> → ange koden (gemener, utan mellanslag) → Anslut. Innehåller enheten redan viner frågar appen om de ska slås ihop med molndata.</li>
 <li>Därefter synkas båda enheterna automatiskt (t.ex. när appen öppnas); <em>Synkronisera nu</em> startar det manuellt. Regeln är: <strong>den senaste ändringen vinner</strong>.</li>
 </ol>
-<p>Viner, önskelista, historik, hyllor och inställningar som språk och valuta synkroniseras. Egna foton synkroniseras när molnlagring är påslagen och fotot sparas ”I molnet” (provningsfoton går automatiskt till molnet så länge molnlagring är påslagen); enhetsspecifika uppgifter synkroniseras aldrig. Alla som känner till din kod kan se dina viner – dela den bara med personer du litar på. Behåll också en JSON-säkerhetskopia.</p>
+<p>Viner, önskelista, historik, vinprovningar, hyllor och inställningar som språk och valuta synkroniseras. Det du tar bort på en enhet (viner, önskemål, vinprovningar) förblir borttaget på de andra enheterna också. Egna foton synkroniseras när molnlagring är påslagen och fotot sparas ”I molnet” (provningsfoton går automatiskt till molnet så länge molnlagring är påslagen); enhetsspecifika uppgifter synkroniseras aldrig. Alla som känner till din kod kan se dina viner – dela den bara med personer du litar på. Behåll också en JSON-säkerhetskopia.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, integritet och kostnader</h2>
