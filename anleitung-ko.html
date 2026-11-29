@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
 <p class="back"><span class="toapp"><a href="index.html">← 셀러로</a> &nbsp;·&nbsp; </span><a href="support.html">← 지원으로 돌아가기</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html" selected>한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -220,6 +220,7 @@
 <tr><td>JSON / CSV / Excel 가져오기</td><td>백업 복원 또는 표 불러오기</td></tr>
 </tbody></table>
 <div class="tip"><strong>JSON 백업을 정기적으로 만드세요.</strong> JSON 가져오기를 하면 셀러가 백업 내용으로 교체됩니다(앱이 먼저 확인을 요청합니다). 새 기기에서는 이렇게 하면 모든 것이 복원됩니다. 클라우드 동기화를 사용하는 방법도 있습니다(<a href="#sync">12장</a>).</div>
+<p>iPhone 앱에서는 백업을 자동으로 실행할 수 있습니다: <em>설정 › 데이터 백업</em>(<a href="#setup">11장</a>).</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. 설정</h2>
@@ -236,6 +237,18 @@
 </ul>
 <h3>저장 방식</h3>
 <p><em>이 기기에만</em> 또는 <em>클라우드</em>(동기화 코드, <a href="#sync">12장</a>).</p>
+<h3>데이터 백업</h3>
+<p>iPhone 앱에서는 데이터(와인, 위시리스트, 기록, 와인 시음회, 랙, 설정)가 JSON 파일로 자동 백업됩니다:</p>
+<ul>
+<li><strong>자동 백업 (JSON):</strong> 끔, 매일, 매주 또는 매월. 백업할 때가 되면 앱을 열거나 앱으로 돌아올 때 실행됩니다.</li>
+<li><strong>보관할 백업 수:</strong> 3, 7, 14 또는 30개 파일이며, 오래된 파일은 자동으로 삭제됩니다.</li>
+<li><strong>사진도 백업 (파일이 커져요):</strong> 내가 올린 사진을 백업에 포함합니다(파일이 커집니다).</li>
+<li><strong>저장 위치:</strong> 파일 앱의 <em>나의 iPhone › Weinkeller › Sicherungen</em>에 <code>weinkeller-sicherung-2026-11-29.json</code> 같은 파일 이름으로 저장됩니다.</li>
+<li><strong>지금 백업:</strong> 즉시 백업을 만들며, 그 아래에 마지막 백업을 만든 시각이 표시됩니다.</li>
+<li><strong>마지막 백업 공유 / iCloud에 저장:</strong> 가장 최근 파일을 공유 시트로 보냅니다. 예를 들어 iCloud Drive에 저장하거나 이메일로 보낼 수 있습니다.</li>
+<li><strong>백업에서 복원:</strong> 목록에서 파일을 고릅니다. 복원하면 현재 셀러가 대체되므로 앱이 먼저 확인을 요청합니다.</li>
+</ul>
+<p>웹 버전(Safari, 홈 화면)에는 자동 파일 백업이 없으므로, <em>지금 백업</em>으로 백업을 직접 저장하거나 공유하세요.</p>
 <h3>AI 크레딧(iPhone 앱 전용)</h3>
 <p>남은 AI 스캔 횟수, 기기 ID, 그리고 필요한 경우 <em>크레딧 추가</em> 또는 잠금 해제 코드가 표시됩니다. 자세한 내용은 <a href="#privacy">13장</a>을 참조하세요.</p>
 <h3>와인 데이터베이스</h3>

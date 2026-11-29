@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
 <p class="back"><span class="toapp"><a href="index.html">← Do sklepa</a> &nbsp;·&nbsp; </span><a href="support.html">← Zpět na podporu</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html" selected>Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -220,6 +220,7 @@
 <tr><td>Importovat JSON / CSV / Excel</td><td>Obnovit zálohu nebo načíst tabulku</td></tr>
 </tbody></table>
 <div class="tip"><strong>Zálohu JSON dělejte pravidelně.</strong> Import JSON nahradí sklep zálohou (aplikace se předtím zeptá). Na novém zařízení tím obnovíte vše. Případně použijte synchronizaci přes cloud (<a href="#sync">kapitola 12</a>).</div>
+<p>V aplikaci pro iPhone může záloha probíhat automaticky: <em>Nastavení › Zálohování dat</em> (<a href="#setup">kapitola 11</a>).</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Nastavení</h2>
@@ -236,6 +237,18 @@
 </ul>
 <h3>Úložiště</h3>
 <p><em>Pouze toto zařízení</em> nebo <em>Cloud</em> (synchronizační kód, <a href="#sync">kapitola 12</a>).</p>
+<h3>Zálohování dat</h3>
+<p>V aplikaci pro iPhone se vaše data zálohují automaticky do souboru JSON (vína, seznam přání, historie, degustace, regály, nastavení):</p>
+<ul>
+<li><strong>Automatická záloha:</strong> Vyp., Denně, Týdně nebo Měsíčně. Spustí se při otevření aplikace i při návratu do ní, jakmile je záloha na řadě.</li>
+<li><strong>Počet uchovávaných záloh:</strong> 3, 7, 14 nebo 30 souborů; starší se automaticky mažou.</li>
+<li><strong>Zálohovat i fotky:</strong> přidá do zálohy vaše vlastní fotografie (soubory jsou větší).</li>
+<li><strong>Umístění:</strong> v aplikaci Soubory v části <em>V iPhonu › Weinkeller › Sicherungen</em>, název souboru <code>weinkeller-sicherung-2026-11-29.json</code>.</li>
+<li><strong>Zálohovat teď:</strong> vytvoří zálohu okamžitě; pod tlačítkem je vidět, kdy vznikla ta poslední.</li>
+<li><strong>Sdílet poslední zálohu / uložit do iCloudu:</strong> odešle nejnovější soubor přes nabídku sdílení, například do iCloud Drive nebo e-mailem.</li>
+<li><strong>Obnovit ze zálohy:</strong> vyberte soubor ze seznamu; aplikace se nejdřív zeptá, protože obnovení nahradí váš současný sklep.</li>
+</ul>
+<p>Ve webové verzi (Safari, plocha) automatické zálohy souborů nejsou; tam zálohu uložíte nebo sdílíte ručně pomocí <em>Zálohovat teď</em>.</p>
 <h3>AI kredity (jen aplikace pro iPhone)</h3>
 <p>Zobrazuje zbývající AI skeny, ID zařízení a – je-li třeba – <em>Dobít kredity</em> nebo odemykací kód. Viz <a href="#privacy">kapitola 13</a>.</p>
 <h3>Databáze vín</h3>

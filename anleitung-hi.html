@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
 <p class="back"><span class="toapp"><a href="index.html">← सेलर पर</a> &nbsp;·&nbsp; </span><a href="support.html">← सहायता पर वापस जाएँ</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html" selected>हिन्दी</option></select></div>
 
@@ -220,6 +220,7 @@
 <tr><td>JSON / CSV / Excel इंपोर्ट</td><td>बैकअप वापस लाएँ या कोई तालिका पढ़ें</td></tr>
 </tbody></table>
 <div class="tip"><strong>नियमित रूप से JSON बैकअप लें।</strong> JSON इंपोर्ट सेलर को बैकअप से बदल देता है (ऐप पहले पूछता है)। नए डिवाइस पर इससे सब कुछ वापस आ जाता है। विकल्प के रूप में क्लाउड सिंक इस्तेमाल करें (<a href="#sync">खंड 12</a>)।</div>
+<p>iPhone ऐप में बैकअप अपने-आप चल सकता है: <em>सेटअप › डेटा बैकअप</em> (<a href="#setup">खंड 11</a>)।</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. सेटअप (सेटिंग्स)</h2>
@@ -236,6 +237,18 @@
 </ul>
 <h3>स्टोरेज</h3>
 <p><em>केवल यह डिवाइस</em> या <em>क्लाउड</em> (सिंक कोड, <a href="#sync">खंड 12</a>)।</p>
+<h3>डेटा बैकअप</h3>
+<p>iPhone ऐप में आपका डेटा (वाइन, विशलिस्ट, इतिहास, वाइन टेस्टिंग, रैक, सेटिंग्स) अपने-आप JSON फ़ाइल के रूप में बैकअप हो जाता है:</p>
+<ul>
+<li><strong>ऑटोमैटिक बैकअप (JSON):</strong> बंद, रोज़ाना, साप्ताहिक या मासिक। बैकअप का समय होते ही यह ऐप खोलने पर या ऐप में लौटने पर चलता है।</li>
+<li><strong>रखने के लिए बैकअप:</strong> 3, 7, 14 या 30 फ़ाइलें; पुरानी फ़ाइलें अपने-आप हट जाती हैं।</li>
+<li><strong>फ़ोटो भी बैकअप करें (बड़ी फ़ाइलें):</strong> आपकी अपनी फ़ोटो को भी बैकअप में जोड़ता है (फ़ाइलें बड़ी हो जाती हैं)।</li>
+<li><strong>सेव होने की जगह:</strong> फ़ाइलें ऐप में <em>मेरे iPhone पर › Weinkeller › Sicherungen</em> के अंदर, फ़ाइल का नाम <code>weinkeller-sicherung-2026-11-29.json</code> जैसा।</li>
+<li><strong>अभी बैकअप लें:</strong> तुरंत बैकअप बनाता है; उसके नीचे दिखता है कि आख़िरी बैकअप कब बना था।</li>
+<li><strong>पिछला बैकअप शेयर करें / iCloud में सेव करें:</strong> सबसे नई फ़ाइल को शेयर शीट से आगे भेजता है, जैसे iCloud Drive में या ईमेल से।</li>
+<li><strong>बैकअप से रीस्टोर करें:</strong> सूची में से कोई फ़ाइल चुनें; ऐप पहले पूछता है, क्योंकि रीस्टोर करने से आपका मौजूदा सेलर बदल जाता है।</li>
+</ul>
+<p>वेब वर्ज़न (Safari, होम स्क्रीन) में फ़ाइल का ऑटोमैटिक बैकअप नहीं होता; वहाँ <em>अभी बैकअप लें</em> से बैकअप हाथ से सेव या शेयर करें।</p>
 <h3>AI क्रेडिट (केवल iPhone ऐप)</h3>
 <p>बचे हुए AI स्कैन, डिवाइस ID और – ज़रूरत पड़ने पर – <em>क्रेडिट जोड़ें</em> या अनलॉक कोड दिखाता है। देखें <a href="#privacy">खंड 13</a>।</p>
 <h3>वाइन डेटाबेस</h3>

@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
 <p class="back"><span class="toapp"><a href="index.html">← Στο κελάρι</a> &nbsp;·&nbsp; </span><a href="support.html">← Πίσω στην υποστήριξη</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html" selected>Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -220,6 +220,7 @@
 <tr><td>Εισαγωγή JSON / CSV / Excel</td><td>Επαναφορά αντιγράφου ή ανάγνωση πίνακα</td></tr>
 </tbody></table>
 <div class="tip"><strong>Κάντε τακτικά αντίγραφο JSON.</strong> Η εισαγωγή JSON αντικαθιστά το κελάρι με το αντίγραφο (η εφαρμογή ρωτά πρώτα). Σε νέα συσκευή αυτό επαναφέρει τα πάντα. Εναλλακτικά χρησιμοποιήστε τον συγχρονισμό μέσω cloud (<a href="#sync">ενότητα 12</a>).</div>
+<p>Στην εφαρμογή για iPhone το αντίγραφο ασφαλείας μπορεί να δημιουργείται αυτόματα: <em>Ρύθμιση › Αντίγραφα ασφαλείας δεδομένων</em> (<a href="#setup">ενότητα 11</a>).</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Ρύθμιση (ρυθμίσεις)</h2>
@@ -236,6 +237,18 @@
 </ul>
 <h3>Αποθήκευση</h3>
 <p><em>Μόνο αυτή η συσκευή</em> ή <em>Cloud</em> (κωδικός συγχρονισμού, <a href="#sync">ενότητα 12</a>).</p>
+<h3>Αντίγραφα ασφαλείας δεδομένων</h3>
+<p>Στην εφαρμογή για iPhone τα δεδομένα σας αποθηκεύονται αυτόματα ως αρχείο JSON (κρασιά, λίστα επιθυμιών, ιστορικό, γευσιγνωσίες, ράφια, ρυθμίσεις):</p>
+<ul>
+<li><strong>Αυτόματο αντίγραφο ασφαλείας:</strong> Ανενεργό, Καθημερινά, Εβδομαδιαία ή Μηνιαία. Εκτελείται όταν ανοίγετε την εφαρμογή ή επιστρέφετε σε αυτήν, μόλις έρθει η ώρα για αντίγραφο.</li>
+<li><strong>Αντίγραφα προς διατήρηση:</strong> 3, 7, 14 ή 30 αρχεία· τα παλαιότερα διαγράφονται αυτόματα.</li>
+<li><strong>Συμπερίληψη φωτογραφιών:</strong> προσθέτει τις δικές σας φωτογραφίες στο αντίγραφο (τα αρχεία γίνονται μεγαλύτερα).</li>
+<li><strong>Τοποθεσία:</strong> στην εφαρμογή Αρχεία, στο <em>Στο iPhone μου › Weinkeller › Sicherungen</em>, με όνομα αρχείου <code>weinkeller-sicherung-2026-11-29.json</code>.</li>
+<li><strong>Δημιουργία αντιγράφου:</strong> δημιουργεί αμέσως ένα αντίγραφο· από κάτω φαίνεται πότε έγινε το τελευταίο.</li>
+<li><strong>Κοινοποίηση τελευταίου αντιγράφου / αποθήκευση στο iCloud:</strong> στέλνει το πιο πρόσφατο αρχείο μέσω του μενού κοινής χρήσης, για παράδειγμα στο iCloud Drive ή με email.</li>
+<li><strong>Επαναφορά από αντίγραφο:</strong> επιλέξτε ένα αρχείο από τη λίστα· η εφαρμογή ρωτά πρώτα, επειδή η επαναφορά αντικαθιστά το τρέχον κελάρι σας.</li>
+</ul>
+<p>Η έκδοση web (Safari, Αρχική οθόνη) δεν έχει αυτόματα αντίγραφα σε αρχεία· εκεί αποθηκεύετε ή κοινοποιείτε ένα αντίγραφο χειροκίνητα με το <em>Δημιουργία αντιγράφου</em>.</p>
 <h3>Πιστώσεις AI (μόνο στην εφαρμογή iPhone)</h3>
 <p>Δείχνει τις εναπομείνασες σαρώσεις AI, το αναγνωριστικό της συσκευής και – όταν χρειάζεται – το <em>Προσθήκη πιστώσεων</em> ή έναν κωδικό ξεκλειδώματος. Βλ. <a href="#privacy">ενότητα 13</a>.</p>
 <h3>Βάση κρασιών</h3>
