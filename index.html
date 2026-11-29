@@ -1610,6 +1610,13 @@ input[type="file"] { display: none; }
       </details>
     </div>
     <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border)">
+      <details class="setup-fold" data-fold="backup">
+      <summary class="stats-title" style="margin-bottom:4px"><span data-i18n="bak_title">Datensicherung</span></summary>
+      <div style="height:8px"></div>
+      <div id="bak-body"></div>
+      </details>
+    </div>
+    <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border)">
       <details class="setup-fold" id="rack-setup-details" data-fold="racks">
         <summary class="stats-title" style="margin-bottom:4px"><span data-i18n="setup_racks">Regale</span><span class="fold-count" id="rack-setup-count"></span></summary>
         <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:12px" data-i18n="setup_racks_desc">Definiere deine Regale mit Ebenen und Plätzen für den Kellerplan.</div>
@@ -4414,6 +4421,25 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  bak_title: "Datensicherung",
+  bak_every_label: "Automatische Sicherung (JSON)",
+  bak_off: "Aus",
+  bak_daily: "Täglich",
+  bak_weekly: "Wöchentlich",
+  bak_monthly: "Monatlich",
+  bak_keep_label: "Sicherungen behalten",
+  bak_photos: "Fotos mitsichern (größere Dateien)",
+  bak_auto_note: "Läuft beim Öffnen der App und bei der Rückkehr in die App, sobald eine Sicherung fällig ist.",
+  bak_where: "Gespeichert in der Dateien-App unter „Auf meinem iPhone“ › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatische Sicherungen in Dateien gibt es nur in der iPhone-App. Hier kannst du jederzeit eine Sicherung speichern oder teilen.",
+  bak_now: "Jetzt sichern",
+  bak_last: "Letzte Sicherung: {d}",
+  bak_never: "Noch keine Sicherung",
+  bak_share_last: "Letzte Sicherung teilen / in iCloud ablegen",
+  bak_restore_title: "Aus Sicherung wiederherstellen",
+  bak_restore_none: "Noch keine Sicherungsdateien",
+  bak_done: "Sicherung gespeichert ✓",
+  bak_fail: "Sicherung fehlgeschlagen",
   tast_btn: "🥂 Weinproben",
   tast_title: "Weinproben",
   tast_new: "Neue Weinprobe",
@@ -4974,6 +5000,25 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  bak_title: "Data backup",
+  bak_every_label: "Automatic backup (JSON)",
+  bak_off: "Off",
+  bak_daily: "Daily",
+  bak_weekly: "Weekly",
+  bak_monthly: "Monthly",
+  bak_keep_label: "Backups to keep",
+  bak_photos: "Include photos (larger files)",
+  bak_auto_note: "Runs when you open the app or return to it, as soon as a backup is due.",
+  bak_where: "Saved in the Files app under “On My iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatic backups to files are only available in the iPhone app. Here you can save or share a backup at any time.",
+  bak_now: "Back up now",
+  bak_last: "Last backup: {d}",
+  bak_never: "No backup yet",
+  bak_share_last: "Share last backup / save to iCloud",
+  bak_restore_title: "Restore from backup",
+  bak_restore_none: "No backup files yet",
+  bak_done: "Backup saved ✓",
+  bak_fail: "Backup failed",
   tast_btn: "🥂 Tastings",
   tast_title: "Wine tastings",
   tast_new: "New tasting",
@@ -5534,6 +5579,25 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  bak_title: "Copia de seguridad de datos",
+  bak_every_label: "Copia automática (JSON)",
+  bak_off: "Desactivada",
+  bak_daily: "Diaria",
+  bak_weekly: "Semanal",
+  bak_monthly: "Mensual",
+  bak_keep_label: "Copias a conservar",
+  bak_photos: "Incluir fotos (archivos más grandes)",
+  bak_auto_note: "Se ejecuta al abrir la app o al volver a ella, en cuanto toca hacer una copia.",
+  bak_where: "Se guarda en la app Archivos, en “En mi iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Las copias automáticas en archivos solo están disponibles en la app para iPhone. Aquí puedes guardar o compartir una copia en cualquier momento.",
+  bak_now: "Hacer copia ahora",
+  bak_last: "Última copia: {d}",
+  bak_never: "Aún no hay copias",
+  bak_share_last: "Compartir última copia / guardar en iCloud",
+  bak_restore_title: "Restaurar desde una copia",
+  bak_restore_none: "Aún no hay archivos de copia",
+  bak_done: "Copia guardada ✓",
+  bak_fail: "Error al hacer la copia",
   tast_btn: "🥂 Catas",
   tast_title: "Catas de vino",
   tast_new: "Nueva cata",
@@ -6094,6 +6158,25 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  bak_title: "Datasäkerhetskopiering",
+  bak_every_label: "Automatisk säkerhetskopia (JSON)",
+  bak_off: "Av",
+  bak_daily: "Dagligen",
+  bak_weekly: "Varje vecka",
+  bak_monthly: "Varje månad",
+  bak_keep_label: "Antal säkerhetskopior att behålla",
+  bak_photos: "Ta med foton (större filer)",
+  bak_auto_note: "Körs när du öppnar appen eller återvänder till den, så snart en säkerhetskopia ska göras.",
+  bak_where: "Sparas i appen Filer under ”På min iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatiska säkerhetskopior till filer finns bara i iPhone-appen. Här kan du när som helst spara eller dela en säkerhetskopia.",
+  bak_now: "Säkerhetskopiera nu",
+  bak_last: "Senaste säkerhetskopia: {d}",
+  bak_never: "Ingen säkerhetskopia ännu",
+  bak_share_last: "Dela senaste säkerhetskopia / spara i iCloud",
+  bak_restore_title: "Återställ från säkerhetskopia",
+  bak_restore_none: "Inga säkerhetskopior ännu",
+  bak_done: "Säkerhetskopia sparad ✓",
+  bak_fail: "Säkerhetskopieringen misslyckades",
   tast_btn: "🥂 Provningar",
   tast_title: "Vinprovningar",
   tast_new: "Ny provning",
@@ -6654,6 +6737,25 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  bak_title: "Databackup",
+  bak_every_label: "Automatisk backup (JSON)",
+  bak_off: "Fra",
+  bak_daily: "Dagligt",
+  bak_weekly: "Ugentligt",
+  bak_monthly: "Månedligt",
+  bak_keep_label: "Backups der gemmes",
+  bak_photos: "Medtag fotos (større filer)",
+  bak_auto_note: "Kører, når du åbner appen eller vender tilbage til den, så snart en backup skal tages.",
+  bak_where: "Gemmes i appen Filer under ”På min iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatiske backups til filer findes kun i iPhone-appen. Her kan du når som helst gemme eller dele en backup.",
+  bak_now: "Tag backup nu",
+  bak_last: "Seneste backup: {d}",
+  bak_never: "Ingen backup endnu",
+  bak_share_last: "Del seneste backup / gem i iCloud",
+  bak_restore_title: "Gendan fra backup",
+  bak_restore_none: "Ingen backupfiler endnu",
+  bak_done: "Backup gemt ✓",
+  bak_fail: "Backup mislykkedes",
   tast_btn: "🥂 Vinsmagninger",
   tast_title: "Vinsmagninger",
   tast_new: "Ny vinsmagning",
@@ -7214,6 +7316,25 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  bak_title: "Tietojen varmuuskopiointi",
+  bak_every_label: "Automaattinen varmuuskopio (JSON)",
+  bak_off: "Pois",
+  bak_daily: "Päivittäin",
+  bak_weekly: "Viikoittain",
+  bak_monthly: "Kuukausittain",
+  bak_keep_label: "Säilytettävät varmuuskopiot",
+  bak_photos: "Sisällytä kuvat (isommat tiedostot)",
+  bak_auto_note: "Suoritetaan, kun avaat sovelluksen tai palaat siihen, heti kun varmuuskopio on määrä ottaa.",
+  bak_where: "Tallennetaan Tiedostot-sovellukseen kohtaan ”iPhonellani” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automaattiset varmuuskopiot tiedostoihin ovat käytettävissä vain iPhone-sovelluksessa. Täällä voit tallentaa tai jakaa varmuuskopion milloin tahansa.",
+  bak_now: "Varmuuskopioi nyt",
+  bak_last: "Viimeisin varmuuskopio: {d}",
+  bak_never: "Ei vielä varmuuskopiota",
+  bak_share_last: "Jaa viimeisin varmuuskopio / tallenna iCloudiin",
+  bak_restore_title: "Palauta varmuuskopiosta",
+  bak_restore_none: "Ei vielä varmuuskopiotiedostoja",
+  bak_done: "Varmuuskopio tallennettu ✓",
+  bak_fail: "Varmuuskopiointi epäonnistui",
   tast_btn: "🥂 Viinitastingit",
   tast_title: "Viinitastingit",
   tast_new: "Uusi viinitasting",
@@ -7774,6 +7895,25 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  bak_title: "Резервное копирование данных",
+  bak_every_label: "Автоматическая резервная копия (JSON)",
+  bak_off: "Выкл.",
+  bak_daily: "Ежедневно",
+  bak_weekly: "Еженедельно",
+  bak_monthly: "Ежемесячно",
+  bak_keep_label: "Сколько копий хранить",
+  bak_photos: "Включить фото (файлы больше)",
+  bak_auto_note: "Выполняется при открытии приложения или возврате в него, как только подходит срок резервной копии.",
+  bak_where: "Сохраняется в приложении «Файлы» в разделе «На iPhone» › Weinkeller › Sicherungen.",
+  bak_web_hint: "Автоматические резервные копии в файлы доступны только в приложении для iPhone. Здесь вы можете в любой момент сохранить резервную копию или поделиться ею.",
+  bak_now: "Создать копию сейчас",
+  bak_last: "Последняя копия: {d}",
+  bak_never: "Резервных копий пока нет",
+  bak_share_last: "Поделиться последней копией / сохранить в iCloud",
+  bak_restore_title: "Восстановить из резервной копии",
+  bak_restore_none: "Файлов резервных копий пока нет",
+  bak_done: "Резервная копия сохранена ✓",
+  bak_fail: "Не удалось создать резервную копию",
   tast_btn: "🥂 Дегустации",
   tast_title: "Дегустации вина",
   tast_new: "Новая дегустация",
@@ -8334,6 +8474,25 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  bak_title: "Backup dei dati",
+  bak_every_label: "Backup automatico (JSON)",
+  bak_off: "Disattivato",
+  bak_daily: "Giornaliero",
+  bak_weekly: "Settimanale",
+  bak_monthly: "Mensile",
+  bak_keep_label: "Backup da conservare",
+  bak_photos: "Includi le foto (file più grandi)",
+  bak_auto_note: "Viene eseguito quando apri l'app o ci torni, non appena è dovuto un backup.",
+  bak_where: "Salvato nell'app File in “Su iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "I backup automatici nei file sono disponibili solo nell'app per iPhone. Qui puoi salvare o condividere un backup in qualsiasi momento.",
+  bak_now: "Esegui backup ora",
+  bak_last: "Ultimo backup: {d}",
+  bak_never: "Ancora nessun backup",
+  bak_share_last: "Condividi ultimo backup / salva su iCloud",
+  bak_restore_title: "Ripristina da backup",
+  bak_restore_none: "Ancora nessun file di backup",
+  bak_done: "Backup salvato ✓",
+  bak_fail: "Backup non riuscito",
   tast_btn: "🥂 Degustazioni",
   tast_title: "Degustazioni di vino",
   tast_new: "Nuova degustazione",
@@ -8894,6 +9053,25 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  bak_title: "Sauvegarde des données",
+  bak_every_label: "Sauvegarde automatique (JSON)",
+  bak_off: "Désactivée",
+  bak_daily: "Quotidienne",
+  bak_weekly: "Hebdomadaire",
+  bak_monthly: "Mensuelle",
+  bak_keep_label: "Sauvegardes à conserver",
+  bak_photos: "Inclure les photos (fichiers plus volumineux)",
+  bak_auto_note: "S’exécute à l’ouverture de l’app ou au retour dans l’app, dès qu’une sauvegarde est due.",
+  bak_where: "Enregistrée dans l’app Fichiers sous « Sur mon iPhone » › Weinkeller › Sicherungen.",
+  bak_web_hint: "Les sauvegardes automatiques dans Fichiers n’existent que dans l’app iPhone. Ici, vous pouvez enregistrer ou partager une sauvegarde à tout moment.",
+  bak_now: "Sauvegarder maintenant",
+  bak_last: "Dernière sauvegarde : {d}",
+  bak_never: "Aucune sauvegarde pour l’instant",
+  bak_share_last: "Partager la dernière sauvegarde / l’enregistrer dans iCloud",
+  bak_restore_title: "Restaurer depuis une sauvegarde",
+  bak_restore_none: "Aucun fichier de sauvegarde pour l’instant",
+  bak_done: "Sauvegarde enregistrée ✓",
+  bak_fail: "Échec de la sauvegarde",
   tast_btn: "🥂 Dégustations",
   tast_title: "Dégustations",
   tast_new: "Nouvelle dégustation",
@@ -9454,6 +9632,25 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  bak_title: "Kopia zapasowa danych",
+  bak_every_label: "Automatyczna kopia zapasowa (JSON)",
+  bak_off: "Wył.",
+  bak_daily: "Codziennie",
+  bak_weekly: "Co tydzień",
+  bak_monthly: "Co miesiąc",
+  bak_keep_label: "Liczba kopii do zachowania",
+  bak_photos: "Dołącz zdjęcia (większe pliki)",
+  bak_auto_note: "Uruchamia się po otwarciu aplikacji lub powrocie do niej, gdy tylko kopia jest wymagana.",
+  bak_where: "Zapisano w aplikacji Pliki w lokalizacji „Na moim iPhonie” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatyczne kopie zapasowe w Plikach są dostępne tylko w aplikacji na iPhone’a. Tutaj możesz w dowolnej chwili zapisać lub udostępnić kopię zapasową.",
+  bak_now: "Utwórz kopię teraz",
+  bak_last: "Ostatnia kopia: {d}",
+  bak_never: "Brak kopii zapasowej",
+  bak_share_last: "Udostępnij ostatnią kopię / zapisz w iCloud",
+  bak_restore_title: "Przywróć z kopii zapasowej",
+  bak_restore_none: "Brak plików kopii zapasowych",
+  bak_done: "Kopia zapasowa zapisana ✓",
+  bak_fail: "Nie udało się utworzyć kopii zapasowej",
   tast_btn: "🥂 Degustacje",
   tast_title: "Degustacje",
   tast_new: "Nowa degustacja",
@@ -10014,6 +10211,25 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  bak_title: "Adatmentés",
+  bak_every_label: "Automatikus biztonsági mentés (JSON)",
+  bak_off: "Ki",
+  bak_daily: "Naponta",
+  bak_weekly: "Hetente",
+  bak_monthly: "Havonta",
+  bak_keep_label: "Megtartott mentések",
+  bak_photos: "Fotók mentése is (nagyobb fájlok)",
+  bak_auto_note: "Az app megnyitásakor vagy az appba való visszatéréskor fut le, amint esedékes a mentés.",
+  bak_where: "A Fájlok appban mentve: „Az én iPhone-om” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Az automatikus mentés a Fájlokba csak az iPhone-appban érhető el. Itt bármikor elmentheted vagy megoszthatod a mentést.",
+  bak_now: "Mentés most",
+  bak_last: "Utolsó mentés: {d}",
+  bak_never: "Még nincs mentés",
+  bak_share_last: "Utolsó mentés megosztása / mentés iCloudba",
+  bak_restore_title: "Visszaállítás mentésből",
+  bak_restore_none: "Még nincsenek mentésfájlok",
+  bak_done: "Mentés elmentve ✓",
+  bak_fail: "A mentés sikertelen",
   tast_btn: "🥂 Borkóstolók",
   tast_title: "Borkóstolók",
   tast_new: "Új borkóstoló",
@@ -10574,6 +10790,25 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  bak_title: "Zálohování dat",
+  bak_every_label: "Automatická záloha (JSON)",
+  bak_off: "Vyp.",
+  bak_daily: "Denně",
+  bak_weekly: "Týdně",
+  bak_monthly: "Měsíčně",
+  bak_keep_label: "Počet uchovávaných záloh",
+  bak_photos: "Zálohovat i fotky (větší soubory)",
+  bak_auto_note: "Spustí se při otevření aplikace nebo při návratu do ní, jakmile je záloha na řadě.",
+  bak_where: "Uloženo v aplikaci Soubory v části „V iPhonu“ › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatické zálohy do Souborů jsou dostupné jen v aplikaci pro iPhone. Tady můžeš zálohu kdykoli uložit nebo sdílet.",
+  bak_now: "Zálohovat teď",
+  bak_last: "Poslední záloha: {d}",
+  bak_never: "Zatím žádná záloha",
+  bak_share_last: "Sdílet poslední zálohu / uložit do iCloudu",
+  bak_restore_title: "Obnovit ze zálohy",
+  bak_restore_none: "Zatím žádné soubory záloh",
+  bak_done: "Záloha uložena ✓",
+  bak_fail: "Zálohování se nezdařilo",
   tast_btn: "🥂 Degustace",
   tast_title: "Degustace",
   tast_new: "Nová degustace",
@@ -11134,6 +11369,25 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  bak_title: "Zálohovanie dát",
+  bak_every_label: "Automatická záloha (JSON)",
+  bak_off: "Vyp.",
+  bak_daily: "Denne",
+  bak_weekly: "Týždenne",
+  bak_monthly: "Mesačne",
+  bak_keep_label: "Počet uchovávaných záloh",
+  bak_photos: "Zálohovať aj fotky (väčšie súbory)",
+  bak_auto_note: "Spustí sa pri otvorení aplikácie alebo pri návrate do nej, hneď ako je záloha na rade.",
+  bak_where: "Uložené v aplikácii Súbory v časti „Na mojom iPhone“ › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatické zálohy do Súborov sú dostupné len v aplikácii pre iPhone. Tu môžeš zálohu kedykoľvek uložiť alebo zdieľať.",
+  bak_now: "Zálohovať teraz",
+  bak_last: "Posledná záloha: {d}",
+  bak_never: "Zatiaľ žiadna záloha",
+  bak_share_last: "Zdieľať poslednú zálohu / uložiť do iCloudu",
+  bak_restore_title: "Obnoviť zo zálohy",
+  bak_restore_none: "Zatiaľ žiadne súbory záloh",
+  bak_done: "Záloha uložená ✓",
+  bak_fail: "Zálohovanie zlyhalo",
   tast_btn: "🥂 Degustácie",
   tast_title: "Degustácie",
   tast_new: "Nová degustácia",
@@ -11694,6 +11948,25 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  bak_title: "Backup date",
+  bak_every_label: "Backup automat (JSON)",
+  bak_off: "Oprit",
+  bak_daily: "Zilnic",
+  bak_weekly: "Săptămânal",
+  bak_monthly: "Lunar",
+  bak_keep_label: "Backup-uri păstrate",
+  bak_photos: "Include și fotografiile (fișiere mai mari)",
+  bak_auto_note: "Rulează la deschiderea aplicației sau la revenirea în ea, imediat ce un backup este scadent.",
+  bak_where: "Salvat în aplicația Fișiere, la „Pe iPhone-ul meu” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Backup-urile automate în Fișiere sunt disponibile doar în aplicația pentru iPhone. Aici poți salva sau partaja un backup oricând.",
+  bak_now: "Fă backup acum",
+  bak_last: "Ultimul backup: {d}",
+  bak_never: "Niciun backup încă",
+  bak_share_last: "Partajează ultimul backup / salvează în iCloud",
+  bak_restore_title: "Restaurează din backup",
+  bak_restore_none: "Niciun fișier de backup încă",
+  bak_done: "Backup salvat ✓",
+  bak_fail: "Backup eșuat",
   tast_btn: "🥂 Degustări",
   tast_title: "Degustări",
   tast_new: "Degustare nouă",
@@ -12254,6 +12527,25 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  bak_title: "Sigurnosna kopija podataka",
+  bak_every_label: "Automatska sigurnosna kopija (JSON)",
+  bak_off: "Isklj.",
+  bak_daily: "Dnevno",
+  bak_weekly: "Tjedno",
+  bak_monthly: "Mjesečno",
+  bak_keep_label: "Zadrži kopija",
+  bak_photos: "Uključi fotografije (veće datoteke)",
+  bak_auto_note: "Pokreće se pri otvaranju aplikacije i pri povratku u nju, čim je kopija na redu.",
+  bak_where: "Sprema se u aplikaciju Datoteke pod „Na mom iPhoneu” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatske sigurnosne kopije u datoteke dostupne su samo u aplikaciji za iPhone. Ovdje možeš u bilo kojem trenutku spremiti ili podijeliti kopiju.",
+  bak_now: "Sigurnosno kopiraj sada",
+  bak_last: "Zadnja kopija: {d}",
+  bak_never: "Još nema sigurnosne kopije",
+  bak_share_last: "Podijeli zadnju kopiju / spremi u iCloud",
+  bak_restore_title: "Vrati iz sigurnosne kopije",
+  bak_restore_none: "Još nema datoteka sigurnosnih kopija",
+  bak_done: "Sigurnosna kopija spremljena ✓",
+  bak_fail: "Sigurnosno kopiranje nije uspjelo",
   tast_btn: "🥂 Degustacije",
   tast_title: "Degustacije vina",
   tast_new: "Nova degustacija",
@@ -12814,6 +13106,25 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  bak_title: "Cópia de segurança dos dados",
+  bak_every_label: "Cópia de segurança automática (JSON)",
+  bak_off: "Desativada",
+  bak_daily: "Diária",
+  bak_weekly: "Semanal",
+  bak_monthly: "Mensal",
+  bak_keep_label: "Cópias a manter",
+  bak_photos: "Incluir fotos (ficheiros maiores)",
+  bak_auto_note: "É executada ao abrir a app ou ao voltar a ela, assim que uma cópia de segurança estiver pendente.",
+  bak_where: "Guardada na app Ficheiros, em “No meu iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "As cópias de segurança automáticas para ficheiros só estão disponíveis na app para iPhone. Aqui pode guardar ou partilhar uma cópia de segurança a qualquer momento.",
+  bak_now: "Fazer cópia agora",
+  bak_last: "Última cópia: {d}",
+  bak_never: "Ainda sem cópia de segurança",
+  bak_share_last: "Partilhar última cópia / guardar no iCloud",
+  bak_restore_title: "Restaurar a partir de cópia de segurança",
+  bak_restore_none: "Ainda sem ficheiros de cópia de segurança",
+  bak_done: "Cópia de segurança guardada ✓",
+  bak_fail: "Falha na cópia de segurança",
   tast_btn: "🥂 Provas",
   tast_title: "Provas de vinhos",
   tast_new: "Nova prova",
@@ -13374,6 +13685,25 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  bak_title: "Datasikkerhetskopi",
+  bak_every_label: "Automatisk sikkerhetskopi (JSON)",
+  bak_off: "Av",
+  bak_daily: "Daglig",
+  bak_weekly: "Ukentlig",
+  bak_monthly: "Månedlig",
+  bak_keep_label: "Antall kopier som beholdes",
+  bak_photos: "Ta med bilder (større filer)",
+  bak_auto_note: "Kjører når du åpner appen eller kommer tilbake til den, så snart en sikkerhetskopi er forfalt.",
+  bak_where: "Lagres i Filer-appen under «På min iPhone» › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatiske sikkerhetskopier til filer finnes bare i iPhone-appen. Her kan du når som helst lagre eller dele en sikkerhetskopi.",
+  bak_now: "Sikkerhetskopier nå",
+  bak_last: "Siste sikkerhetskopi: {d}",
+  bak_never: "Ingen sikkerhetskopi ennå",
+  bak_share_last: "Del siste kopi / lagre i iCloud",
+  bak_restore_title: "Gjenopprett fra sikkerhetskopi",
+  bak_restore_none: "Ingen sikkerhetskopifiler ennå",
+  bak_done: "Sikkerhetskopi lagret ✓",
+  bak_fail: "Sikkerhetskopieringen mislyktes",
   tast_btn: "🥂 Vinsmakinger",
   tast_title: "Vinsmakinger",
   tast_new: "Ny vinsmaking",
@@ -13934,6 +14264,25 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  bak_title: "Gegevensback-up",
+  bak_every_label: "Automatische back-up (JSON)",
+  bak_off: "Uit",
+  bak_daily: "Dagelijks",
+  bak_weekly: "Wekelijks",
+  bak_monthly: "Maandelijks",
+  bak_keep_label: "Back-ups bewaren",
+  bak_photos: "Foto’s meenemen (grotere bestanden)",
+  bak_auto_note: "Wordt uitgevoerd wanneer je de app opent of ernaar terugkeert, zodra een back-up aan de beurt is.",
+  bak_where: "Opgeslagen in de app Bestanden onder “Op mijn iPhone” › Weinkeller › Sicherungen.",
+  bak_web_hint: "Automatische back-ups naar bestanden zijn alleen beschikbaar in de iPhone-app. Hier kun je op elk moment een back-up opslaan of delen.",
+  bak_now: "Nu back-uppen",
+  bak_last: "Laatste back-up: {d}",
+  bak_never: "Nog geen back-up",
+  bak_share_last: "Laatste back-up delen / in iCloud bewaren",
+  bak_restore_title: "Herstellen vanuit back-up",
+  bak_restore_none: "Nog geen back-upbestanden",
+  bak_done: "Back-up opgeslagen ✓",
+  bak_fail: "Back-up mislukt",
   tast_btn: "🥂 Wijnproeverijen",
   tast_title: "Wijnproeverijen",
   tast_new: "Nieuwe wijnproeverij",
@@ -14494,6 +14843,25 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  bak_title: "Αντίγραφα ασφαλείας δεδομένων",
+  bak_every_label: "Αυτόματο αντίγραφο ασφαλείας (JSON)",
+  bak_off: "Ανενεργό",
+  bak_daily: "Καθημερινά",
+  bak_weekly: "Εβδομαδιαία",
+  bak_monthly: "Μηνιαία",
+  bak_keep_label: "Αντίγραφα προς διατήρηση",
+  bak_photos: "Συμπερίληψη φωτογραφιών (μεγαλύτερα αρχεία)",
+  bak_auto_note: "Εκτελείται όταν ανοίγετε την εφαρμογή ή επιστρέφετε σε αυτήν, μόλις έρθει η ώρα για αντίγραφο.",
+  bak_where: "Αποθηκεύεται στην εφαρμογή Αρχεία, στο «Στο iPhone μου» › Weinkeller › Sicherungen.",
+  bak_web_hint: "Τα αυτόματα αντίγραφα σε αρχεία είναι διαθέσιμα μόνο στην εφαρμογή iPhone. Εδώ μπορείτε να αποθηκεύσετε ή να μοιραστείτε ένα αντίγραφο ανά πάσα στιγμή.",
+  bak_now: "Δημιουργία αντιγράφου",
+  bak_last: "Τελευταίο αντίγραφο: {d}",
+  bak_never: "Δεν υπάρχει αντίγραφο ακόμη",
+  bak_share_last: "Κοινοποίηση τελευταίου αντιγράφου / αποθήκευση στο iCloud",
+  bak_restore_title: "Επαναφορά από αντίγραφο",
+  bak_restore_none: "Δεν υπάρχουν αρχεία αντιγράφων ακόμη",
+  bak_done: "Το αντίγραφο αποθηκεύτηκε ✓",
+  bak_fail: "Αποτυχία δημιουργίας αντιγράφου",
   tast_btn: "🥂 Γευσιγνωσίες",
   tast_title: "Γευσιγνωσίες κρασιού",
   tast_new: "Νέα γευσιγνωσία",
@@ -15054,6 +15422,25 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  bak_title: "Резервне копіювання даних",
+  bak_every_label: "Автоматична резервна копія (JSON)",
+  bak_off: "Вимк.",
+  bak_daily: "Щодня",
+  bak_weekly: "Щотижня",
+  bak_monthly: "Щомісяця",
+  bak_keep_label: "Скільки копій зберігати",
+  bak_photos: "Додавати фото (більші файли)",
+  bak_auto_note: "Виконується під час відкриття застосунку або повернення до нього, щойно настає час копії.",
+  bak_where: "Зберігається в застосунку «Файли» у розділі «На моєму iPhone» › Weinkeller › Sicherungen.",
+  bak_web_hint: "Автоматичні копії у файли доступні лише в застосунку для iPhone. Тут можна будь-коли зберегти копію або поділитися нею.",
+  bak_now: "Створити копію зараз",
+  bak_last: "Остання копія: {d}",
+  bak_never: "Резервних копій ще немає",
+  bak_share_last: "Поділитися останньою копією / зберегти в iCloud",
+  bak_restore_title: "Відновити з резервної копії",
+  bak_restore_none: "Файлів резервних копій ще немає",
+  bak_done: "Резервну копію збережено ✓",
+  bak_fail: "Не вдалося створити резервну копію",
   tast_btn: "🥂 Дегустації",
   tast_title: "Дегустації вин",
   tast_new: "Нова дегустація",
@@ -15614,6 +16001,25 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  bak_title: "データのバックアップ",
+  bak_every_label: "自動バックアップ（JSON）",
+  bak_off: "オフ",
+  bak_daily: "毎日",
+  bak_weekly: "毎週",
+  bak_monthly: "毎月",
+  bak_keep_label: "保持するバックアップ数",
+  bak_photos: "写真もバックアップ（ファイルが大きくなります）",
+  bak_auto_note: "アプリを開いたとき、またはアプリに戻ったときに、バックアップの時期になっていれば実行されます。",
+  bak_where: "「ファイル」App の「このiPhone内」›「Weinkeller」›「Sicherungen」に保存されます。",
+  bak_web_hint: "ファイルへの自動バックアップはiPhoneアプリでのみ利用できます。ここではいつでもバックアップを保存または共有できます。",
+  bak_now: "今すぐバックアップ",
+  bak_last: "前回のバックアップ：{d}",
+  bak_never: "バックアップはまだありません",
+  bak_share_last: "最新のバックアップを共有 / iCloudに保存",
+  bak_restore_title: "バックアップから復元",
+  bak_restore_none: "バックアップファイルはまだありません",
+  bak_done: "バックアップを保存しました ✓",
+  bak_fail: "バックアップに失敗しました",
   tast_btn: "🥂 試飲会",
   tast_title: "試飲会",
   tast_new: "新しい試飲会",
@@ -16174,6 +16580,25 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  bak_title: "데이터 백업",
+  bak_every_label: "자동 백업 (JSON)",
+  bak_off: "끔",
+  bak_daily: "매일",
+  bak_weekly: "매주",
+  bak_monthly: "매월",
+  bak_keep_label: "보관할 백업 수",
+  bak_photos: "사진도 백업 (파일이 커져요)",
+  bak_auto_note: "앱을 열거나 앱으로 돌아왔을 때 백업할 시간이 되었다면 실행돼요.",
+  bak_where: "파일 앱의 ‘나의 iPhone’ › Weinkeller › Sicherungen에 저장돼요.",
+  bak_web_hint: "파일로 자동 백업하는 기능은 iPhone 앱에서만 사용할 수 있어요. 여기서는 언제든 백업을 저장하거나 공유할 수 있어요.",
+  bak_now: "지금 백업",
+  bak_last: "마지막 백업: {d}",
+  bak_never: "아직 백업이 없어요",
+  bak_share_last: "마지막 백업 공유 / iCloud에 저장",
+  bak_restore_title: "백업에서 복원",
+  bak_restore_none: "아직 백업 파일이 없어요",
+  bak_done: "백업을 저장했어요 ✓",
+  bak_fail: "백업에 실패했어요",
   tast_btn: "🥂 와인 시음회",
   tast_title: "와인 시음회",
   tast_new: "새 시음회",
@@ -16734,6 +17159,25 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  bak_title: "数据备份",
+  bak_every_label: "自动备份（JSON）",
+  bak_off: "关闭",
+  bak_daily: "每天",
+  bak_weekly: "每周",
+  bak_monthly: "每月",
+  bak_keep_label: "保留的备份数",
+  bak_photos: "同时备份照片（文件较大）",
+  bak_auto_note: "打开 App 或返回 App 时，如果到了备份时间，就会自动运行。",
+  bak_where: "保存在“文件”App 的“我的 iPhone” › Weinkeller › Sicherungen 中。",
+  bak_web_hint: "自动备份到文件仅限 iPhone App。在这里你可以随时保存或分享备份。",
+  bak_now: "立即备份",
+  bak_last: "上次备份：{d}",
+  bak_never: "暂无备份",
+  bak_share_last: "分享最近的备份 / 存储到 iCloud",
+  bak_restore_title: "从备份恢复",
+  bak_restore_none: "暂无备份文件",
+  bak_done: "备份已保存 ✓",
+  bak_fail: "备份失败",
   tast_btn: "🥂 品酒会",
   tast_title: "品酒会",
   tast_new: "新建品酒会",
@@ -17294,6 +17738,25 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  bak_title: "डेटा बैकअप",
+  bak_every_label: "ऑटोमैटिक बैकअप (JSON)",
+  bak_off: "बंद",
+  bak_daily: "रोज़ाना",
+  bak_weekly: "साप्ताहिक",
+  bak_monthly: "मासिक",
+  bak_keep_label: "रखने के लिए बैकअप",
+  bak_photos: "फ़ोटो भी बैकअप करें (बड़ी फ़ाइलें)",
+  bak_auto_note: "बैकअप का समय होते ही ऐप खोलने या ऐप में वापस आने पर चलता है।",
+  bak_where: "फ़ाइलें ऐप में “मेरे iPhone पर” › Weinkeller › Sicherungen में सेव होता है।",
+  bak_web_hint: "फ़ाइलों में ऑटोमैटिक बैकअप सिर्फ़ iPhone ऐप में उपलब्ध है। यहाँ आप कभी भी बैकअप सेव या शेयर कर सकते हैं।",
+  bak_now: "अभी बैकअप लें",
+  bak_last: "पिछला बैकअप: {d}",
+  bak_never: "अभी तक कोई बैकअप नहीं",
+  bak_share_last: "पिछला बैकअप शेयर करें / iCloud में सेव करें",
+  bak_restore_title: "बैकअप से रीस्टोर करें",
+  bak_restore_none: "अभी तक कोई बैकअप फ़ाइल नहीं",
+  bak_done: "बैकअप सेव हो गया ✓",
+  bak_fail: "बैकअप विफल रहा",
   tast_btn: "🥂 वाइन टेस्टिंग",
   tast_title: "वाइन टेस्टिंग",
   tast_new: "नई वाइन टेस्टिंग",
@@ -18321,6 +18784,69 @@ async function tastPdf(mode) {
     showToast(t('toast_pdf'));
   } catch (err) { exportFailed(err); }
 }
+// ── Automatische JSON-Sicherung (iPhone-App): schreibt in Documents/Sicherungen (in der Dateien-App sichtbar). Fällig wird sie beim Öffnen der App und bei der Rückkehr in die App ──
+var BAK_DIR = 'Sicherungen', BAK_RE = /^weinkeller-sicherung-(\d{4}-\d{2}-\d{2})\.json$/, bakRunning = false;
+function bakFs() { const C = window.Capacitor; return isNativeApp() && C && C.Plugins && C.Plugins.Filesystem ? C.Plugins.Filesystem : null; }
+function bakCfg() {
+  const b = settings.autoBackup || {};
+  return { every: ['off', 'daily', 'weekly', 'monthly'].includes(b.every) ? b.every : 'off', keep: [3, 7, 14, 30].includes(b.keep) ? b.keep : 7, photos: b.photos !== false, last: Number(b.last) || 0 };
+}
+function bakSet(p) { settings.autoBackup = Object.assign({}, bakCfg(), p); saveSettings(); }
+function bakMs(e) { return e === 'daily' ? 864e5 : e === 'weekly' ? 7 * 864e5 : 30 * 864e5; }
+function bakDue() { const c = bakCfg(); return c.every !== 'off' && (!c.last || Date.now() - c.last >= bakMs(c.every) - 3600000); }   // eine Stunde Toleranz
+function bakDay() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function bakNames(r) { return ((r && r.files) || []).map(f => typeof f === 'string' ? f : f && f.name).filter(n => n && BAK_RE.test(n)).sort().reverse(); }
+async function bakList() { const P = bakFs(); if (!P) return []; try { return bakNames(await P.readdir({ path: BAK_DIR, directory: 'DOCUMENTS' })); } catch (e) { return []; } }
+async function bakPrune() {
+  const P = bakFs(); if (!P) return;
+  const names = await bakList(), keep = bakCfg().keep;
+  for (const n of names.slice(keep)) { try { await P.deleteFile({ path: BAK_DIR + '/' + n, directory: 'DOCUMENTS' }); } catch (e) {} }
+}
+async function bakRun(manual) {
+  const P = bakFs();
+  if (!P) { if (manual) exportJSON(); return; }   // im Browser: Datei speichern bzw. teilen
+  if (bakRunning) return;
+  bakRunning = true;
+  try {
+    const name = 'weinkeller-sicherung-' + bakDay() + '.json';
+    await P.writeFile({ path: BAK_DIR + '/' + name, data: JSON.stringify(buildBackupObject(bakCfg().photos)), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
+    bakSet({ last: Date.now() });
+    await bakPrune();
+    if (manual) showToast(t('bak_done'));
+  } catch (e) { if (manual) showToast(t('bak_fail')); }
+  bakRunning = false;
+  try { bakRender(); } catch (e) {}
+}
+function bakCheck() { if (bakFs() && bakDue() && !bakRunning) bakRun(false); }
+async function bakShareLast() {
+  const P = bakFs(), names = await bakList(); if (!P || !names.length) return;
+  try { const r = await P.readFile({ path: BAK_DIR + '/' + names[0], directory: 'DOCUMENTS', encoding: 'utf8' }); await saveFile(names[0], new Blob([r.data], { type: 'application/json;charset=utf-8' })); } catch (err) { exportFailed(err); }
+}
+async function bakRestore(name) {
+  const P = bakFs(); if (!P || !BAK_RE.test(name)) return;
+  try { const r = await P.readFile({ path: BAK_DIR + '/' + name, directory: 'DOCUMENTS', encoding: 'utf8' }); importBackupData(JSON.parse(r.data)); } catch (e) { showToast(t('toast_import_fail')); }
+}
+function bakChange(key, v) { bakSet({ [key]: v }); if (key === 'every' && v !== 'off') bakCheck(); bakRender(); }
+function bakRender() {
+  const box = document.getElementById('bak-body'); if (!box) return;
+  const native = !!bakFs(), c = bakCfg();
+  const sel = (id, opts, cur, fn) => '<select onchange="' + fn + '">' + opts.map(([v, l]) => '<option value="' + v + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>';
+  let h = '';
+  if (native) {
+    h += '<div class="form-group"><label>' + esc(t('bak_every_label')) + '</label>' + sel('e', [['off', t('bak_off')], ['daily', t('bak_daily')], ['weekly', t('bak_weekly')], ['monthly', t('bak_monthly')]], c.every, "bakChange('every', this.value)") + '</div>' +
+      '<div class="form-group"><label>' + esc(t('bak_keep_label')) + '</label>' + sel('k', [3, 7, 14, 30].map(n => [n, String(n)]), c.keep, "bakChange('keep', parseInt(this.value))") + '</div>' +
+      '<label class="tast-fin"><input type="checkbox"' + (c.photos ? ' checked' : '') + ' onchange="bakChange(\'photos\', this.checked)"><span>' + esc(t('bak_photos')) + '</span></label>' +
+      '<div class="qr-hint" style="margin:6px 0">' + esc(t('bak_auto_note')) + '</div><div class="qr-hint" style="margin:6px 0">' + esc(t('bak_where')) + '</div>' +
+      '<div class="qr-hint" style="margin:6px 0;font-weight:700" id="bak-last">' + esc(c.last ? t('bak_last', { d: new Date(c.last).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' }) }) : t('bak_never')) + '</div>';
+  } else h += '<div class="qr-hint" style="margin:6px 0">' + esc(t('bak_web_hint')) + '</div>';
+  h += '<div class="btn-row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn-primary" onclick="bakRun(true)">' + esc(t('bak_now')) + '</button>' + (native ? '<button class="btn-secondary" onclick="bakShareLast()">' + esc(t('bak_share_last')) + '</button>' : '') + '</div>';
+  if (native) h += '<div class="stats-title" style="margin-top:16px">' + esc(t('bak_restore_title')) + '</div><div id="bak-list"></div>';
+  box.innerHTML = h;
+  if (native) bakList().then(names => {
+    const el = document.getElementById('bak-list'); if (!el) return;
+    el.innerHTML = names.length ? names.map(n => { const d = BAK_RE.exec(n)[1].split('-'); const dt = new Date(+d[0], +d[1] - 1, +d[2]); return '<div class="tast-pick-row" onclick="bakRestore(\'' + n + '\')"><div>' + esc(dt.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long', year: 'numeric' })) + '<small>' + esc(n) + '</small></div><span>↺</span></div>'; }).join('') : '<div class="lvl-empty">' + esc(t('bak_restore_none')) + '</div>';
+  });
+}
 function setLanguage(l) {
   const was = settings.lang, oldCur = settings.currency;
   settings.lang = l;
@@ -18372,6 +18898,7 @@ function showTab(name, btn) {
     updateCreditsUI(); refreshCredits();
     renderRackSetup();
     renderSetupSync();
+    bakRender();
   }
 }
 
@@ -21176,8 +21703,13 @@ async function exportPDF() {
   } catch (err) { exportFailed(err); }
 }
 
+function buildBackupObject(withPhotos) {
+  const o = { app: 'weinkeller', version: 2, dv: 2, exportedAt: new Date().toISOString(), wines, wishes, drunkWines, tastings, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '' };
+  o.photos = withPhotos === false ? {} : Object.fromEntries(wines.map(w => w.photo).concat(drunkWines.map(d => d.tphoto)).filter(id => id && photoCache.has(id)).map(id => [id, photoCache.get(id)]));
+  return o;
+}
 async function exportJSON() {
-  const backup = { app: 'weinkeller', version: 2, dv: 2, exportedAt: new Date().toISOString(), wines, wishes, drunkWines, tastings, racks: settings.racks || [], cellars: settings.cellars || [], owner: settings.owner || '', photos: Object.fromEntries(wines.map(w => w.photo).concat(drunkWines.map(d => d.tphoto)).filter(id => id && photoCache.has(id)).map(id => [id, photoCache.get(id)])) };
+  const backup = buildBackupObject(true);
   try {
     await saveFile('weinkeller_backup.json', new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' }));
     showToast(t('toast_backup'));
@@ -21195,15 +21727,22 @@ function importJSON(e) {
   const input = e.target;
   const r = new FileReader();
   r.onload = ev => {
-    try {
-      const data = JSON.parse(ev.target.result);
+    try { importBackupData(JSON.parse(ev.target.result)); } catch { showToast(t('toast_import_fail')); }
+    input.value = '';
+  };
+  r.readAsText(file);
+}
+// Sicherungsdaten einspielen (Datei-Import und "Aus Sicherung wiederherstellen"); wirft bei unbrauchbaren Daten, fragt vor dem Ersetzen
+function importBackupData(data) {
+  {
+    {
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('format');
       const hasW = Array.isArray(data.wines), hasWish = Array.isArray(data.wishes), hasD = Array.isArray(data.drunkWines);
       if (!hasW && !hasWish && !hasD) throw new Error('empty');
       // Erst bereinigen, dann den Nutzer fragen, bevor bestehende Daten ersetzt werden
       const nw = hasW ? cleanWines(data.wines) : null, nwish = hasWish ? cleanWishes(data.wishes) : null, nd = hasD ? cleanDrunk(data.drunkWines) : null;
       if ((wines.length || wishes.length || drunkWines.length) &&
-          !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }))) { input.value = ''; return; }
+          !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }))) return false;
       if (nw) { nw.forEach(w => { delete goneMap('wines')[w.id]; }); saveSettings(); }
       if (nwish) { nwish.forEach(w => { delete goneMap('wishes')[w.id]; }); saveSettings(); }
       if (nw) { wines = nw; save(); restorePhotos(data.photos, nw).then(() => { try { rerenderActive(); } catch (e) {} }); }
@@ -21214,10 +21753,9 @@ function importJSON(e) {
       if (typeof data.owner === 'string') { settings.owner = cleanStr(data.owner, 60); saveSettings(); }
       renderKeller();
       showToast(t('toast_import_ok'));
-    } catch { showToast(t('toast_import_fail')); }
-    input.value = '';
-  };
-  r.readAsText(file);
+      return true;
+    }
+  }
 }
 
 // Trennzeichen aus der Kopfzeile erkennen (Komma, Semikolon wie bei deutschem Excel, oder Tabulator)
@@ -21352,10 +21890,11 @@ syncOnLoad();
 let lastVisSync = Date.now();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Date.now() - lastVisSync > 20000) { lastVisSync = Date.now(); syncNow(true); recoverPurchases(); }
-  if (document.visibilityState === 'visible') scheduleRemindSoon();
+  if (document.visibilityState === 'visible') { scheduleRemindSoon(); bakCheck(); }
 });
 splashInit();
 initRemind();
+setTimeout(bakCheck, 6000);
 // Setup: Abschnitte einklappbar; der Zustand wird nur auf diesem Gerät gemerkt (Bequemlichkeit, ohne Speicher funktioniert alles). "Allgemein" ist beim ersten Start offen, der Rest zu.
 document.querySelectorAll('details.setup-fold[data-fold]').forEach((d) => {
   const key = 'wk_fold_' + d.dataset.fold;
