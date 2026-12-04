@@ -1411,7 +1411,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-11-29</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-04</span></div>
       </div>
     </details>
   </div>
@@ -1552,6 +1552,14 @@ input[type="file"] { display: none; }
             <div class="desc" id="sync-status" data-i18n="sync_status_idle">Noch nicht synchronisiert</div>
           </div>
         </div>
+        <div class="export-card" onclick="cloudVersionsOpen()" style="margin-top:10px">
+          <div class="export-icon">🕘</div>
+          <div class="export-info">
+            <div class="title" data-i18n="ver_title">Cloud-Versionen</div>
+            <div class="desc" data-i18n="ver_desc">Frühere Stände der letzten 30 Tage wiederherstellen</div>
+          </div>
+        </div>
+        <div id="cloud-versions" style="margin-top:6px"></div>
         <div id="sync-code-show" style="display:none; font-size:13px; font-weight:700; color:var(--red-text); margin-top:10px; word-break:break-all"></div>
         <div class="rack-add-row" style="margin-top:10px">
           <input id="sync-email-input" type="email" placeholder="Deine E-Mail (optional)" data-i18n-ph="sync_email_ph">
@@ -1854,6 +1862,21 @@ input[type="file"] { display: none; }
 </div>
 
 <!-- KI-GUTHABEN AUFLADEN (In-App-Kauf) -->
+<!-- CLOUD-SICHERUNG ANBIETEN / GEFUNDENE SICHERUNG LADEN -->
+<div class="modal-overlay" id="cloud-offer-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 id="co-title"></h2>
+    <p id="co-text" style="font-size:14px; line-height:1.5; color:var(--text-muted); margin:6px 0 14px"></p>
+    <div class="btn-row" style="flex-direction:column">
+      <button class="btn-primary" id="co-main" onclick="cloudOfferMain()"></button>
+      <button class="btn-secondary" id="co-code" onclick="cloudOfferCode()" data-i18n="co_have_code">Ich habe schon einen Code</button>
+      <button class="btn-secondary" id="co-later" onclick="cloudOfferLater()" data-i18n="co_later">Später</button>
+      <button class="btn-secondary" id="co-never" onclick="cloudOfferNever()" data-i18n="co_never">Nicht mehr fragen</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="iap-modal">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -2499,10 +2522,10 @@ function dropGone(kind, list) { const m = (settings.gone || {})[kind]; return m 
 function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wishes', wishes); tastings = dropGone('tastings', tastings); }
 function setStamp(v) { dataStamp = v; safeSet(STAMP_KEY, String(v)); }
 function setSyncBase(v) { syncBase = v; try { localStorage.setItem(SYNCBASE_KEY, String(v)); } catch (e) {} }
-async function cloudCall(op, extra) {
+async function cloudCall(op, extra, code) {
   const resp = await fetch(SCAN_PROXY_URL + '/sync', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(Object.assign({ op, code: settings.syncCode }, extra || {}))
+    body: JSON.stringify(Object.assign({ op, code: code || settings.syncCode }, extra || {}))
   });
   if (!resp.ok) throw new Error('sync_http_' + resp.status);
   return resp.json();
@@ -2561,8 +2584,9 @@ async function syncCycle() {
     setStamp(Math.max(Date.now(), cloudAt + 1, dataStamp + 1)); rerenderActive();
   }
   if (!exists || localChanged || cloudChanged) {
-    const pr = await cloudCall('push', { data: collectData(), updatedAt: dataStamp });
+    const pr = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1 });
     if (pr && pr.stored) setSyncBase(dataStamp);
+    else if (pr && pr.shrink) await cloudShrinkAsk(pr);
     else if (pr && pr.newer && pr.data) {          // zwischenzeitlich hat ein weiteres Gerät hochgeladen: zusammenführen, erneut abgleichen
       mergeData(pr.data); setStamp(Math.max(Date.now(), (pr.updatedAt || 0) + 1, dataStamp + 1)); rerenderActive();
       cloudAgain = true;
@@ -2593,6 +2617,7 @@ async function createSyncCode() {
   try {
     await cloudCall('push', { data: collectData(), updatedAt: dataStamp });
     setSyncBase(dataStamp);
+    kcSave(code);
     showToast(t('sync_code_created'));
   } catch(e) { showToast(t('sync_fail')); }
   renderSetupSync();
@@ -2610,9 +2635,11 @@ function emailSyncCode() {
   if (to && to !== settings.email) { settings.email = to; saveSettings(); }
   window.location.href = buildCodeMailto(to);
 }
-async function connectSyncCode() {
+function connectSyncCode() {
   // Leerzeichen entfernen (Handy-Tastaturen und Kopieren/Einfügen fügen gern welche ein)
-  const typed = (document.getElementById('sync-code-input').value || '').replace(/\s+/g, '');
+  return connectWithCode((document.getElementById('sync-code-input').value || '').replace(/\s+/g, ''));
+}
+async function connectWithCode(typed) {
   if (typed.length < 6) { showToast(t('sync_code_invalid')); return; }
   const prev = { storage: settings.storage, syncCode: settings.syncCode };
   const restore = () => { settings.storage = prev.storage; settings.syncCode = prev.syncCode; };
@@ -2636,7 +2663,7 @@ async function connectSyncCode() {
         const cloudAt = r.updatedAt || 0;
         if (hasLocal) { mergeData(r.data); setStamp(Math.max(Date.now(), cloudAt + 1, dataStamp + 1)); setSyncBase(cloudAt); }
         else { applyData(r.data); setStamp(cloudAt); setSyncBase(cloudAt); }
-        rerenderActive(); showToast(t('sync_connected'));
+        rerenderActive(); showToast(t('sync_connected')); kcSave(code);
         if (hasLocal) cloudPushDebounced();           // zusammengeführten Stand hochladen
       }
     }
@@ -2676,6 +2703,117 @@ function renderSetupSync() {
   const emailIn = document.getElementById('sync-email-input');
   if (emailIn && !emailIn.value && settings.email) emailIn.value = settings.email;
 }
+// ═══════════════════════════════════════
+// CLOUD-SICHERUNG: Angebot, Sync-Code im iCloud-Schlüsselbund, Versionen, Schutz vor Datenverlust
+// ═══════════════════════════════════════
+// Der Sync-Code liegt zusätzlich im iCloud-Schlüsselbund (nur iPhone-App, Plugin SecureStorage): ein neues iPhone findet ihn selbst und kann den Keller zurückholen.
+// Jeder Zugriff ist abgesichert: ohne Plugin oder bei einem Fehler passiert einfach nichts.
+var KC_KEY = 'weinkeller_synccode';
+function kcPlugin() { const C = window.Capacitor; return isNativeApp() && C && C.Plugins && C.Plugins.SecureStorage ? C.Plugins.SecureStorage : null; }
+async function kcSave(code) {
+  const P = kcPlugin(); if (!P || !code) return false;
+  try { await P.internalSetItem({ prefixedKey: KC_KEY, data: code, sync: true }); settings.kcFor = code; saveSettings(); return true; } catch (e) { return false; }
+}
+async function kcLoad() {
+  const P = kcPlugin(); if (!P) return '';
+  try { const r = await P.internalGetItem({ prefixedKey: KC_KEY, sync: true }); const c = r && typeof r.data === 'string' ? r.data.trim() : ''; return /^[A-Za-z0-9_.-]{6,64}$/.test(c) ? c : ''; } catch (e) { return ''; }
+}
+function cloudCountOf(d) { return d && Array.isArray(d.wines) ? d.wines.length : 0; }
+function cloudLabel(n) { return n + ' ' + t('pill_wines'); }
+function cloudFmt(ms) { try { return new Date(ms).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+
+// Schutz: die Cloud meldet "shrink", wenn dieses Gerät viel weniger hat als die Cloud (z. B. neues Handy oder älterer Import)
+var shrinkAsked = false;
+async function cloudShrinkAsk(pr) {
+  if (shrinkAsked) return;            // pro Programmstart höchstens einmal fragen
+  shrinkAsked = true;
+  const p = { c: cloudLabel(pr.cloudCount), n: cloudLabel(pr.newCount) };
+  if (confirm(t('sync_shrink_load', p))) {
+    const r = await cloudCall('pull');
+    if (r && r.exists) { applyData(r.data); setStamp(r.updatedAt || Date.now()); setSyncBase(r.updatedAt || 0); rerenderActive(); showToast(t('sync_connected')); }
+  } else if (confirm(t('sync_shrink_overwrite', p))) {
+    const p2 = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1, force: 1 });
+    if (p2 && p2.stored) setSyncBase(dataStamp);
+  }
+}
+
+// Versionen: frühere Stände der letzten 30 Tage ansehen und zurückholen
+async function cloudVersionsOpen() {
+  const box = document.getElementById('cloud-versions'); if (!box) return;
+  if (!settings.syncCode) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="lvl-empty">…</div>';
+  try {
+    const r = await cloudCall('versions'), v = (r && r.versions) || [];
+    box.innerHTML = v.length ? v.map(x => '<div class="tast-pick-row" onclick="cloudVersionRestore(\'' + x.id + '\')"><div>' + esc(cloudFmt(x.u)) + '<small>' + esc(cloudLabel(x.w)) + (x.k === 'g' ? ' · ' + esc(t('ver_guard')) : '') + '</small></div><span>↺</span></div>').join('') : '<div class="lvl-empty">' + esc(t('ver_none')) + '</div>';
+  } catch (e) { box.innerHTML = '<div class="lvl-empty">' + esc(t('sync_fail')) + '</div>'; }
+}
+async function cloudVersionRestore(id) {
+  if (!/^[dg][0-9]{8,16}$/.test(id) || cloudBusy) return;
+  try {
+    const r = await cloudCall('version', { id });
+    if (!r || !r.found || !r.data) { showToast(t('ver_gone')); return; }
+    if (!confirm(t('ver_restore_confirm', { d: cloudFmt(r.updatedAt), n: cloudLabel(cloudCountOf(r.data)), cur: cloudLabel(wines.length) }))) return;
+    cloudBusy = true;
+    try {
+      const d = r.data;
+      // Wiederhergestellte Einträge sind ausdrücklich gewollt: ihre Löschvermerke entfernen, sonst würden sie gleich wieder ausgeblendet
+      [['wines', d.wines], ['wishes', d.wishes], ['tastings', d.tastings]].forEach(([k, arr]) => { if (Array.isArray(arr)) arr.forEach(x => { if (x && x.id) delete goneMap(k)[x.id]; }); });
+      applyData(d);
+      setStamp(Date.now());
+      rerenderActive();
+      const pr = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1, force: 1 });
+      if (pr && pr.stored) setSyncBase(dataStamp);
+      showToast(t('ver_restored'));
+    } finally { cloudBusy = false; }
+    cloudVersionsOpen();
+  } catch (e) { showToast(t('sync_fail')); }
+}
+
+// Angebot: beim Start einmal (danach alle 14 Tage, auf Wunsch nie wieder), solange die Cloud-Sicherung aus ist.
+// Findet die App auf einem neuen iPhone einen Code im iCloud-Schlüsselbund, bietet sie stattdessen an, den Keller zu laden.
+var cloudOfferState = null;
+async function cloudOfferCheck() {
+  try {
+    if (settings.storage === 'cloud' && settings.syncCode) { if (kcPlugin() && settings.kcFor !== settings.syncCode) kcSave(settings.syncCode); return; }
+    if (document.querySelector('.modal-overlay.show')) return;
+    const o = settings.cloudOffer || {};
+    const kc = await kcLoad();
+    if (kc && (!o.foundAt || Date.now() - o.foundAt > 3 * 864e5)) {
+      const r = await cloudCall('pull', {}, kc);
+      if (r && r.exists) { cloudOfferShow('found', { code: kc, n: cloudCountOf(r.data), at: r.updatedAt }); return; }
+    }
+    if (o.never || (o.at && Date.now() - o.at < 14 * 864e5)) return;
+    cloudOfferShow('offer');
+  } catch (e) { /* Angebot ist ein Zusatz */ }
+}
+function cloudOfferShow(mode, info) {
+  cloudOfferState = { mode, info: info || {} };
+  const found = mode === 'found';
+  document.getElementById('co-title').textContent = t(found ? 'co_found_title' : 'co_title');
+  document.getElementById('co-text').textContent = found ? t('co_found_text', { n: cloudLabel(info.n), d: cloudFmt(info.at) }) : t('co_text') + (kcPlugin() ? ' ' + t('co_text_kc') : '');
+  document.getElementById('co-main').textContent = t(found ? 'co_found_load' : 'co_enable');
+  document.getElementById('co-code').style.display = found ? 'none' : '';
+  document.getElementById('co-never').style.display = found ? 'none' : '';
+  document.getElementById('cloud-offer-modal').classList.add('show');
+}
+function cloudOfferSnooze(never) {
+  const o = settings.cloudOffer || {}, st = cloudOfferState || {};
+  if (st.mode === 'found') o.foundAt = Date.now(); else { o.at = Date.now(); if (never) o.never = true; }
+  settings.cloudOffer = o; saveSettings();
+}
+async function cloudOfferMain() {
+  const st = cloudOfferState || {};
+  closeModal('cloud-offer-modal');
+  if (st.mode === 'found') await connectWithCode(st.info.code); else await createSyncCode();
+}
+function cloudOfferCode() {
+  cloudOfferSnooze(false); closeModal('cloud-offer-modal');
+  showTab('setup', document.querySelector("[onclick=\"showTab('setup',this)\"]")); if (window.openSetupFold) window.openSetupFold('storage'); setStorage('cloud');
+  const inp = document.getElementById('sync-code-input'); if (inp) setTimeout(() => inp.focus(), 150);
+}
+function cloudOfferLater() { cloudOfferSnooze(false); closeModal('cloud-offer-modal'); }
+function cloudOfferNever() { cloudOfferSnooze(true); closeModal('cloud-offer-modal'); }
+
 async function syncOnLoad() {
   if (settings.storage === 'cloud' && settings.syncCode) { await syncNow(true); }
 }
@@ -4424,6 +4562,26 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  co_title: "In der Cloud sichern?",
+  co_text: "Deine Sammlung liegt bisher nur auf diesem Gerät. Wechselst du das Handy oder geht es verloren, ist sie weg. Mit der Cloud-Sicherung bleibt sie geschützt und lässt sich jederzeit zurückholen, auch frühere Stände der letzten 30 Tage. Der Zugang läuft über einen zufälligen Sync-Code.",
+  co_text_kc: "Der Code wird im iCloud-Schlüsselbund abgelegt, damit ein neues iPhone ihn selbst findet.",
+  co_enable: "Cloud-Sicherung einschalten",
+  co_have_code: "Ich habe schon einen Code",
+  co_later: "Später",
+  co_never: "Nicht mehr fragen",
+  co_found_title: "Sicherung in der Cloud gefunden",
+  co_found_text: "Zu deinem iCloud-Schlüsselbund gehört eine Cloud-Sicherung mit {n} (Stand {d}). Jetzt auf dieses Gerät laden?",
+  co_found_load: "Sicherung laden",
+  sync_shrink_load: "Die Cloud enthält {c}, dieses Gerät nur {n}. Möglicherweise fehlen hier Daten, zum Beispiel nach einem Gerätewechsel.\n\nCloud-Stand auf dieses Gerät laden? (empfohlen)",
+  sync_shrink_overwrite: "Dann den Cloud-Stand mit den {n} dieses Geräts überschreiben?\n\nDer bisherige Cloud-Stand bleibt 30 Tage als Version erhalten.",
+  ver_title: "Cloud-Versionen",
+  ver_desc: "Frühere Stände der letzten 30 Tage wiederherstellen",
+  ver_none: "Noch keine Versionen vorhanden",
+  ver_guard: "vor einer großen Änderung gesichert",
+  ver_restore_confirm: "Stand vom {d} mit {n} wiederherstellen?\n\nDer aktuelle Stand ({cur}) wird ersetzt und bleibt als Version erhalten.",
+  ver_gone: "Diese Version ist nicht mehr vorhanden",
+  ver_restored: "Version wiederhergestellt ✓",
+  import_cloud_note: "Die Cloud-Sicherung ist eingeschaltet: Der Import ersetzt auch den Cloud-Stand. Der bisherige Cloud-Stand bleibt 30 Tage als Version erhalten.",
   bak_title: "Datensicherung",
   bak_every_label: "Automatische Sicherung (JSON)",
   bak_off: "Aus",
@@ -5000,6 +5158,26 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  co_title: "Back up to the cloud?",
+  co_text: "Your collection is only stored on this device so far. If you change phones or lose this one, it is gone. With cloud backup it stays protected and can be brought back at any time, including earlier versions from the last 30 days. Access works through a random sync code.",
+  co_text_kc: "The code is kept in iCloud Keychain so that a new iPhone can find it by itself.",
+  co_enable: "Turn on cloud backup",
+  co_have_code: "I already have a code",
+  co_later: "Later",
+  co_never: "Don't ask again",
+  co_found_title: "Cloud backup found",
+  co_found_text: "A cloud backup with {n} (as of {d}) belongs to your iCloud Keychain. Load it onto this device now?",
+  co_found_load: "Load backup",
+  sync_shrink_load: "The cloud contains {c}, this device only {n}. Data may be missing here, for example after switching devices.\n\nLoad the cloud version onto this device? (recommended)",
+  sync_shrink_overwrite: "Then overwrite the cloud version with the {n} on this device?\n\nThe previous cloud version stays available as a version for 30 days.",
+  ver_title: "Cloud versions",
+  ver_desc: "Restore earlier versions from the last 30 days",
+  ver_none: "No versions yet",
+  ver_guard: "saved before a large change",
+  ver_restore_confirm: "Restore the version from {d} with {n}?\n\nThe current version ({cur}) will be replaced and stays available as a version.",
+  ver_gone: "This version no longer exists",
+  ver_restored: "Version restored ✓",
+  import_cloud_note: "Cloud backup is turned on: the import also replaces the cloud version. The previous cloud version stays available as a version for 30 days.",
   bak_title: "Data backup",
   bak_every_label: "Automatic backup (JSON)",
   bak_off: "Off",
@@ -5576,6 +5754,26 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  co_title: "¿Hacer una copia en la nube?",
+  co_text: "Hasta ahora tu colección solo está en este dispositivo. Si cambias de móvil o lo pierdes, desaparece. Con la copia en la nube queda protegida y puedes recuperarla cuando quieras, incluso versiones anteriores de los últimos 30 días. El acceso funciona con un código de sync aleatorio.",
+  co_text_kc: "El código se guarda en el Llavero de iCloud para que un iPhone nuevo lo encuentre por sí solo.",
+  co_enable: "Activar la copia en la nube",
+  co_have_code: "Ya tengo un código",
+  co_later: "Más tarde",
+  co_never: "No volver a preguntar",
+  co_found_title: "Copia encontrada en la nube",
+  co_found_text: "Tu Llavero de iCloud tiene asociada una copia en la nube con {n} (del {d}). ¿Cargarla ahora en este dispositivo?",
+  co_found_load: "Cargar copia",
+  sync_shrink_load: "La nube contiene {c}, este dispositivo solo {n}. Puede que aquí falten datos, por ejemplo tras cambiar de dispositivo.\n\n¿Cargar la versión de la nube en este dispositivo? (recomendado)",
+  sync_shrink_overwrite: "¿Entonces sobrescribir la versión de la nube con los {n} de este dispositivo?\n\nLa versión anterior de la nube se conserva como versión durante 30 días.",
+  ver_title: "Versiones en la nube",
+  ver_desc: "Restaura versiones anteriores de los últimos 30 días",
+  ver_none: "Aún no hay versiones",
+  ver_guard: "guardada antes de un cambio importante",
+  ver_restore_confirm: "¿Restaurar la versión del {d} con {n}?\n\nLa versión actual ({cur}) se sustituirá y se conservará como versión.",
+  ver_gone: "Esta versión ya no existe",
+  ver_restored: "Versión restaurada ✓",
+  import_cloud_note: "La copia en la nube está activada: la importación también sustituye la versión de la nube. La versión anterior de la nube se conserva como versión durante 30 días.",
   bak_title: "Copia de seguridad de datos",
   bak_every_label: "Copia automática (JSON)",
   bak_off: "Desactivada",
@@ -6152,6 +6350,26 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  co_title: "Säkerhetskopiera i molnet?",
+  co_text: "Hittills finns din samling bara på den här enheten. Byter du mobil eller tappar bort den är samlingen borta. Med molnbackup är den skyddad och kan hämtas tillbaka när som helst, även tidigare versioner från de senaste 30 dagarna. Åtkomsten sker via en slumpmässig synk-kod.",
+  co_text_kc: "Koden sparas i iCloud-nyckelring så att en ny iPhone hittar den själv.",
+  co_enable: "Aktivera molnbackup",
+  co_have_code: "Jag har redan en kod",
+  co_later: "Senare",
+  co_never: "Fråga inte igen",
+  co_found_title: "Säkerhetskopia hittades i molnet",
+  co_found_text: "Din iCloud-nyckelring har en molnbackup med {n} (från {d}). Vill du ladda ned den till den här enheten nu?",
+  co_found_load: "Ladda säkerhetskopia",
+  sync_shrink_load: "Molnet innehåller {c}, den här enheten bara {n}. Data kan saknas här, till exempel efter ett enhetsbyte.\n\nLadda molnversionen till den här enheten? (rekommenderas)",
+  sync_shrink_overwrite: "Ska molnversionen då skrivas över med de {n} som finns på den här enheten?\n\nDen tidigare molnversionen sparas som en version i 30 dagar.",
+  ver_title: "Molnversioner",
+  ver_desc: "Återställ tidigare versioner från de senaste 30 dagarna",
+  ver_none: "Inga versioner ännu",
+  ver_guard: "sparad före en stor ändring",
+  ver_restore_confirm: "Återställa versionen från {d} med {n}?\n\nDen nuvarande versionen ({cur}) ersätts och sparas som en version.",
+  ver_gone: "Den här versionen finns inte längre",
+  ver_restored: "Versionen återställd ✓",
+  import_cloud_note: "Molnbackup är aktiverad: importen ersätter även molnversionen. Den tidigare molnversionen sparas som en version i 30 dagar.",
   bak_title: "Datasäkerhetskopiering",
   bak_every_label: "Automatisk säkerhetskopia (JSON)",
   bak_off: "Av",
@@ -6728,6 +6946,26 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  co_title: "Tage backup i skyen?",
+  co_text: "Indtil videre ligger din samling kun på denne enhed. Skifter du telefon, eller mister du den, er samlingen væk. Med skybackup er den beskyttet og kan hentes tilbage når som helst, også tidligere versioner fra de seneste 30 dage. Adgangen sker via en tilfældig synk-kode.",
+  co_text_kc: "Koden gemmes i iCloud-nøglering, så en ny iPhone selv kan finde den.",
+  co_enable: "Slå skybackup til",
+  co_have_code: "Jeg har allerede en kode",
+  co_later: "Senere",
+  co_never: "Spørg ikke igen",
+  co_found_title: "Backup fundet i skyen",
+  co_found_text: "Din iCloud-nøglering har en skybackup med {n} (fra {d}). Vil du hente den til denne enhed nu?",
+  co_found_load: "Hent backup",
+  sync_shrink_load: "Skyen indeholder {c}, denne enhed kun {n}. Der mangler måske data her, for eksempel efter et enhedsskift.\n\nHente skyversionen til denne enhed? (anbefales)",
+  sync_shrink_overwrite: "Skal skyversionen så overskrives med de {n} på denne enhed?\n\nDen tidligere skyversion gemmes som en version i 30 dage.",
+  ver_title: "Skyversioner",
+  ver_desc: "Gendan tidligere versioner fra de seneste 30 dage",
+  ver_none: "Ingen versioner endnu",
+  ver_guard: "gemt før en stor ændring",
+  ver_restore_confirm: "Gendanne versionen fra {d} med {n}?\n\nDen nuværende version ({cur}) erstattes og gemmes som en version.",
+  ver_gone: "Denne version findes ikke længere",
+  ver_restored: "Version gendannet ✓",
+  import_cloud_note: "Skybackup er slået til: Importen erstatter også skyversionen. Den tidligere skyversion gemmes som en version i 30 dage.",
   bak_title: "Databackup",
   bak_every_label: "Automatisk backup (JSON)",
   bak_off: "Fra",
@@ -7304,6 +7542,26 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  co_title: "Varmuuskopioidaanko pilveen?",
+  co_text: "Toistaiseksi kokoelmasi on vain tällä laitteella. Jos vaihdat puhelinta tai se katoaa, kokoelma on poissa. Pilvivarmuuskopion avulla se pysyy suojattuna ja sen voi palauttaa milloin tahansa, myös aiempia versioita viimeisen 30 päivän ajalta. Pääsy toimii satunnaisen synkronointikoodin avulla.",
+  co_text_kc: "Koodi tallennetaan iCloud-avainnippuun, jotta uusi iPhone löytää sen itse.",
+  co_enable: "Ota pilvivarmuuskopiointi käyttöön",
+  co_have_code: "Minulla on jo koodi",
+  co_later: "Myöhemmin",
+  co_never: "Älä kysy uudelleen",
+  co_found_title: "Varmuuskopio löytyi pilvestä",
+  co_found_text: "iCloud-avainnippuusi kuuluu pilvivarmuuskopio, jossa on {n} (tilanne {d}). Ladataanko se nyt tälle laitteelle?",
+  co_found_load: "Lataa varmuuskopio",
+  sync_shrink_load: "Pilvessä on {c}, tällä laitteella vain {n}. Tietoja voi puuttua täältä, esimerkiksi laitteen vaihdon jälkeen.\n\nLadataanko pilviversio tälle laitteelle? (suositeltu)",
+  sync_shrink_overwrite: "Korvataanko pilviversio sitten tämän laitteen {n} sisältävällä versiolla?\n\nAiempi pilviversio säilyy versiona 30 päivää.",
+  ver_title: "Pilviversiot",
+  ver_desc: "Palauta aiempia versioita viimeisen 30 päivän ajalta",
+  ver_none: "Ei vielä versioita",
+  ver_guard: "tallennettu ennen suurta muutosta",
+  ver_restore_confirm: "Palautetaanko versio {d}, jossa on {n}?\n\nNykyinen versio ({cur}) korvataan ja se säilyy versiona.",
+  ver_gone: "Tätä versiota ei enää ole",
+  ver_restored: "Versio palautettu ✓",
+  import_cloud_note: "Pilvivarmuuskopiointi on käytössä: tuonti korvaa myös pilviversion. Aiempi pilviversio säilyy versiona 30 päivää.",
   bak_title: "Tietojen varmuuskopiointi",
   bak_every_label: "Automaattinen varmuuskopio (JSON)",
   bak_off: "Pois",
@@ -7880,6 +8138,26 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  co_title: "Сохранить резервную копию в облаке?",
+  co_text: "Пока ваша коллекция хранится только на этом устройстве. Если вы смените телефон или потеряете этот, коллекция пропадёт. С облачной копией она под защитой, и её можно вернуть в любой момент, в том числе прежние версии за последние 30 дней. Доступ работает через случайный код синхронизации.",
+  co_text_kc: "Код хранится в Связке ключей iCloud, чтобы новый iPhone нашёл его сам.",
+  co_enable: "Включить облачную копию",
+  co_have_code: "У меня уже есть код",
+  co_later: "Позже",
+  co_never: "Больше не спрашивать",
+  co_found_title: "В облаке найдена резервная копия",
+  co_found_text: "С вашей Связкой ключей iCloud связана облачная копия: {n} (по состоянию на {d}). Загрузить её на это устройство сейчас?",
+  co_found_load: "Загрузить копию",
+  sync_shrink_load: "В облаке {c}, на этом устройстве только {n}. Возможно, здесь не хватает данных, например после смены устройства.\n\nЗагрузить версию из облака на это устройство? (рекомендуется)",
+  sync_shrink_overwrite: "Тогда заменить версию в облаке данными этого устройства ({n})?\n\nПрежняя версия в облаке сохранится как версия на 30 дней.",
+  ver_title: "Версии в облаке",
+  ver_desc: "Восстановление прежних версий за последние 30 дней",
+  ver_none: "Версий пока нет",
+  ver_guard: "сохранено перед крупным изменением",
+  ver_restore_confirm: "Восстановить версию от {d}: {n}?\n\nТекущая версия ({cur}) будет заменена и сохранится как версия.",
+  ver_gone: "Этой версии больше нет",
+  ver_restored: "Версия восстановлена ✓",
+  import_cloud_note: "Облачная копия включена: импорт заменит и версию в облаке. Прежняя версия в облаке сохранится как версия на 30 дней.",
   bak_title: "Резервное копирование данных",
   bak_every_label: "Автоматическая резервная копия (JSON)",
   bak_off: "Выкл.",
@@ -8456,6 +8734,26 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  co_title: "Eseguire il backup nel cloud?",
+  co_text: "Finora la tua collezione si trova solo su questo dispositivo. Se cambi telefono o lo perdi, è persa. Con il backup nel cloud resta protetta e puoi recuperarla in qualsiasi momento, anche le versioni precedenti degli ultimi 30 giorni. L'accesso avviene tramite un codice di sync casuale.",
+  co_text_kc: "Il codice viene salvato nel Portachiavi iCloud, così un nuovo iPhone può trovarlo da solo.",
+  co_enable: "Attiva il backup nel cloud",
+  co_have_code: "Ho già un codice",
+  co_later: "Più tardi",
+  co_never: "Non chiedere più",
+  co_found_title: "Backup trovato nel cloud",
+  co_found_text: "Al tuo Portachiavi iCloud è associato un backup nel cloud con {n} (del {d}). Vuoi caricarlo ora su questo dispositivo?",
+  co_found_load: "Carica backup",
+  sync_shrink_load: "Il cloud contiene {c}, questo dispositivo solo {n}. Qui potrebbero mancare dei dati, ad esempio dopo un cambio di dispositivo.\n\nCaricare la versione del cloud su questo dispositivo? (consigliato)",
+  sync_shrink_overwrite: "Allora sovrascrivere la versione del cloud con i {n} di questo dispositivo?\n\nLa versione precedente del cloud resta disponibile come versione per 30 giorni.",
+  ver_title: "Versioni nel cloud",
+  ver_desc: "Ripristina le versioni precedenti degli ultimi 30 giorni",
+  ver_none: "Ancora nessuna versione",
+  ver_guard: "salvata prima di una modifica importante",
+  ver_restore_confirm: "Ripristinare la versione del {d} con {n}?\n\nLa versione attuale ({cur}) verrà sostituita e resterà disponibile come versione.",
+  ver_gone: "Questa versione non esiste più",
+  ver_restored: "Versione ripristinata ✓",
+  import_cloud_note: "Il backup nel cloud è attivo: l'importazione sostituisce anche la versione del cloud. La versione precedente del cloud resta disponibile come versione per 30 giorni.",
   bak_title: "Backup dei dati",
   bak_every_label: "Backup automatico (JSON)",
   bak_off: "Disattivato",
@@ -9032,6 +9330,26 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  co_title: "Sauvegarder dans le cloud ?",
+  co_text: "Votre collection n'est pour l'instant stockée que sur cet appareil. Si vous changez de téléphone ou perdez celui-ci, elle est perdue. Avec la sauvegarde cloud, elle reste protégée et peut être restaurée à tout moment, y compris des versions antérieures des 30 derniers jours. L'accès se fait via un code de sync aléatoire.",
+  co_text_kc: "Le code est conservé dans le Trousseau iCloud afin qu'un nouvel iPhone puisse le retrouver tout seul.",
+  co_enable: "Activer la sauvegarde cloud",
+  co_have_code: "J'ai déjà un code",
+  co_later: "Plus tard",
+  co_never: "Ne plus demander",
+  co_found_title: "Sauvegarde trouvée dans le cloud",
+  co_found_text: "Une sauvegarde cloud ({n}, état du {d}) est associée à votre Trousseau iCloud. La charger sur cet appareil maintenant ?",
+  co_found_load: "Charger la sauvegarde",
+  sync_shrink_load: "Le cloud contient {c}, cet appareil seulement {n}. Il se peut que des données manquent ici, par exemple après un changement d'appareil.\n\nCharger la version du cloud sur cet appareil ? (recommandé)",
+  sync_shrink_overwrite: "Écraser alors la version du cloud par le contenu de cet appareil ({n}) ?\n\nLa version actuelle du cloud reste disponible pendant 30 jours.",
+  ver_title: "Versions cloud",
+  ver_desc: "Restaurer des versions antérieures des 30 derniers jours",
+  ver_none: "Aucune version pour le moment",
+  ver_guard: "sauvegardée avant une modification importante",
+  ver_restore_confirm: "Restaurer la version du {d} ({n}) ?\n\nLa version actuelle ({cur}) sera remplacée et restera disponible comme version.",
+  ver_gone: "Cette version n'existe plus",
+  ver_restored: "Version restaurée ✓",
+  import_cloud_note: "La sauvegarde cloud est activée : l'import remplace aussi la version du cloud. La version actuelle du cloud reste disponible pendant 30 jours.",
   bak_title: "Sauvegarde des données",
   bak_every_label: "Sauvegarde automatique (JSON)",
   bak_off: "Désactivée",
@@ -9608,6 +9926,26 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  co_title: "Zapisać kopię w chmurze?",
+  co_text: "Twoja kolekcja jest na razie przechowywana tylko na tym urządzeniu. Jeśli zmienisz telefon albo ten zgubisz, kolekcja przepadnie. Dzięki kopii zapasowej w chmurze pozostaje bezpieczna i możesz ją w każdej chwili przywrócić, także we wcześniejszych wersjach z ostatnich 30 dni. Dostęp działa za pomocą losowego kodu synchronizacji.",
+  co_text_kc: "Kod jest zapisany w Pęku kluczy iCloud, dzięki czemu nowy iPhone sam go znajdzie.",
+  co_enable: "Włącz kopię zapasową w chmurze",
+  co_have_code: "Mam już kod",
+  co_later: "Później",
+  co_never: "Nie pytaj więcej",
+  co_found_title: "Znaleziono kopię w chmurze",
+  co_found_text: "Z Twoim Pękiem kluczy iCloud powiązana jest kopia w chmurze ({n}, stan z {d}). Wczytać ją teraz na to urządzenie?",
+  co_found_load: "Wczytaj kopię",
+  sync_shrink_load: "W chmurze: {c}, na tym urządzeniu tylko: {n}. Możliwe, że brakuje tu danych, na przykład po zmianie urządzenia.\n\nWczytać wersję z chmury na to urządzenie? (zalecane)",
+  sync_shrink_overwrite: "Czy w takim razie nadpisać wersję w chmurze zawartością tego urządzenia ({n})?\n\nPoprzednia wersja z chmury będzie dostępna jeszcze przez 30 dni.",
+  ver_title: "Wersje w chmurze",
+  ver_desc: "Przywróć wcześniejsze wersje z ostatnich 30 dni",
+  ver_none: "Brak wersji",
+  ver_guard: "zapisano przed dużą zmianą",
+  ver_restore_confirm: "Przywrócić wersję z {d} ({n})?\n\nAktualna wersja ({cur}) zostanie zastąpiona i pozostanie dostępna jako wersja.",
+  ver_gone: "Ta wersja już nie istnieje",
+  ver_restored: "Wersja przywrócona ✓",
+  import_cloud_note: "Kopia zapasowa w chmurze jest włączona: import zastąpi też wersję w chmurze. Poprzednia wersja z chmury będzie dostępna jeszcze przez 30 dni.",
   bak_title: "Kopia zapasowa danych",
   bak_every_label: "Automatyczna kopia zapasowa (JSON)",
   bak_off: "Wył.",
@@ -10184,6 +10522,26 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  co_title: "Mented a felhőbe?",
+  co_text: "A gyűjteményed egyelőre csak ezen az eszközön van tárolva. Ha telefont váltasz, vagy elveszik, a gyűjtemény elvész. A felhős biztonsági mentéssel védett marad, bármikor visszaállíthatod, a legutóbbi 30 nap korábbi állapotait is. A hozzáférés egy véletlenszerű szinkronkóddal működik.",
+  co_text_kc: "A kódot az iCloud-kulcskarika őrzi, így egy új iPhone magától megtalálja.",
+  co_enable: "Felhős biztonsági mentés bekapcsolása",
+  co_have_code: "Már van kódom",
+  co_later: "Később",
+  co_never: "Ne kérdezd többé",
+  co_found_title: "Biztonsági mentés a felhőben",
+  co_found_text: "Az iCloud-kulcskarikádhoz tartozik egy felhős biztonsági mentés ({n}, állapot: {d}). Betöltöd most erre az eszközre?",
+  co_found_load: "Mentés betöltése",
+  sync_shrink_load: "A felhőben: {c}, ezen az eszközön csak: {n}. Lehet, hogy itt hiányoznak adatok, például eszközcsere után.\n\nBetöltöd a felhőbeli állapotot erre az eszközre? (ajánlott)",
+  sync_shrink_overwrite: "Akkor felülírod a felhőbeli állapotot ennek az eszköznek a tartalmával ({n})?\n\nA korábbi felhőbeli állapot 30 napig megmarad verzióként.",
+  ver_title: "Felhőverziók",
+  ver_desc: "A legutóbbi 30 nap korábbi állapotainak visszaállítása",
+  ver_none: "Még nincs verzió",
+  ver_guard: "nagyobb módosítás előtt mentve",
+  ver_restore_confirm: "Visszaállítod a(z) {d} állapotot ({n})?\n\nA jelenlegi állapot ({cur}) lecserélődik, és verzióként megmarad.",
+  ver_gone: "Ez a verzió már nem létezik",
+  ver_restored: "Verzió visszaállítva ✓",
+  import_cloud_note: "A felhős biztonsági mentés be van kapcsolva: az importálás a felhőbeli állapotot is lecseréli. A korábbi felhőbeli állapot 30 napig megmarad verzióként.",
   bak_title: "Adatmentés",
   bak_every_label: "Automatikus biztonsági mentés (JSON)",
   bak_off: "Ki",
@@ -10760,6 +11118,26 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  co_title: "Zálohovat do cloudu?",
+  co_text: "Vaše sbírka je zatím uložena jen v tomto zařízení. Pokud změníte telefon nebo o něj přijdete, sbírka je pryč. Se zálohou v cloudu zůstane chráněná a kdykoli ji můžete obnovit, včetně dřívějších verzí za posledních 30 dní. Přístup funguje pomocí náhodného synchronizačního kódu.",
+  co_text_kc: "Kód se ukládá do Klíčenky na iCloudu, aby ho nový iPhone našel sám.",
+  co_enable: "Zapnout zálohu v cloudu",
+  co_have_code: "Už kód mám",
+  co_later: "Později",
+  co_never: "Už se neptat",
+  co_found_title: "V cloudu byla nalezena záloha",
+  co_found_text: "K vaší Klíčence na iCloudu patří záloha v cloudu ({n}, stav z {d}). Načíst ji nyní do tohoto zařízení?",
+  co_found_load: "Načíst zálohu",
+  sync_shrink_load: "V cloudu: {c}, v tomto zařízení jen: {n}. Je možné, že zde chybí data, například po výměně zařízení.\n\nNačíst stav z cloudu do tohoto zařízení? (doporučeno)",
+  sync_shrink_overwrite: "Přepsat tedy stav v cloudu obsahem tohoto zařízení ({n})?\n\nDosavadní stav v cloudu zůstane 30 dní k dispozici jako verze.",
+  ver_title: "Verze v cloudu",
+  ver_desc: "Obnovit dřívější verze za posledních 30 dní",
+  ver_none: "Zatím žádné verze",
+  ver_guard: "zálohováno před velkou změnou",
+  ver_restore_confirm: "Obnovit stav z {d} ({n})?\n\nAktuální stav ({cur}) bude nahrazen a zůstane k dispozici jako verze.",
+  ver_gone: "Tato verze už neexistuje",
+  ver_restored: "Verze obnovena ✓",
+  import_cloud_note: "Záloha v cloudu je zapnutá: import nahradí i stav v cloudu. Dosavadní stav v cloudu zůstane 30 dní k dispozici jako verze.",
   bak_title: "Zálohování dat",
   bak_every_label: "Automatická záloha (JSON)",
   bak_off: "Vyp.",
@@ -11336,6 +11714,26 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  co_title: "Zálohovať do cloudu?",
+  co_text: "Vaša zbierka je zatiaľ uložená len v tomto zariadení. Ak zmeníte telefón alebo o neho prídete, zbierka je preč. So zálohou v cloude zostane chránená a kedykoľvek ju môžete obnoviť, vrátane skorších verzií za posledných 30 dní. Prístup funguje pomocou náhodného synchronizačného kódu.",
+  co_text_kc: "Kód sa ukladá do Kľúčenky na iCloude, aby ho nový iPhone našiel sám.",
+  co_enable: "Zapnúť zálohu v cloude",
+  co_have_code: "Kód už mám",
+  co_later: "Neskôr",
+  co_never: "Už sa nepýtať",
+  co_found_title: "V cloude sa našla záloha",
+  co_found_text: "K vašej Kľúčenke na iCloude patrí záloha v cloude ({n}, stav z {d}). Načítať ju teraz do tohto zariadenia?",
+  co_found_load: "Načítať zálohu",
+  sync_shrink_load: "V cloude: {c}, v tomto zariadení len: {n}. Je možné, že tu chýbajú dáta, napríklad po výmene zariadenia.\n\nNačítať stav z cloudu do tohto zariadenia? (odporúčané)",
+  sync_shrink_overwrite: "Prepísať teda stav v cloude obsahom tohto zariadenia ({n})?\n\nDoterajší stav v cloude zostane 30 dní k dispozícii ako verzia.",
+  ver_title: "Verzie v cloude",
+  ver_desc: "Obnoviť skoršie verzie za posledných 30 dní",
+  ver_none: "Zatiaľ žiadne verzie",
+  ver_guard: "zálohované pred veľkou zmenou",
+  ver_restore_confirm: "Obnoviť stav z {d} ({n})?\n\nAktuálny stav ({cur}) sa nahradí a zostane k dispozícii ako verzia.",
+  ver_gone: "Táto verzia už neexistuje",
+  ver_restored: "Verzia obnovená ✓",
+  import_cloud_note: "Záloha v cloude je zapnutá: import nahradí aj stav v cloude. Doterajší stav v cloude zostane 30 dní k dispozícii ako verzia.",
   bak_title: "Zálohovanie dát",
   bak_every_label: "Automatická záloha (JSON)",
   bak_off: "Vyp.",
@@ -11912,6 +12310,26 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  co_title: "Faci backup în cloud?",
+  co_text: "Colecția ta este stocată deocamdată doar pe acest dispozitiv. Dacă schimbi telefonul sau îl pierzi pe acesta, colecția dispare. Cu backup în cloud rămâne protejată și o poți restaura oricând, inclusiv versiuni anterioare din ultimele 30 de zile. Accesul funcționează printr-un cod de sincronizare aleatoriu.",
+  co_text_kc: "Codul este păstrat în iCloud Keychain, astfel încât un iPhone nou să îl găsească singur.",
+  co_enable: "Activează backup-ul în cloud",
+  co_have_code: "Am deja un cod",
+  co_later: "Mai târziu",
+  co_never: "Nu mă mai întreba",
+  co_found_title: "Backup găsit în cloud",
+  co_found_text: "Cu iCloud Keychain-ul tău este asociat un backup în cloud ({n}, din {d}). Îl încarci acum pe acest dispozitiv?",
+  co_found_load: "Încarcă backup-ul",
+  sync_shrink_load: "În cloud: {c}, pe acest dispozitiv doar: {n}. Este posibil să lipsească date aici, de exemplu după schimbarea dispozitivului.\n\nÎncarci versiunea din cloud pe acest dispozitiv? (recomandat)",
+  sync_shrink_overwrite: "Atunci suprascrii versiunea din cloud cu conținutul acestui dispozitiv ({n})?\n\nVersiunea anterioară din cloud rămâne disponibilă 30 de zile ca versiune.",
+  ver_title: "Versiuni în cloud",
+  ver_desc: "Restaurează versiuni anterioare din ultimele 30 de zile",
+  ver_none: "Nicio versiune deocamdată",
+  ver_guard: "salvat înainte de o modificare mare",
+  ver_restore_confirm: "Restaurezi versiunea din {d} ({n})?\n\nVersiunea curentă ({cur}) va fi înlocuită și rămâne disponibilă ca versiune.",
+  ver_gone: "Această versiune nu mai există",
+  ver_restored: "Versiune restaurată ✓",
+  import_cloud_note: "Backup-ul în cloud este activat: importul înlocuiește și versiunea din cloud. Versiunea anterioară din cloud rămâne disponibilă 30 de zile ca versiune.",
   bak_title: "Backup date",
   bak_every_label: "Backup automat (JSON)",
   bak_off: "Oprit",
@@ -12488,6 +12906,26 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  co_title: "Sigurnosno kopirati u oblak?",
+  co_text: "Vaša se zbirka za sada nalazi samo na ovom uređaju. Ako promijenite telefon ili ga izgubite, nestat će. Uz sigurnosnu kopiju u oblaku ostaje zaštićena i možete je u svakom trenutku vratiti, uključujući i ranija stanja iz posljednjih 30 dana. Pristup radi putem nasumičnog kôda za sinkronizaciju.",
+  co_text_kc: "Kôd se sprema u iCloud privjesak ključeva kako bi ga novi iPhone sam pronašao.",
+  co_enable: "Uključi sigurnosnu kopiju u oblaku",
+  co_have_code: "Već imam kôd",
+  co_later: "Kasnije",
+  co_never: "Ne pitaj više",
+  co_found_title: "Pronađena sigurnosna kopija u oblaku",
+  co_found_text: "Uz vaš iCloud privjesak ključeva postoji sigurnosna kopija u oblaku: {n} (stanje od {d}). Učitati je sada na ovaj uređaj?",
+  co_found_load: "Učitaj kopiju",
+  sync_shrink_load: "Oblak sadrži {c}, a ovaj uređaj samo {n}. Ovdje možda nedostaju podaci, na primjer nakon zamjene uređaja.\n\nUčitati stanje iz oblaka na ovaj uređaj? (preporučeno)",
+  sync_shrink_overwrite: "Prebrisati stanje u oblaku podacima s ovog uređaja ({n})?\n\nPrethodno stanje u oblaku ostaje 30 dana kao verzija.",
+  ver_title: "Verzije u oblaku",
+  ver_desc: "Vrati ranija stanja iz posljednjih 30 dana",
+  ver_none: "Još nema verzija",
+  ver_guard: "spremljeno prije velike promjene",
+  ver_restore_confirm: "Vratiti stanje od {d} ({n})?\n\nTrenutno stanje ({cur}) bit će zamijenjeno i ostaje dostupno kao verzija.",
+  ver_gone: "Ova verzija više ne postoji",
+  ver_restored: "Verzija vraćena ✓",
+  import_cloud_note: "Sigurnosna kopija u oblaku je uključena: uvoz zamjenjuje i stanje u oblaku. Prethodno stanje u oblaku ostaje 30 dana kao verzija.",
   bak_title: "Sigurnosna kopija podataka",
   bak_every_label: "Automatska sigurnosna kopija (JSON)",
   bak_off: "Isklj.",
@@ -13064,6 +13502,26 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  co_title: "Fazer cópia de segurança na nuvem?",
+  co_text: "A sua coleção está, por agora, apenas neste dispositivo. Se mudar de telemóvel ou o perder, ela desaparece. Com a cópia de segurança na nuvem, fica protegida e pode ser recuperada a qualquer momento, incluindo versões anteriores dos últimos 30 dias. O acesso é feito através de um código de sincronização aleatório.",
+  co_text_kc: "O código é guardado no Porta-chaves do iCloud, para que um novo iPhone o encontre sozinho.",
+  co_enable: "Ativar cópia de segurança na nuvem",
+  co_have_code: "Já tenho um código",
+  co_later: "Mais tarde",
+  co_never: "Não perguntar novamente",
+  co_found_title: "Cópia de segurança encontrada na nuvem",
+  co_found_text: "O seu Porta-chaves do iCloud tem uma cópia de segurança na nuvem com {n} (de {d}). Carregá-la agora neste dispositivo?",
+  co_found_load: "Carregar cópia",
+  sync_shrink_load: "A nuvem contém {c}, este dispositivo apenas {n}. Podem faltar dados aqui, por exemplo após uma troca de dispositivo.\n\nCarregar a versão da nuvem neste dispositivo? (recomendado)",
+  sync_shrink_overwrite: "Substituir então a versão da nuvem pelo conteúdo deste dispositivo ({n})?\n\nA versão anterior da nuvem fica disponível durante 30 dias.",
+  ver_title: "Versões da nuvem",
+  ver_desc: "Restaurar versões anteriores dos últimos 30 dias",
+  ver_none: "Ainda não existem versões",
+  ver_guard: "guardado antes de uma grande alteração",
+  ver_restore_confirm: "Restaurar a versão de {d} com {n}?\n\nA versão atual ({cur}) será substituída e continuará disponível como versão.",
+  ver_gone: "Esta versão já não existe",
+  ver_restored: "Versão restaurada ✓",
+  import_cloud_note: "A cópia de segurança na nuvem está ativada: a importação também substitui a versão da nuvem. A versão anterior da nuvem fica disponível durante 30 dias.",
   bak_title: "Cópia de segurança dos dados",
   bak_every_label: "Cópia de segurança automática (JSON)",
   bak_off: "Desativada",
@@ -13640,6 +14098,26 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  co_title: "Sikkerhetskopiere til skyen?",
+  co_text: "Samlingen din ligger foreløpig bare på denne enheten. Hvis du bytter telefon eller mister denne, er den borte. Med sikkerhetskopi i skyen er den beskyttet og kan hentes tilbake når som helst, også tidligere versjoner fra de siste 30 dagene. Tilgangen skjer via en tilfeldig synk-kode.",
+  co_text_kc: "Koden lagres i iCloud-nøkkelring, slik at en ny iPhone finner den selv.",
+  co_enable: "Slå på sikkerhetskopi i skyen",
+  co_have_code: "Jeg har allerede en kode",
+  co_later: "Senere",
+  co_never: "Ikke spør igjen",
+  co_found_title: "Sikkerhetskopi funnet i skyen",
+  co_found_text: "iCloud-nøkkelringen din har en sikkerhetskopi i skyen med {n} (fra {d}). Vil du laste den inn på denne enheten nå?",
+  co_found_load: "Last inn kopi",
+  sync_shrink_load: "Skyen inneholder {c}, men denne enheten bare {n}. Det kan hende at data mangler her, for eksempel etter bytte av enhet.\n\nLaste skyversjonen inn på denne enheten? (anbefalt)",
+  sync_shrink_overwrite: "Overskrive skyversjonen med {n} fra denne enheten?\n\nDen forrige skyversjonen blir bevart som versjon i 30 dager.",
+  ver_title: "Skyversjoner",
+  ver_desc: "Gjenopprett tidligere versjoner fra de siste 30 dagene",
+  ver_none: "Ingen versjoner ennå",
+  ver_guard: "sikkerhetskopiert før en stor endring",
+  ver_restore_confirm: "Gjenopprette versjonen fra {d} med {n}?\n\nDen nåværende versjonen ({cur}) blir erstattet og beholdes som versjon.",
+  ver_gone: "Denne versjonen finnes ikke lenger",
+  ver_restored: "Versjon gjenopprettet ✓",
+  import_cloud_note: "Sikkerhetskopi i skyen er slått på: Importen erstatter også skyversjonen. Den forrige skyversjonen blir bevart som versjon i 30 dager.",
   bak_title: "Datasikkerhetskopi",
   bak_every_label: "Automatisk sikkerhetskopi (JSON)",
   bak_off: "Av",
@@ -14216,6 +14694,26 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  co_title: "Back-up maken in de cloud?",
+  co_text: "Je collectie staat voorlopig alleen op dit apparaat. Wissel je van telefoon of raak je deze kwijt, dan is alles weg. Met de cloudback-up blijft alles beschermd en kun je het op elk moment terughalen, ook eerdere versies van de afgelopen 30 dagen. De toegang loopt via een willekeurige synccode.",
+  co_text_kc: "De code wordt bewaard in iCloud-sleutelhanger, zodat een nieuwe iPhone hem zelf kan vinden.",
+  co_enable: "Cloudback-up inschakelen",
+  co_have_code: "Ik heb al een code",
+  co_later: "Niet nu",
+  co_never: "Niet meer vragen",
+  co_found_title: "Back-up in de cloud gevonden",
+  co_found_text: "Bij je iCloud-sleutelhanger hoort een cloudback-up met {n} (stand van {d}). Nu op dit apparaat laden?",
+  co_found_load: "Back-up laden",
+  sync_shrink_load: "De cloud bevat {c}, dit apparaat slechts {n}. Mogelijk ontbreken hier gegevens, bijvoorbeeld na een apparaatwissel.\n\nCloudversie op dit apparaat laden? (aanbevolen)",
+  sync_shrink_overwrite: "Dan de cloudversie overschrijven met de {n} van dit apparaat?\n\nDe vorige cloudversie blijft 30 dagen bewaard als versie.",
+  ver_title: "Cloudversies",
+  ver_desc: "Eerdere versies van de afgelopen 30 dagen herstellen",
+  ver_none: "Nog geen versies beschikbaar",
+  ver_guard: "bewaard vóór een grote wijziging",
+  ver_restore_confirm: "Versie van {d} met {n} herstellen?\n\nDe huidige versie ({cur}) wordt vervangen en blijft bewaard als versie.",
+  ver_gone: "Deze versie bestaat niet meer",
+  ver_restored: "Versie hersteld ✓",
+  import_cloud_note: "Cloudback-up staat aan: de import vervangt ook de cloudversie. De vorige cloudversie blijft 30 dagen bewaard als versie.",
   bak_title: "Gegevensback-up",
   bak_every_label: "Automatische back-up (JSON)",
   bak_off: "Uit",
@@ -14792,6 +15290,26 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  co_title: "Δημιουργία αντιγράφου ασφαλείας στο cloud;",
+  co_text: "Η συλλογή σας βρίσκεται προς το παρόν μόνο σε αυτή τη συσκευή. Αν αλλάξετε κινητό ή το χάσετε, θα χαθεί. Με το αντίγραφο ασφαλείας στο cloud παραμένει προστατευμένη και μπορείτε να την επαναφέρετε ανά πάσα στιγμή, ακόμη και σε παλαιότερες εκδόσεις των τελευταίων 30 ημερών. Η πρόσβαση γίνεται μέσω ενός τυχαίου κωδικού συγχρονισμού.",
+  co_text_kc: "Ο κωδικός αποθηκεύεται στο Μπρελόκ iCloud, ώστε ένα νέο iPhone να τον βρίσκει μόνο του.",
+  co_enable: "Ενεργοποίηση αντιγράφου ασφαλείας στο cloud",
+  co_have_code: "Έχω ήδη κωδικό",
+  co_later: "Αργότερα",
+  co_never: "Να μην ερωτηθώ ξανά",
+  co_found_title: "Βρέθηκε αντίγραφο ασφαλείας στο cloud",
+  co_found_text: "Στο Μπρελόκ iCloud σας υπάρχει αντίγραφο ασφαλείας στο cloud με {n} (έκδοση της {d}). Να φορτωθεί τώρα σε αυτή τη συσκευή;",
+  co_found_load: "Φόρτωση αντιγράφου",
+  sync_shrink_load: "Το cloud περιέχει {c}, ενώ αυτή η συσκευή μόνο {n}. Ίσως λείπουν δεδομένα εδώ, για παράδειγμα μετά από αλλαγή συσκευής.\n\nΝα φορτωθεί η έκδοση του cloud σε αυτή τη συσκευή; (συνιστάται)",
+  sync_shrink_overwrite: "Να αντικατασταθεί τότε η έκδοση του cloud με {n} από αυτή τη συσκευή;\n\nΗ προηγούμενη έκδοση του cloud παραμένει διαθέσιμη για 30 ημέρες.",
+  ver_title: "Εκδόσεις cloud",
+  ver_desc: "Επαναφορά παλαιότερων εκδόσεων των τελευταίων 30 ημερών",
+  ver_none: "Δεν υπάρχουν ακόμη εκδόσεις",
+  ver_guard: "αποθηκεύτηκε πριν από μια μεγάλη αλλαγή",
+  ver_restore_confirm: "Να γίνει επαναφορά της έκδοσης της {d} με {n};\n\nΗ τρέχουσα έκδοση ({cur}) θα αντικατασταθεί και θα παραμείνει διαθέσιμη ως έκδοση.",
+  ver_gone: "Αυτή η έκδοση δεν υπάρχει πλέον",
+  ver_restored: "Η έκδοση επαναφέρθηκε ✓",
+  import_cloud_note: "Το αντίγραφο ασφαλείας στο cloud είναι ενεργό: η εισαγωγή αντικαθιστά και την έκδοση στο cloud. Η προηγούμενη έκδοση του cloud παραμένει διαθέσιμη για 30 ημέρες.",
   bak_title: "Αντίγραφα ασφαλείας δεδομένων",
   bak_every_label: "Αυτόματο αντίγραφο ασφαλείας (JSON)",
   bak_off: "Ανενεργό",
@@ -15368,6 +15886,26 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  co_title: "Зберегти копію в хмарі?",
+  co_text: "Ваша колекція поки що зберігається лише на цьому пристрої. Якщо ви змінюєте телефон або втратите цей, вона зникне. Резервна копія в хмарі захищає її, і її можна відновити будь-коли, зокрема попередні версії за останні 30 днів. Доступ працює через випадковий код синхронізації.",
+  co_text_kc: "Код зберігається в Зв'язці ключів iCloud, щоб новий iPhone міг сам його знайти.",
+  co_enable: "Увімкнути резервне копіювання в хмару",
+  co_have_code: "У мене вже є код",
+  co_later: "Пізніше",
+  co_never: "Більше не питати",
+  co_found_title: "Знайдено копію в хмарі",
+  co_found_text: "До вашої Зв'язки ключів iCloud прив'язана резервна копія в хмарі: {n} (станом на {d}). Завантажити її на цей пристрій зараз?",
+  co_found_load: "Завантажити копію",
+  sync_shrink_load: "Хмара містить {c}, а цей пристрій — лише {n}. Можливо, тут бракує даних, наприклад після заміни пристрою.\n\nЗавантажити версію з хмари на цей пристрій? (рекомендовано)",
+  sync_shrink_overwrite: "Тоді замінити версію в хмарі даними цього пристрою ({n})?\n\nПопередня версія в хмарі зберігається ще 30 днів.",
+  ver_title: "Версії в хмарі",
+  ver_desc: "Відновіть попередні версії за останні 30 днів",
+  ver_none: "Версій ще немає",
+  ver_guard: "збережено перед великою зміною",
+  ver_restore_confirm: "Відновити версію від {d} ({n})?\n\nПоточну версію ({cur}) буде замінено, але вона збережеться як версія.",
+  ver_gone: "Цієї версії більше немає",
+  ver_restored: "Версію відновлено ✓",
+  import_cloud_note: "Резервне копіювання в хмару ввімкнено: імпорт також замінить версію в хмарі. Попередня версія в хмарі зберігається ще 30 днів.",
   bak_title: "Резервне копіювання даних",
   bak_every_label: "Автоматична резервна копія (JSON)",
   bak_off: "Вимк.",
@@ -15944,6 +16482,26 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  co_title: "クラウドにバックアップしますか？",
+  co_text: "コレクションは今のところこのデバイスにしか保存されていません。機種変更や紛失の際には、データが失われてしまいます。クラウドバックアップを使えば、データが守られ、いつでも復元できます。過去30日間の以前のバージョンにも戻せます。アクセスにはランダムな同期コードを使います。",
+  co_text_kc: "コードはiCloudキーチェーンに保存されるので、新しいiPhoneが自動的に見つけてくれます。",
+  co_enable: "クラウドバックアップをオンにする",
+  co_have_code: "すでにコードを持っています",
+  co_later: "あとで",
+  co_never: "今後は表示しない",
+  co_found_title: "クラウドにバックアップが見つかりました",
+  co_found_text: "iCloudキーチェーンに紐づくクラウドバックアップ（{n}、{d}時点）があります。今すぐこのデバイスに読み込みますか？",
+  co_found_load: "バックアップを読み込む",
+  sync_shrink_load: "クラウドの内容は{c}ですが、このデバイスは{n}のみです。機種変更などで、ここにデータが足りない可能性があります。\n\nクラウドのバージョンをこのデバイスに読み込みますか？（おすすめ）",
+  sync_shrink_overwrite: "それでは、クラウドのバージョンをこのデバイスの{n}で上書きしますか？\n\nこれまでのクラウドのバージョンは、30日間バージョンとして残ります。",
+  ver_title: "クラウドのバージョン",
+  ver_desc: "過去30日間の以前のバージョンを復元",
+  ver_none: "バージョンはまだありません",
+  ver_guard: "大きな変更の前に保存",
+  ver_restore_confirm: "{d}時点のバージョン（{n}）を復元しますか？\n\n現在のバージョン（{cur}）は置き換えられますが、バージョンとして残ります。",
+  ver_gone: "このバージョンはもう存在しません",
+  ver_restored: "バージョンを復元しました ✓",
+  import_cloud_note: "クラウドバックアップがオンです。インポートするとクラウドのバージョンも置き換えられます。これまでのクラウドのバージョンは、30日間バージョンとして残ります。",
   bak_title: "データのバックアップ",
   bak_every_label: "自動バックアップ（JSON）",
   bak_off: "オフ",
@@ -16520,6 +17078,26 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  co_title: "클라우드에 백업할까요?",
+  co_text: "지금은 컬렉션이 이 기기에만 저장되어 있어요. 휴대폰을 바꾸거나 잃어버리면 컬렉션도 사라져요. 클라우드 백업을 켜면 안전하게 보호되고, 언제든 되돌릴 수 있어요. 최근 30일간의 이전 버전도 복원할 수 있어요. 접근은 무작위 동기화 코드로 이루어져요.",
+  co_text_kc: "코드는 iCloud 키체인에 저장돼서 새 iPhone이 알아서 찾을 수 있어요.",
+  co_enable: "클라우드 백업 켜기",
+  co_have_code: "이미 코드가 있어요",
+  co_later: "나중에",
+  co_never: "다시 묻지 않기",
+  co_found_title: "클라우드 백업을 찾았어요",
+  co_found_text: "iCloud 키체인에 연결된 클라우드 백업이 있어요: {n} ({d} 기준). 지금 이 기기로 불러올까요?",
+  co_found_load: "백업 불러오기",
+  sync_shrink_load: "클라우드에는 {c}, 이 기기에는 {n}만 있어요. 기기를 바꾼 경우 등에는 여기에 데이터가 빠져 있을 수 있어요.\n\n클라우드 버전을 이 기기로 불러올까요? (권장)",
+  sync_shrink_overwrite: "그럼 클라우드 버전을 이 기기의 데이터({n})로 덮어쓸까요?\n\n기존 클라우드 버전은 30일 동안 버전으로 남아 있어요.",
+  ver_title: "클라우드 버전",
+  ver_desc: "최근 30일간의 이전 버전 복원",
+  ver_none: "아직 버전이 없어요",
+  ver_guard: "큰 변경 전에 저장됨",
+  ver_restore_confirm: "{d}의 버전({n})을 복원할까요?\n\n현재 버전({cur})은 교체되며, 버전으로 남아 있어요.",
+  ver_gone: "이 버전은 더 이상 없어요",
+  ver_restored: "버전을 복원했어요 ✓",
+  import_cloud_note: "클라우드 백업이 켜져 있어요. 가져오기를 하면 클라우드 버전도 교체돼요. 기존 클라우드 버전은 30일 동안 버전으로 남아 있어요.",
   bak_title: "데이터 백업",
   bak_every_label: "자동 백업 (JSON)",
   bak_off: "끔",
@@ -17096,6 +17674,26 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  co_title: "备份到云端？",
+  co_text: "您的收藏目前只保存在这台设备上。一旦换手机或手机丢失，收藏就没了。开启云端备份后，收藏会受到保护，可随时找回，还能恢复最近 30 天内的历史版本。访问通过随机生成的同步码完成。",
+  co_text_kc: "同步码会保存在 iCloud 钥匙串中，这样新 iPhone 就能自动找到它。",
+  co_enable: "开启云端备份",
+  co_have_code: "我已有同步码",
+  co_later: "稍后",
+  co_never: "不再询问",
+  co_found_title: "找到云端备份",
+  co_found_text: "您的 iCloud 钥匙串关联了一份云端备份，包含 {n}（截至 {d}）。要现在载入到这台设备吗？",
+  co_found_load: "载入备份",
+  sync_shrink_load: "云端有 {c}，而这台设备只有 {n}。这里可能缺少数据，例如换设备之后。\n\n要把云端版本载入到这台设备吗？（推荐）",
+  sync_shrink_overwrite: "那么，要用这台设备上的 {n} 覆盖云端版本吗？\n\n原来的云端版本会作为历史版本保留 30 天。",
+  ver_title: "云端版本",
+  ver_desc: "恢复最近 30 天内的历史版本",
+  ver_none: "还没有版本",
+  ver_guard: "大幅更改前自动保存",
+  ver_restore_confirm: "要恢复 {d} 包含 {n} 的版本吗？\n\n当前版本（{cur}）将被替换，并作为历史版本保留。",
+  ver_gone: "该版本已不存在",
+  ver_restored: "版本已恢复 ✓",
+  import_cloud_note: "云端备份已开启：导入也会替换云端版本。原来的云端版本会作为历史版本保留 30 天。",
   bak_title: "数据备份",
   bak_every_label: "自动备份（JSON）",
   bak_off: "关闭",
@@ -17672,6 +18270,26 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  co_title: "क्लाउड में बैकअप लें?",
+  co_text: "आपका कलेक्शन अभी तक सिर्फ़ इसी डिवाइस पर सहेजा है। फ़ोन बदलने या खो जाने पर यह चला जाएगा। क्लाउड बैकअप से यह सुरक्षित रहता है और कभी भी वापस लाया जा सकता है, पिछले 30 दिनों के पुराने वर्शन भी। एक्सेस एक रैंडम सिंक कोड से चलता है।",
+  co_text_kc: "कोड iCloud कीचेन में सहेजा जाता है, ताकि नया iPhone उसे अपने-आप ढूँढ ले।",
+  co_enable: "क्लाउड बैकअप चालू करें",
+  co_have_code: "मेरे पास पहले से कोड है",
+  co_later: "बाद में",
+  co_never: "दोबारा न पूछें",
+  co_found_title: "क्लाउड में बैकअप मिला",
+  co_found_text: "आपके iCloud कीचेन से जुड़ा एक क्लाउड बैकअप मिला है: {n} ({d} तक का)। क्या इसे अभी इस डिवाइस पर लोड करें?",
+  co_found_load: "बैकअप लोड करें",
+  sync_shrink_load: "क्लाउड में {c} हैं, जबकि इस डिवाइस पर सिर्फ़ {n} हैं। हो सकता है यहाँ कुछ डेटा न हो, जैसे डिवाइस बदलने के बाद।\n\nक्या क्लाउड वाला वर्शन इस डिवाइस पर लोड करें? (अनुशंसित)",
+  sync_shrink_overwrite: "तो क्या क्लाउड वाले वर्शन को इस डिवाइस के {n} से बदल दें?\n\nक्लाउड का पिछला वर्शन 30 दिनों तक एक वर्शन के रूप में सुरक्षित रहेगा।",
+  ver_title: "क्लाउड वर्शन",
+  ver_desc: "पिछले 30 दिनों के पुराने वर्शन वापस लाएँ",
+  ver_none: "अभी कोई वर्शन नहीं है",
+  ver_guard: "बड़े बदलाव से पहले सहेजा गया",
+  ver_restore_confirm: "क्या {d} का वर्शन ({n}) वापस लाएँ?\n\nमौजूदा वर्शन ({cur}) बदल जाएगा और एक वर्शन के रूप में सुरक्षित रहेगा।",
+  ver_gone: "यह वर्शन अब मौजूद नहीं है",
+  ver_restored: "वर्शन वापस ला दिया गया ✓",
+  import_cloud_note: "क्लाउड बैकअप चालू है: इंपोर्ट से क्लाउड वर्शन भी बदल जाएगा। क्लाउड का पिछला वर्शन 30 दिनों तक एक वर्शन के रूप में सुरक्षित रहेगा।",
   bak_title: "डेटा बैकअप",
   bak_every_label: "ऑटोमैटिक बैकअप (JSON)",
   bak_off: "बंद",
@@ -21699,8 +22317,9 @@ function importBackupData(data) {
       if (!hasW && !hasWish && !hasD) throw new Error('empty');
       // Erst bereinigen, dann den Nutzer fragen, bevor bestehende Daten ersetzt werden
       const nw = hasW ? cleanWines(data.wines) : null, nwish = hasWish ? cleanWishes(data.wishes) : null, nd = hasD ? cleanDrunk(data.drunkWines) : null;
-      if ((wines.length || wishes.length || drunkWines.length) &&
-          !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }))) return false;
+      const hasLocalNow = !!(wines.length || wishes.length || drunkWines.length), cloudNote = (settings.storage === 'cloud' && settings.syncCode) ? '\n\n' + t('import_cloud_note') : '';
+      if (hasLocalNow && !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }) + cloudNote)) return false;
+      if (!hasLocalNow && cloudNote && !confirm(t('import_cloud_note'))) return false;
       if (nw) { nw.forEach(w => { delete goneMap('wines')[w.id]; }); saveSettings(); }
       if (nwish) { nwish.forEach(w => { delete goneMap('wishes')[w.id]; }); saveSettings(); }
       if (nw) { wines = nw; save(); restorePhotos(data.photos, nw).then(() => { try { rerenderActive(); } catch (e) {} }); }
@@ -21853,6 +22472,7 @@ document.addEventListener('visibilitychange', () => {
 splashInit();
 initRemind();
 setTimeout(bakCheck, 6000);
+setTimeout(cloudOfferCheck, 4500);
 // Setup: Abschnitte einklappbar; der Zustand wird nur auf diesem Gerät gemerkt (Bequemlichkeit, ohne Speicher funktioniert alles). "Allgemein" ist beim ersten Start offen, der Rest zu.
 document.querySelectorAll('details.setup-fold[data-fold]').forEach((d) => {
   const key = 'wk_fold_' + d.dataset.fold;
