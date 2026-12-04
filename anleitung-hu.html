@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← A pincéhez</a> &nbsp;·&nbsp; </span><a href="support.html">← Vissza a támogatáshoz</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html" selected>Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Tárolás helye</h3>
 <p><em>Csak ezen az eszközön</em> vagy <em>Felhő</em> (szinkronkód, <a href="#sync">12. fejezet</a>).</p>
+<p>Ha a <em>Felhő</em> van kiválasztva, itt találod a <em>Felhőverziók</em> funkciót is, amellyel visszahozhatod a legutóbbi 30 nap korábbi állapotait (<a href="#sync">12. fejezet</a>).</p>
 <h3>Adatmentés</h3>
 <p>Az iPhone-alkalmazásban az adataidat automatikusan JSON-fájlba menti az app (borok, kívánságlista, napló, borkóstolók, polcok, beállítások):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Két eszköz szinkronizálása</h2>
+<p><strong>Felhős mentés:</strong> Indításkor az alkalmazás felajánlja, hogy a gyűjteményedet a felhőbe mentse (<em>Felhős biztonsági mentés bekapcsolása</em>). Automatikusan létrejön egy véletlenszerű szinkronkód, nem kell semmit begépelned. A <em>Később</em> választásakor az alkalmazás 14 nap múlva újra rákérdez, a <em>Ne kérdezd többé</em> esetén soha többé, a <em>Már van kódom</em> gombbal pedig egy meglévő kódot adhatsz meg. A felhőt bármikor kézzel is beállíthatod (lépések lent).</p>
 
 <ol>
 <li><strong>Első eszköz:</strong> Beállítások → Tárolás helye → <em>Felhő</em> → <em>Új szinkronkód létrehozása</em>. A kód megjelenik a képernyőn; a <em>Kód mentése e-mailben</em> gombbal elküldheted magadnak.</li>
@@ -269,6 +271,12 @@
 <li>Ezután mindkét eszköz automatikusan szinkronizál (pl. az alkalmazás megnyitásakor); a <em>Szinkronizálás most</em> kézzel indítja el. A szabály: <strong>a legutóbbi módosítás nyer</strong>.</li>
 </ol>
 <p>Szinkronizálódnak a borok, a kívánságlista, a napló, a borkóstolók, a polcok és a beállítások, például a nyelv és a pénznem. Amit az egyik eszközön törölsz (borok, kívánságok, borkóstolók), az a többi eszközön is törölve marad. A saját fotók akkor szinkronizálódnak, ha a felhőtárhely be van kapcsolva, és a fotó „A felhőben” van mentve (a kóstolási fotók bekapcsolt felhőtárhely mellett automatikusan a felhőbe kerülnek); az eszközhöz kötött adatok soha nem szinkronizálódnak. Aki ismeri a kódodat, láthatja a boraidat – csak olyanokkal oszd meg, akikben megbízol. Készíts emellett JSON biztonsági mentést is.</p>
+<h3>Új iPhone: a mentés újbóli megtalálása</h3>
+<p>Az iPhone-alkalmazásban a szinkronkódot az iCloud-kulcskarika is megőrzi. Ha új iPhone-on ugyanazzal az Apple-azonosítóval jelentkezel be, és az iCloud-kulcskarika be van kapcsolva, az alkalmazás magától megtalálja a kódot, és felajánlja a mentés betöltését (<em>Mentés betöltése</em>). A kulcskarika szinkronizálása eltarthat néhány percig. Ha nem működik, add meg a kódot kézzel. A webes verzió (Safari, kezdőképernyő) nem fér hozzá a kulcskarikához; ott magadnak kell tudnod a kódot.</p>
+<h3>Felhőverziók</h3>
+<p>A felhő 30 napig megőrzi a gyűjteményed korábbi állapotait. Naponta egyszer verzióként elmenti a nap első módosításai előtti állapotot, továbbá akkor is, ha egy erős visszaesés felülírná a felhőt. A dátummal és a borok számával ellátott listát a Beállítások → Tárolás helye → <em>Felhő</em> → <em>Felhőverziók</em> menüben találod. Egy bejegyzésre koppintva az az állapot áll vissza; az alkalmazás előtte rákérdez. A jelenlegi állapot lecserélődik, és maga is verzióként megmarad.</p>
+<h3>Védelem az adatvesztés ellen</h3>
+<p>Ha egy eszközön hirtelen sokkal kevesebb bor van, mint a felhőben (kevesebb mint a fele), például eszközcsere után üres alkalmazással, akkor nem írja felül egyszerűen a felhőt. Az alkalmazás megkérdezi, betöltse-e a felhő állapotát az eszközre (ajánlott). Csak ha ezt elutasítod, és kifejezetten megerősíted a felülírást, cserélődik le a felhő; az előző állapot 30 napig verzióként megmarad. Bekapcsolt felhős mentés mellett a JSON-importálás is felülírja a felhő állapotát; az alkalmazás erre figyelmeztet.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. MI, adatvédelem és költségek</h2>

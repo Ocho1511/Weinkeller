@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← Naar de kelder</a> &nbsp;·&nbsp; </span><a href="support.html">← Terug naar support</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html" selected>Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Opslaglocatie</h3>
 <p><em>Alleen dit apparaat</em> of <em>Cloud</em> (synccode, <a href="#sync">hoofdstuk 12</a>).</p>
+<p>Met <em>Cloud</em> geselecteerd vind je hier ook <em>Cloudversies</em>, waarmee je eerdere versies van de afgelopen 30 dagen terughaalt (<a href="#sync">hoofdstuk 12</a>).</p>
 <h3>Gegevensback-up</h3>
 <p>In de iPhone-app worden je gegevens automatisch veiliggesteld als JSON-bestand (wijnen, verlanglijst, historie, wijnproeverijen, rekken, instellingen):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Twee apparaten synchroniseren</h2>
+<p><strong>Cloudback-up:</strong> Bij het opstarten stelt de app voor om je collectie in de cloud te back-uppen (<em>Cloudback-up inschakelen</em>). Daarbij wordt automatisch een willekeurige synccode aangemaakt, je hoeft niets in te typen. Met <em>Niet nu</em> vraagt de app na 14 dagen opnieuw, met <em>Niet meer vragen</em> nooit meer, en met <em>Ik heb al een code</em> voer je een bestaande code in. Je kunt de cloud ook op elk moment handmatig instellen (stappen hieronder).</p>
 
 <ol>
 <li><strong>Eerste apparaat:</strong> Opties → Opslaglocatie → <em>Cloud</em> → <em>Nieuwe synccode aanmaken</em>. De code verschijnt op het scherm; met <em>Code opslaan via e-mail</em> stuur je hem naar jezelf.</li>
@@ -269,6 +271,12 @@
 <li>Daarna synchroniseren beide apparaten automatisch (bijvoorbeeld wanneer de app wordt geopend); <em>Nu synchroniseren</em> start het met de hand. De regel is: <strong>de laatste wijziging wint</strong>.</li>
 </ol>
 <p>Gesynchroniseerd worden wijnen, verlanglijst, historie, wijnproeverijen, rekken en instellingen zoals taal en valuta. Wat je op één apparaat verwijdert (wijnen, wensen, proeverijen), blijft ook op de andere apparaten verwijderd. Eigen foto’s worden gesynchroniseerd als cloudopslag aanstaat en de foto “In de cloud” is opgeslagen (proeffoto’s gaan automatisch naar de cloud zolang cloudopslag aanstaat); apparaatspecifieke gegevens worden nooit gesynchroniseerd. Wie je code kent, kan je wijnen zien – deel hem alleen met mensen die je vertrouwt. Maak daarnaast ook een JSON-back-up.</p>
+<h3>Nieuwe iPhone: je back-up terugvinden</h3>
+<p>In de iPhone-app wordt de synccode ook bewaard in iCloud-sleutelhanger. Als je op een nieuwe iPhone inlogt met dezelfde Apple ID en iCloud-sleutelhanger is ingeschakeld, vindt de app de code zelf en biedt hij aan de back-up te laden (<em>Back-up laden</em>). Het kan een paar minuten duren voordat de sleutelhanger is gesynchroniseerd. Lukt het niet, voer de code dan handmatig in. De webversie (Safari, beginscherm) heeft geen toegang tot de sleutelhanger; daar heb je de code zelf nodig.</p>
+<h3>Cloudversies</h3>
+<p>De cloud bewaart eerdere versies van je collectie 30 dagen lang. Eén keer per dag slaat hij de toestand van vóór de eerste wijzigingen van die dag op als versie, en ook voordat een scherpe daling de cloud zou overschrijven. De lijst met datum en aantal wijnen vind je onder Opties → Opslaglocatie → <em>Cloud</em> → <em>Cloudversies</em>. Tik op een item om die versie te herstellen; de app vraagt eerst om bevestiging. De huidige versie wordt vervangen en blijft zelf beschikbaar als versie.</p>
+<h3>Bescherming tegen gegevensverlies</h3>
+<p>Als een apparaat plotseling veel minder wijnen heeft dan de cloud (minder dan de helft), bijvoorbeeld na een wissel van apparaat met een lege app, overschrijft het de cloud niet zomaar. De app vraagt of de cloudversie op het apparaat geladen moet worden (aanbevolen). Alleen als je dat weigert en het overschrijven uitdrukkelijk bevestigt, wordt de cloud vervangen; de vorige versie blijft 30 dagen beschikbaar. Bij ingeschakelde cloudback-up vervangt ook een JSON-import de cloudversie; de app wijst je hierop.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, privacy en kosten</h2>

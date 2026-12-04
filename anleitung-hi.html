@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← सेलर पर</a> &nbsp;·&nbsp; </span><a href="support.html">← सहायता पर वापस जाएँ</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html" selected>हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>स्टोरेज</h3>
 <p><em>केवल यह डिवाइस</em> या <em>क्लाउड</em> (सिंक कोड, <a href="#sync">खंड 12</a>)।</p>
+<p><em>क्लाउड</em> चुनने पर यहाँ आपको <em>क्लाउड वर्शन</em> भी मिलते हैं, जिनसे आप पिछले 30 दिनों की पुरानी स्थितियाँ वापस ला सकते हैं (<a href="#sync">खंड 12</a>)।</p>
 <h3>डेटा बैकअप</h3>
 <p>iPhone ऐप में आपका डेटा (वाइन, विशलिस्ट, इतिहास, वाइन टेस्टिंग, रैक, सेटिंग्स) अपने-आप JSON फ़ाइल के रूप में बैकअप हो जाता है:</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. दो डिवाइस सिंक करना</h2>
+<p><strong>क्लाउड बैकअप:</strong> शुरू में ऐप सुझाव देता है कि आप अपना कलेक्शन क्लाउड में बैकअप कर लें (<em>क्लाउड बैकअप चालू करें</em>)। एक रैंडम सिंक कोड अपने-आप बन जाता है, इसलिए आपको कुछ टाइप नहीं करना पड़ता। <em>बाद में</em> चुनने पर ऐप 14 दिन बाद फिर पूछता है, <em>दोबारा न पूछें</em> चुनने पर कभी नहीं पूछता, और <em>मेरे पास पहले से कोड है</em> से आप पहले से मौजूद कोड दर्ज करते हैं। आप क्लाउड को कभी भी हाथ से भी सेट कर सकते हैं (नीचे दिए कदम)।</p>
 
 <ol>
 <li><strong>पहला डिवाइस:</strong> सेटअप → स्टोरेज → <em>क्लाउड</em> → <em>नया सिंक कोड बनाएँ</em>। कोड स्क्रीन पर दिखता है; <em>कोड ईमेल से सहेजें</em> से आप उसे ख़ुद को भेज देते हैं।</li>
@@ -269,6 +271,12 @@
 <li>इसके बाद दोनों डिवाइस अपने-आप सिंक होते हैं (जैसे ऐप खोलने पर); <em>अभी सिंक करें</em> इसे हाथ से चला देता है। नियम यह है: <strong>सबसे ताज़ा बदलाव मान्य होता है</strong>।</li>
 </ol>
 <p>वाइन, विशलिस्ट, इतिहास, वाइन टेस्टिंग, रैक और भाषा तथा मुद्रा जैसी सेटिंग्स सिंक होती हैं। जो आप एक डिवाइस पर हटाते हैं (वाइन, इच्छाएँ, टेस्टिंग), वह दूसरे डिवाइस पर भी हटा ही रहता है। अपनी फ़ोटो तब सिंक होती हैं जब क्लाउड स्टोरेज चालू हो और फ़ोटो “क्लाउड में (सभी डिवाइस पर)” सहेजी गई हो (क्लाउड स्टोरेज चालू रहने तक टेस्टिंग फ़ोटो अपने-आप क्लाउड में चली जाती हैं); डिवाइस-विशिष्ट जानकारी कभी सिंक नहीं होती। जो भी आपका कोड जानता है, वह आपकी वाइन देख सकता है – इसे केवल उन्हीं के साथ साझा करें जिन पर आप भरोसा करते हैं। साथ ही JSON बैकअप भी रखें।</p>
+<h3>नया iPhone: अपना बैकअप फिर से ढूँढना</h3>
+<p>iPhone ऐप में सिंक कोड iCloud कीचेन में भी सहेजा जाता है। अगर आप नए iPhone पर उसी Apple ID से साइन इन करते हैं और iCloud कीचेन चालू है, तो ऐप कोड अपने-आप ढूँढ लेता है और बैकअप लोड करने का सुझाव देता है (<em>बैकअप लोड करें</em>)। कीचेन को सिंक होने में कुछ मिनट लग सकते हैं। अगर यह काम न करे, तो कोड हाथ से दर्ज करें। वेब वर्ज़न (Safari, होम स्क्रीन) में कीचेन की सुविधा नहीं है; वहाँ कोड आपको ख़ुद चाहिए होता है।</p>
+<h3>क्लाउड वर्शन</h3>
+<p>क्लाउड आपके कलेक्शन की पुरानी स्थितियाँ 30 दिनों तक रखता है। दिन में एक बार वह उस दिन के पहले बदलावों से पहले की स्थिति को एक वर्शन के रूप में सहेजता है, और तब भी जब किसी तेज़ गिरावट से क्लाउड ओवरराइट हो सकता हो। तारीख़ और वाइन की संख्या के साथ सूची आपको सेटअप → स्टोरेज → <em>क्लाउड</em> → <em>क्लाउड वर्शन</em> में मिलती है। किसी एंट्री पर टैप करने से वह स्थिति वापस आ जाती है; ऐप पहले पूछता है। मौजूदा स्थिति बदल दी जाती है और वह ख़ुद भी एक वर्शन के रूप में बची रहती है।</p>
+<h3>डेटा खोने से सुरक्षा</h3>
+<p>अगर किसी डिवाइस में अचानक क्लाउड से बहुत कम वाइन रह जाती हैं (आधी से कम), जैसे ख़ाली ऐप के साथ डिवाइस बदलने के बाद, तो वह क्लाउड को यूँ ही ओवरराइट नहीं करता। ऐप पूछता है कि क्या क्लाउड की स्थिति डिवाइस पर लोड की जाए (सुझावित)। केवल तभी, जब आप मना करें और ओवरराइट करने की साफ़ पुष्टि करें, क्लाउड बदला जाता है; पिछली स्थिति 30 दिनों तक एक वर्शन के रूप में उपलब्ध रहती है। क्लाउड बैकअप चालू होने पर JSON इम्पोर्ट भी क्लाउड की स्थिति को बदल देता है; ऐप आपको इसकी जानकारी देता है।</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, गोपनीयता और शुल्क</h2>

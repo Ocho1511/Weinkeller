@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← Στο κελάρι</a> &nbsp;·&nbsp; </span><a href="support.html">← Πίσω στην υποστήριξη</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html" selected>Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Αποθήκευση</h3>
 <p><em>Μόνο αυτή η συσκευή</em> ή <em>Cloud</em> (κωδικός συγχρονισμού, <a href="#sync">ενότητα 12</a>).</p>
+<p>Όταν είναι επιλεγμένο το <em>Cloud</em>, θα βρείτε εδώ και τις <em>Εκδόσεις cloud</em>, με τις οποίες επαναφέρετε προηγούμενες εκδόσεις των τελευταίων 30 ημερών (<a href="#sync">ενότητα 12</a>).</p>
 <h3>Αντίγραφα ασφαλείας δεδομένων</h3>
 <p>Στην εφαρμογή για iPhone τα δεδομένα σας αποθηκεύονται αυτόματα ως αρχείο JSON (κρασιά, λίστα επιθυμιών, ιστορικό, γευσιγνωσίες, ράφια, ρυθμίσεις):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Συγχρονισμός δύο συσκευών</h2>
+<p><strong>Αντίγραφο ασφαλείας στο cloud:</strong> Κατά την εκκίνηση η εφαρμογή σας προτείνει να δημιουργήσετε αντίγραφο ασφαλείας της συλλογής σας στο cloud (<em>Ενεργοποίηση αντιγράφου ασφαλείας στο cloud</em>). Δημιουργείται αυτόματα ένας τυχαίος κωδικός συγχρονισμού, οπότε δεν χρειάζεται να πληκτρολογήσετε τίποτα. Με το <em>Αργότερα</em> η εφαρμογή ρωτά ξανά μετά από 14 ημέρες, με το <em>Να μην ερωτηθώ ξανά</em> ποτέ ξανά, και με το <em>Έχω ήδη κωδικό</em> εισάγετε έναν υπάρχοντα κωδικό. Μπορείτε επίσης να ρυθμίσετε το cloud χειροκίνητα οποιαδήποτε στιγμή (βήματα παρακάτω).</p>
 
 <ol>
 <li><strong>Πρώτη συσκευή:</strong> Ρύθμιση → Αποθήκευση → <em>Cloud</em> → <em>Δημιουργία νέου κωδικού συγχρονισμού</em>. Ο κωδικός εμφανίζεται στην οθόνη· με το <em>Αποθήκευση κωδικού μέσω email</em> τον στέλνετε στον εαυτό σας.</li>
@@ -269,6 +271,12 @@
 <li>Έπειτα και οι δύο συσκευές συγχρονίζονται αυτόματα (π.χ. όταν ανοίγει η εφαρμογή)· το <em>Συγχρονισμός τώρα</em> τον ενεργοποιεί με το χέρι. Ο κανόνας είναι: <strong>κερδίζει η τελευταία αλλαγή</strong>.</li>
 </ol>
 <p>Συγχρονίζονται κρασιά, λίστα επιθυμιών, ιστορικό, γευσιγνωσίες, ράφια και ρυθμίσεις όπως η γλώσσα και το νόμισμα. Ό,τι διαγράφετε σε μία συσκευή (κρασιά, επιθυμίες, γευσιγνωσίες) παραμένει διαγραμμένο και στις υπόλοιπες συσκευές. Οι δικές σας φωτογραφίες συγχρονίζονται όταν το cloud είναι ενεργό και η φωτογραφία αποθηκεύεται «Στο cloud (σε όλες τις συσκευές)» (οι φωτογραφίες γευστικής δοκιμής πηγαίνουν αυτόματα στο cloud όσο το cloud είναι ενεργό)· τα δεδομένα που αφορούν μόνο τη συγκεκριμένη συσκευή δεν συγχρονίζονται ποτέ. Όποιος γνωρίζει τον κωδικό σας μπορεί να δει τα κρασιά σας – μοιραστείτε τον μόνο με άτομα που εμπιστεύεστε. Κρατήστε επίσης ένα αντίγραφο JSON.</p>
+<h3>Νέο iPhone: εύρεση του αντιγράφου ασφαλείας</h3>
+<p>Στην εφαρμογή για iPhone ο κωδικός συγχρονισμού αποθηκεύεται επιπλέον στο Μπρελόκ iCloud. Αν συνδεθείτε σε ένα νέο iPhone με το ίδιο Apple ID και το Μπρελόκ iCloud είναι ενεργό, η εφαρμογή βρίσκει μόνη της τον κωδικό και προσφέρεται να φορτώσει το αντίγραφο ασφαλείας (<em>Φόρτωση αντιγράφου</em>). Ο συγχρονισμός του Μπρελόκ μπορεί να πάρει μερικά λεπτά. Αν δεν λειτουργήσει, εισαγάγετε τον κωδικό χειροκίνητα. Η έκδοση web (Safari, Αρχική οθόνη) δεν έχει πρόσβαση στο Μπρελόκ· εκεί χρειάζεστε εσείς τον κωδικό.</p>
+<h3>Εκδόσεις cloud</h3>
+<p>Το cloud διατηρεί προηγούμενες εκδόσεις της συλλογής σας για 30 ημέρες. Μία φορά την ημέρα αποθηκεύει ως έκδοση την κατάσταση πριν από τις πρώτες αλλαγές εκείνης της ημέρας, καθώς και πριν μια απότομη μείωση αντικαταστήσει το cloud. Τη λίστα με ημερομηνία και αριθμό κρασιών θα τη βρείτε στο Ρύθμιση → Αποθήκευση → <em>Cloud</em> → <em>Εκδόσεις cloud</em>. Με ένα πάτημα σε μια καταχώριση επαναφέρεται η συγκεκριμένη έκδοση· η εφαρμογή ρωτά πρώτα. Η τρέχουσα έκδοση αντικαθίσταται και η ίδια παραμένει διαθέσιμη ως έκδοση.</p>
+<h3>Προστασία από απώλεια δεδομένων</h3>
+<p>Αν μια συσκευή έχει ξαφνικά πολύ λιγότερα κρασιά από το cloud (λιγότερα από τα μισά), για παράδειγμα μετά από αλλαγή συσκευής με κενή εφαρμογή, δεν αντικαθιστά απλώς το cloud. Η εφαρμογή ρωτά αν να φορτώσει την έκδοση του cloud στη συσκευή (συνιστάται). Μόνο αν το αρνηθείτε και επιβεβαιώσετε ρητά την αντικατάσταση, αντικαθίσταται το cloud· η προηγούμενη έκδοση παραμένει διαθέσιμη για 30 ημέρες. Όταν το αντίγραφο ασφαλείας στο cloud είναι ενεργό, και μια εισαγωγή JSON αντικαθιστά την έκδοση του cloud· η εφαρμογή σας το επισημαίνει.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, απόρρητο και κόστος</h2>

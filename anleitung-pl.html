@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← Do piwnicy</a> &nbsp;·&nbsp; </span><a href="support.html">← Wróć do wsparcia</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html" selected>Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Miejsce zapisu</h3>
 <p><em>Tylko to urządzenie</em> lub <em>Chmura</em> (kod synchronizacji, <a href="#sync">rozdział 12</a>).</p>
+<p>Przy wybranej opcji <em>Chmura</em> znajdziesz tu także <em>Wersje w chmurze</em>, dzięki którym przywrócisz wcześniejsze stany z ostatnich 30 dni (<a href="#sync">rozdział 12</a>).</p>
 <h3>Kopia zapasowa danych</h3>
 <p>W aplikacji na iPhone’a kopia zapasowa danych tworzy się automatycznie jako plik JSON (wina, lista życzeń, historia, degustacje wina, regały, ustawienia):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Synchronizacja dwóch urządzeń</h2>
+<p><strong>Kopia zapasowa w chmurze:</strong> Przy uruchomieniu aplikacja proponuje utworzenie kopii zapasowej twojej kolekcji w chmurze (<em>Włącz kopię zapasową w chmurze</em>). Losowy kod synchronizacji jest tworzony automatycznie, więc nie musisz niczego wpisywać. Po wybraniu <em>Później</em> aplikacja zapyta ponownie po 14 dniach, po wybraniu <em>Nie pytaj więcej</em> nigdy więcej, a przy <em>Mam już kod</em> wpisujesz istniejący kod. Chmurę możesz też w każdej chwili skonfigurować ręcznie (kroki poniżej).</p>
 
 <ol>
 <li><strong>Pierwsze urządzenie:</strong> Ustawienia → Miejsce zapisu → <em>Chmura</em> → <em>Utwórz nowy kod synchronizacji</em>. Kod pojawia się na ekranie; przyciskiem <em>Zapisz kod przez e-mail</em> wysyłasz go sobie.</li>
@@ -269,6 +271,12 @@
 <li>Potem oba urządzenia synchronizują się automatycznie (np. po otwarciu aplikacji); <em>Synchronizuj teraz</em> uruchamia synchronizację ręcznie. Zasada brzmi: <strong>wygrywa ostatnia zmiana</strong>.</li>
 </ol>
 <p>Synchronizowane są wina, lista życzeń, historia, degustacje wina, regały i ustawienia, takie jak język i waluta. To, co usuniesz na jednym urządzeniu (wina, życzenia, degustacje), pozostaje usunięte także na pozostałych urządzeniach. Własne zdjęcia są synchronizowane, gdy pamięć w chmurze jest włączona, a zdjęcie zapisano „W chmurze” (zdjęcia z degustacji trafiają do chmury automatycznie, dopóki pamięć w chmurze jest włączona); dane związane z urządzeniem nigdy nie są synchronizowane. Kto zna twój kod, może zobaczyć twoje wina – udostępniaj go tylko osobom, którym ufasz. Zrób też kopię JSON.</p>
+<h3>Nowy iPhone: odnajdywanie kopii zapasowej</h3>
+<p>W aplikacji na iPhone'a kod synchronizacji jest dodatkowo zapisywany w Pęku kluczy iCloud. Jeśli zalogujesz się na nowym iPhonie tym samym Apple ID, a Pęk kluczy iCloud jest włączony, aplikacja sama znajdzie kod i zaproponuje wczytanie kopii zapasowej (<em>Wczytaj kopię</em>). Synchronizacja Pęku kluczy może potrwać kilka minut. Jeśli to nie zadziała, wpisz kod ręcznie. Wersja webowa (Safari, ekran początkowy) nie ma dostępu do Pęku kluczy; tam musisz sam znać kod.</p>
+<h3>Wersje w chmurze</h3>
+<p>Chmura przechowuje wcześniejsze stany twojej kolekcji przez 30 dni. Raz dziennie zapisuje jako wersję stan sprzed pierwszych zmian tego dnia, a także zanim gwałtowny spadek nadpisałby chmurę. Listę z datą i liczbą win znajdziesz w Ustawienia → Miejsce zapisu → <em>Chmura</em> → <em>Wersje w chmurze</em>. Stuknięcie wpisu przywraca ten stan; aplikacja najpierw pyta o potwierdzenie. Bieżący stan zostaje zastąpiony i sam pozostaje dostępny jako wersja.</p>
+<h3>Ochrona przed utratą danych</h3>
+<p>Jeśli urządzenie nagle ma znacznie mniej win niż chmura (mniej niż połowę), na przykład po zmianie urządzenia z pustą aplikacją, nie nadpisuje po prostu chmury. Aplikacja pyta, czy wczytać stan z chmury na urządzenie (zalecane). Dopiero gdy odmówisz i wyraźnie potwierdzisz nadpisanie, chmura zostanie zastąpiona; poprzedni stan pozostaje dostępny przez 30 dni jako wersja. Przy włączonej kopii w chmurze import JSON również zastępuje stan w chmurze; aplikacja zwraca na to uwagę.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, prywatność i koszty</h2>

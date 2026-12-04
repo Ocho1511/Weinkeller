@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← La pivniță</a> &nbsp;·&nbsp; </span><a href="support.html">← Înapoi la asistență</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html" selected>Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Stocare</h3>
 <p><em>Doar acest dispozitiv</em> sau <em>Cloud</em> (cod de sincronizare, <a href="#sync">secțiunea 12</a>).</p>
+<p>Cu <em>Cloud</em> selectat, găsești aici și <em>Versiuni în cloud</em>, cu care readuci stări anterioare din ultimele 30 de zile (<a href="#sync">secțiunea 12</a>).</p>
 <h3>Backup date</h3>
 <p>În aplicația pentru iPhone, datele tale sunt salvate automat într-un fișier JSON (vinuri, lista de dorințe, istoric, degustări de vin, rafturi, setări):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Sincronizarea a două dispozitive</h2>
+<p><strong>Backup în cloud:</strong> La pornire, aplicația îți propune să salvezi colecția în cloud (<em>Activează backup-ul în cloud</em>). Un cod de sincronizare aleatoriu este creat automat, deci nu trebuie să tastezi nimic. Cu <em>Mai târziu</em> aplicația întreabă din nou după 14 zile, cu <em>Nu mă mai întreba</em> niciodată, iar cu <em>Am deja un cod</em> introduci un cod existent. Poți configura cloudul și manual oricând (pașii de mai jos).</p>
 
 <ol>
 <li><strong>Primul dispozitiv:</strong> Setări → Stocare → <em>Cloud</em> → <em>Creează un cod de sincronizare nou</em>. Codul apare pe ecran; cu <em>Salvează codul prin e-mail</em> ți-l trimiți ție însuți.</li>
@@ -269,6 +271,12 @@
 <li>După aceea, ambele dispozitive se sincronizează automat (de exemplu la deschiderea aplicației); <em>Sincronizează acum</em> declanșează sincronizarea manual. Regula este: <strong>ultima modificare câștigă</strong>.</li>
 </ol>
 <p>Se sincronizează vinurile, lista de dorințe, istoricul, degustările de vin, rafturile și setările precum limba și moneda. Ce ștergi pe un dispozitiv (vinuri, dorințe, degustări) rămâne șters și pe celelalte dispozitive. Fotografiile proprii se sincronizează când stocarea în cloud este activată și fotografia este salvată „În cloud” (fotografiile de degustare ajung automat în cloud cât timp stocarea în cloud este activată); datele specifice dispozitivului nu se sincronizează niciodată. Oricine îți cunoaște codul îți poate vedea vinurile – dă-l doar persoanelor în care ai încredere. Păstrează și un backup JSON.</p>
+<h3>iPhone nou: regăsirea backup-ului</h3>
+<p>În aplicația pentru iPhone, codul de sincronizare este păstrat suplimentar în iCloud Keychain. Dacă te conectezi pe un iPhone nou cu același Apple ID și iCloud Keychain este activat, aplicația găsește singură codul și se oferă să încarce backup-ul (<em>Încarcă backup-ul</em>). Sincronizarea Keychain poate dura câteva minute. Dacă nu funcționează, introdu codul manual. Versiunea web (Safari, ecranul principal) nu are acces la Keychain; acolo ai nevoie tu însuți de cod.</p>
+<h3>Versiuni în cloud</h3>
+<p>Cloudul păstrează stări anterioare ale colecției tale timp de 30 de zile. O dată pe zi salvează ca versiune starea dinaintea primelor modificări ale zilei respective, precum și înainte ca o scădere bruscă să suprascrie cloudul. Găsești lista cu data și numărul de vinuri la Setări → Stocare → <em>Cloud</em> → <em>Versiuni în cloud</em>. O atingere pe o intrare restaurează acea stare; aplicația te întreabă mai întâi. Starea curentă este înlocuită și rămâne ea însăși disponibilă ca versiune.</p>
+<h3>Protecție împotriva pierderii datelor</h3>
+<p>Dacă un dispozitiv are brusc mult mai puține vinuri decât cloudul (mai puțin de jumătate), de exemplu după schimbarea dispozitivului cu o aplicație goală, nu suprascrie pur și simplu cloudul. Aplicația întreabă dacă să încarce starea din cloud pe dispozitiv (recomandat). Doar dacă refuzi și confirmi explicit suprascrierea, cloudul este înlocuit; starea anterioară rămâne disponibilă 30 de zile ca versiune. Cu backup-ul în cloud activat, un import JSON înlocuiește și el starea din cloud; aplicația te avertizează în acest sens.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. IA, confidențialitate și costuri</h2>

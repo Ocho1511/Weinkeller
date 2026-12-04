@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← Alla cantina</a> &nbsp;·&nbsp; </span><a href="support.html">← Torna al supporto</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html" selected>Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>Archiviazione</h3>
 <p><em>Solo questo dispositivo</em> oppure <em>Cloud</em> (codice di sync, <a href="#sync">sezione 12</a>).</p>
+<p>Con <em>Cloud</em> selezionato trovi qui anche <em>Versioni nel cloud</em>, con cui recuperi le versioni precedenti degli ultimi 30 giorni (<a href="#sync">sezione 12</a>).</p>
 <h3>Backup dei dati</h3>
 <p>Nell'app per iPhone i tuoi dati vengono salvati automaticamente come file JSON (vini, lista dei desideri, cronologia, degustazioni, scaffali, impostazioni):</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Sincronizzare due dispositivi</h2>
+<p><strong>Backup nel cloud:</strong> All'avvio l'app ti propone di salvare la tua collezione nel cloud (<em>Attiva il backup nel cloud</em>). Viene creato automaticamente un codice di sync casuale, quindi non devi digitare nulla. Con <em>Più tardi</em> l'app lo richiede dopo 14 giorni, con <em>Non chiedere più</em> mai più, e con <em>Ho già un codice</em> inserisci un codice esistente. Puoi anche configurare il cloud a mano in qualsiasi momento (passaggi qui sotto).</p>
 
 <ol>
 <li><strong>Primo dispositivo:</strong> Opzioni → Archiviazione → <em>Cloud</em> → <em>Crea nuovo codice di sync</em>. Il codice compare sullo schermo; con <em>Salva il codice via e-mail</em> te lo invii da solo.</li>
@@ -269,6 +271,12 @@
 <li>Dopo di che entrambi i dispositivi si sincronizzano automaticamente (ad esempio all'apertura dell'app); <em>Sincronizza ora</em> la avvia a mano. La regola è: <strong>vince l'ultima modifica</strong>.</li>
 </ol>
 <p>Vengono sincronizzati vini, lista desideri, cronologia, degustazioni di vino, scaffali e impostazioni come lingua e valuta. Ciò che elimini su un dispositivo (vini, desideri, degustazioni) resta eliminato anche sugli altri dispositivi. Le foto personali vengono sincronizzate quando l'archiviazione cloud è attiva e la foto è salvata “Nel cloud” (le foto di degustazione vanno nel cloud automaticamente finché l'archiviazione cloud è attiva); i dati specifici del dispositivo non vengono mai sincronizzati. Chi conosce il tuo codice può vedere i tuoi vini – condividilo solo con persone di cui ti fidi. Conserva anche un backup JSON.</p>
+<h3>Nuovo iPhone: ritrovare il backup</h3>
+<p>Nell'app per iPhone il codice di sync viene salvato anche nel Portachiavi iCloud. Se accedi a un nuovo iPhone con lo stesso ID Apple e il Portachiavi iCloud è attivo, l'app trova il codice da sola e si offre di caricare il backup (<em>Carica backup</em>). La sincronizzazione del Portachiavi può richiedere qualche minuto. Se non funziona, inserisci il codice a mano. La versione web (Safari, schermata Home) non ha accesso al Portachiavi; lì il codice ti serve di persona.</p>
+<h3>Versioni nel cloud</h3>
+<p>Il cloud conserva le versioni precedenti della tua collezione per 30 giorni. Una volta al giorno salva come versione lo stato precedente alle prime modifiche di quel giorno, e anche prima che un calo brusco sovrascriva il cloud. Trovi l'elenco con data e numero di vini in Opzioni → Archiviazione → <em>Cloud</em> → <em>Versioni nel cloud</em>. Toccando una voce si ripristina quella versione; l'app chiede prima conferma. La versione attuale viene sostituita e resta a sua volta disponibile come versione.</p>
+<h3>Protezione contro la perdita di dati</h3>
+<p>Se un dispositivo ha all'improvviso molti meno vini del cloud (meno della metà), per esempio dopo un cambio di dispositivo con l'app vuota, non sovrascrive semplicemente il cloud. L'app chiede se caricare lo stato del cloud sul dispositivo (consigliato). Solo se rifiuti e confermi esplicitamente la sovrascrittura, il cloud viene sostituito; lo stato precedente resta disponibile come versione per 30 giorni. Con il backup nel cloud attivo, anche un'importazione JSON sostituisce la versione nel cloud; l'app te lo segnala.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. IA, privacy e costi</h2>

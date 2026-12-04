@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
 <p class="back"><span class="toapp"><a href="index.html">← 셀러로</a> &nbsp;·&nbsp; </span><a href="support.html">← 지원으로 돌아가기</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html" selected>한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -237,6 +237,7 @@
 </ul>
 <h3>저장 방식</h3>
 <p><em>이 기기에만</em> 또는 <em>클라우드</em>(동기화 코드, <a href="#sync">12장</a>).</p>
+<p><em>클라우드</em>를 선택하면 여기에서 <em>클라우드 버전</em>도 볼 수 있으며, 최근 30일 동안의 이전 상태를 되돌릴 수 있습니다(<a href="#sync">12장</a>).</p>
 <h3>데이터 백업</h3>
 <p>iPhone 앱에서는 데이터(와인, 위시리스트, 기록, 와인 시음회, 랙, 설정)가 JSON 파일로 자동 백업됩니다:</p>
 <ul>
@@ -262,6 +263,7 @@
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. 두 기기 동기화하기</h2>
+<p><strong>클라우드 백업:</strong> 앱을 시작하면 컬렉션을 클라우드에 백업하라고 제안합니다(<em>클라우드 백업 켜기</em>). 무작위 동기화 코드가 자동으로 만들어지므로 아무것도 입력할 필요가 없습니다. <em>나중에</em>를 누르면 14일 후에 다시 묻고, <em>다시 묻지 않기</em>를 누르면 다시는 묻지 않으며, <em>이미 코드가 있어요</em>를 누르면 기존 코드를 입력할 수 있습니다. 클라우드는 언제든지 직접 설정할 수도 있습니다(아래 단계 참조).</p>
 
 <ol>
 <li><strong>첫 번째 기기:</strong> 설정 → 저장 방식 → <em>클라우드</em> → <em>새 동기화 코드 만들기</em>. 화면에 코드가 나타납니다. <em>이메일로 코드 저장</em>을 사용하면 코드를 나에게 보낼 수 있습니다.</li>
@@ -269,6 +271,12 @@
 <li>그 후에는 두 기기가 자동으로 동기화됩니다(예: 앱을 열 때). <em>지금 동기화</em>로 직접 실행할 수도 있습니다. 규칙은 다음과 같습니다: <strong>가장 최근 변경이 우선합니다</strong>.</li>
 </ol>
 <p>와인, 위시리스트, 기록, 와인 시음회, 랙, 그리고 언어와 통화 같은 설정이 동기화됩니다. 한 기기에서 삭제한 것(와인, 위시, 시음회)은 다른 기기에서도 삭제된 상태로 유지됩니다. 내 사진은 클라우드 저장이 켜져 있고 사진이 “클라우드(모든 기기)”에 저장된 경우에 동기화됩니다(테이스팅 사진은 클라우드 저장이 켜져 있는 동안 자동으로 클라우드에 올라갑니다). 기기별 데이터는 동기화되지 않습니다. 코드를 아는 사람은 누구나 내 와인을 볼 수 있으므로, 신뢰하는 사람에게만 공유하세요. JSON 백업도 함께 보관해 두세요.</p>
+<h3>새 iPhone: 백업 다시 찾기</h3>
+<p>iPhone 앱에서는 동기화 코드가 iCloud 키체인에도 함께 저장됩니다. 새 iPhone에서 같은 Apple ID로 로그인하고 iCloud 키체인이 켜져 있으면, 앱이 코드를 알아서 찾아 백업을 불러오자고 제안합니다(<em>백업 불러오기</em>). 키체인이 동기화되는 데 몇 분 걸릴 수 있습니다. 잘 되지 않으면 코드를 직접 입력하세요. 웹 버전(Safari, 홈 화면)에서는 키체인을 사용할 수 없으므로, 그곳에서는 코드를 직접 준비해야 합니다.</p>
+<h3>클라우드 버전</h3>
+<p>클라우드는 컬렉션의 이전 상태를 30일 동안 보관합니다. 하루에 한 번, 그날 첫 변경 전의 상태를 버전으로 저장하며, 급격한 감소로 클라우드가 덮어쓰이기 전에도 저장합니다. 날짜와 와인 수가 표시되는 목록은 설정 → 저장 방식 → <em>클라우드</em> → <em>클라우드 버전</em>에서 볼 수 있습니다. 항목을 누르면 그 상태로 복원되며, 그 전에 앱이 먼저 확인합니다. 현재 상태는 교체되지만 그 자체도 버전으로 남습니다.</p>
+<h3>데이터 손실 방지</h3>
+<p>기기의 와인 수가 클라우드보다 갑자기 훨씬 적어지면(절반 미만), 예를 들어 빈 앱으로 기기를 바꾼 경우에는 클라우드를 그냥 덮어쓰지 않습니다. 앱이 클라우드 상태를 기기로 불러올지 묻습니다(권장). 이를 거절하고 덮어쓰기를 분명하게 확인한 경우에만 클라우드가 교체되며, 이전 상태는 30일 동안 버전으로 남습니다. 클라우드 백업이 켜져 있으면 JSON 가져오기도 클라우드 상태를 교체하며, 앱이 이를 알려 줍니다.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="privacy">13. AI, 개인정보, 비용</h2>
