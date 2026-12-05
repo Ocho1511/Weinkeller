@@ -849,6 +849,8 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .type-bar-row.wide .type-bar-label { width: 120px; }
 .type-bar-row.wide .type-bar-count { width: auto; min-width: 24px; white-space: nowrap; }
 .stat-more { font-size: 11px; color: var(--text-muted); margin: -4px 0 12px; }
+.taste-sub { font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 12px 0 4px; }
+.taste-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
 .stat-warn { margin: 10px 0 4px; color: var(--red-text, #ee7f7a); font-size: 13px; cursor: pointer; }
 .stats-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stats-card.clickable { cursor: pointer; }
@@ -1411,7 +1413,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-04</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-05</span></div>
       </div>
     </details>
   </div>
@@ -4562,6 +4564,16 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  taste_title: "Mein Geschmack",
+  taste_few: "Noch zu wenige Bewertungen ({n} von {min}). Bewerte deine Weine beim Trinken, dann erscheint hier dein Geschmacksprofil.",
+  taste_grapes: "Lieblings-Rebsorten",
+  taste_regions: "Lieblings-Regionen",
+  taste_type: "Bevorzugter Typ",
+  taste_price: "Typischer Preis bei 4–5 ★",
+  taste_avoid: "Gefällt dir weniger",
+  taste_none: "Noch keine klaren Vorlieben: Eine Rebsorte, Region oder ein Typ braucht dafür mindestens 3 Bewertungen.",
+  taste_basis: "Auf Basis von {n} Bewertungen",
+  taste_match: "passt zu deinem Geschmack",
   co_title: "In der Cloud sichern?",
   co_text: "Deine Sammlung liegt bisher nur auf diesem Gerät. Wechselst du das Handy oder geht es verloren, ist sie weg. Mit der Cloud-Sicherung bleibt sie geschützt und lässt sich jederzeit zurückholen, auch frühere Stände der letzten 30 Tage. Der Zugang läuft über einen zufälligen Sync-Code.",
   co_text_kc: "Der Code wird im iCloud-Schlüsselbund abgelegt, damit ein neues iPhone ihn selbst findet.",
@@ -5158,6 +5170,16 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  taste_title: "My taste",
+  taste_few: "Not enough ratings yet ({n} of {min}). Rate your wines when you drink them and your taste profile will appear here.",
+  taste_grapes: "Favorite grapes",
+  taste_regions: "Favorite regions",
+  taste_type: "Preferred type",
+  taste_price: "Typical price for 4–5 ★",
+  taste_avoid: "Not your style",
+  taste_none: "No clear preferences yet: a grape, region or type needs at least 3 ratings for that.",
+  taste_basis: "Based on {n} ratings",
+  taste_match: "matches your taste",
   co_title: "Back up to the cloud?",
   co_text: "Your collection is only stored on this device so far. If you change phones or lose this one, it is gone. With cloud backup it stays protected and can be brought back at any time, including earlier versions from the last 30 days. Access works through a random sync code.",
   co_text_kc: "The code is kept in iCloud Keychain so that a new iPhone can find it by itself.",
@@ -5754,6 +5776,16 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  taste_title: "Mi gusto",
+  taste_few: "Aún hay pocas valoraciones ({n} de {min}). Valora tus vinos al beberlos y aquí aparecerá tu perfil de gusto.",
+  taste_grapes: "Uvas favoritas",
+  taste_regions: "Regiones favoritas",
+  taste_type: "Tipo preferido",
+  taste_price: "Precio habitual con 4–5 ★",
+  taste_avoid: "No es lo tuyo",
+  taste_none: "Aún no hay preferencias claras: una uva, región o tipo necesita al menos 3 valoraciones para ello.",
+  taste_basis: "Basado en {n} valoraciones",
+  taste_match: "encaja con tu gusto",
   co_title: "¿Hacer una copia en la nube?",
   co_text: "Hasta ahora tu colección solo está en este dispositivo. Si cambias de móvil o lo pierdes, desaparece. Con la copia en la nube queda protegida y puedes recuperarla cuando quieras, incluso versiones anteriores de los últimos 30 días. El acceso funciona con un código de sync aleatorio.",
   co_text_kc: "El código se guarda en el Llavero de iCloud para que un iPhone nuevo lo encuentre por sí solo.",
@@ -6350,6 +6382,16 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  taste_title: "Min smak",
+  taste_few: "Ännu för få betyg ({n} av {min}). Betygsätt dina viner när du dricker dem, så dyker din smakprofil upp här.",
+  taste_grapes: "Favoritdruvor",
+  taste_regions: "Favoritregioner",
+  taste_type: "Föredragen typ",
+  taste_price: "Typiskt pris vid 4–5 ★",
+  taste_avoid: "Inte din stil",
+  taste_none: "Inga tydliga preferenser ännu: en druva, region eller typ behöver minst 3 betyg för det.",
+  taste_basis: "Baserat på {n} betyg",
+  taste_match: "passar din smak",
   co_title: "Säkerhetskopiera i molnet?",
   co_text: "Hittills finns din samling bara på den här enheten. Byter du mobil eller tappar bort den är samlingen borta. Med molnbackup är den skyddad och kan hämtas tillbaka när som helst, även tidigare versioner från de senaste 30 dagarna. Åtkomsten sker via en slumpmässig synk-kod.",
   co_text_kc: "Koden sparas i iCloud-nyckelring så att en ny iPhone hittar den själv.",
@@ -6946,6 +6988,16 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  taste_title: "Min smag",
+  taste_few: "Endnu for få bedømmelser ({n} af {min}). Bedøm dine vine, når du drikker dem, så dukker din smagsprofil op her.",
+  taste_grapes: "Yndlingsdruer",
+  taste_regions: "Yndlingsregioner",
+  taste_type: "Foretrukken type",
+  taste_price: "Typisk pris ved 4–5 ★",
+  taste_avoid: "Ikke din stil",
+  taste_none: "Ingen tydelige præferencer endnu: en drue, region eller type skal have mindst 3 bedømmelser for det.",
+  taste_basis: "Baseret på {n} bedømmelser",
+  taste_match: "passer til din smag",
   co_title: "Tage backup i skyen?",
   co_text: "Indtil videre ligger din samling kun på denne enhed. Skifter du telefon, eller mister du den, er samlingen væk. Med skybackup er den beskyttet og kan hentes tilbage når som helst, også tidligere versioner fra de seneste 30 dage. Adgangen sker via en tilfældig synk-kode.",
   co_text_kc: "Koden gemmes i iCloud-nøglering, så en ny iPhone selv kan finde den.",
@@ -7542,6 +7594,16 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  taste_title: "Makuni",
+  taste_few: "Arvosanoja on vielä liian vähän ({n}/{min}). Arvostele viinisi juodessasi, niin makuprofiilisi ilmestyy tähän.",
+  taste_grapes: "Lempirypäleet",
+  taste_regions: "Lempialueet",
+  taste_type: "Suosikkityyppi",
+  taste_price: "Tyypillinen hinta arvosanalla 4–5 ★",
+  taste_avoid: "Ei sinun makuusi",
+  taste_none: "Selkeitä mieltymyksiä ei vielä ole: rypäle, alue tai tyyppi tarvitsee siihen vähintään 3 arvosanaa.",
+  taste_basis: "Perustuu {n} arvosanaan",
+  taste_match: "sopii makuusi",
   co_title: "Varmuuskopioidaanko pilveen?",
   co_text: "Toistaiseksi kokoelmasi on vain tällä laitteella. Jos vaihdat puhelinta tai se katoaa, kokoelma on poissa. Pilvivarmuuskopion avulla se pysyy suojattuna ja sen voi palauttaa milloin tahansa, myös aiempia versioita viimeisen 30 päivän ajalta. Pääsy toimii satunnaisen synkronointikoodin avulla.",
   co_text_kc: "Koodi tallennetaan iCloud-avainnippuun, jotta uusi iPhone löytää sen itse.",
@@ -8138,6 +8200,16 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  taste_title: "Мой вкус",
+  taste_few: "Пока слишком мало оценок ({n} из {min}). Оценивайте вина, когда пьёте их, и здесь появится ваш вкусовой профиль.",
+  taste_grapes: "Любимые сорта",
+  taste_regions: "Любимые регионы",
+  taste_type: "Предпочитаемый тип",
+  taste_price: "Обычная цена при 4–5 ★",
+  taste_avoid: "Не в вашем вкусе",
+  taste_none: "Чётких предпочтений пока нет: для сорта, региона или типа нужно минимум 3 оценки.",
+  taste_basis: "На основе оценок: {n}",
+  taste_match: "подходит вашему вкусу",
   co_title: "Сохранить резервную копию в облаке?",
   co_text: "Пока ваша коллекция хранится только на этом устройстве. Если вы смените телефон или потеряете этот, коллекция пропадёт. С облачной копией она под защитой, и её можно вернуть в любой момент, в том числе прежние версии за последние 30 дней. Доступ работает через случайный код синхронизации.",
   co_text_kc: "Код хранится в Связке ключей iCloud, чтобы новый iPhone нашёл его сам.",
@@ -8734,6 +8806,16 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  taste_title: "Il mio gusto",
+  taste_few: "Ancora poche valutazioni ({n} su {min}). Valuta i tuoi vini quando li bevi e qui comparirà il tuo profilo del gusto.",
+  taste_grapes: "Vitigni preferiti",
+  taste_regions: "Regioni preferite",
+  taste_type: "Tipo preferito",
+  taste_price: "Prezzo tipico con 4–5 ★",
+  taste_avoid: "Non fa per te",
+  taste_none: "Ancora nessuna preferenza chiara: un vitigno, una regione o un tipo richiede almeno 3 valutazioni.",
+  taste_basis: "Basato su {n} valutazioni",
+  taste_match: "è in linea con il tuo gusto",
   co_title: "Eseguire il backup nel cloud?",
   co_text: "Finora la tua collezione si trova solo su questo dispositivo. Se cambi telefono o lo perdi, è persa. Con il backup nel cloud resta protetta e puoi recuperarla in qualsiasi momento, anche le versioni precedenti degli ultimi 30 giorni. L'accesso avviene tramite un codice di sync casuale.",
   co_text_kc: "Il codice viene salvato nel Portachiavi iCloud, così un nuovo iPhone può trovarlo da solo.",
@@ -9330,6 +9412,16 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  taste_title: "Mes goûts",
+  taste_few: "Pas encore assez de notes ({n} sur {min}). Notez vos vins quand vous les buvez et votre profil de goût apparaîtra ici.",
+  taste_grapes: "Cépages préférés",
+  taste_regions: "Régions préférées",
+  taste_type: "Type préféré",
+  taste_price: "Prix habituel pour 4–5 ★",
+  taste_avoid: "Moins à votre goût",
+  taste_none: "Pas encore de préférences nettes : un cépage, une région ou un type nécessite au moins 3 notes pour cela.",
+  taste_basis: "D'après {n} notes",
+  taste_match: "correspond à vos goûts",
   co_title: "Sauvegarder dans le cloud ?",
   co_text: "Votre collection n'est pour l'instant stockée que sur cet appareil. Si vous changez de téléphone ou perdez celui-ci, elle est perdue. Avec la sauvegarde cloud, elle reste protégée et peut être restaurée à tout moment, y compris des versions antérieures des 30 derniers jours. L'accès se fait via un code de sync aléatoire.",
   co_text_kc: "Le code est conservé dans le Trousseau iCloud afin qu'un nouvel iPhone puisse le retrouver tout seul.",
@@ -9926,6 +10018,16 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  taste_title: "Mój gust",
+  taste_few: "Za mało ocen ({n} z {min}). Oceniaj swoje wina podczas picia, a tutaj pojawi się Twój profil smaku.",
+  taste_grapes: "Ulubione szczepy",
+  taste_regions: "Ulubione regiony",
+  taste_type: "Preferowany typ",
+  taste_price: "Typowa cena przy 4–5 ★",
+  taste_avoid: "Nie w Twoim stylu",
+  taste_none: "Brak jeszcze wyraźnych preferencji: szczep, region lub typ potrzebuje do tego co najmniej 3 ocen.",
+  taste_basis: "Na podstawie {n} ocen",
+  taste_match: "pasuje do Twojego gustu",
   co_title: "Zapisać kopię w chmurze?",
   co_text: "Twoja kolekcja jest na razie przechowywana tylko na tym urządzeniu. Jeśli zmienisz telefon albo ten zgubisz, kolekcja przepadnie. Dzięki kopii zapasowej w chmurze pozostaje bezpieczna i możesz ją w każdej chwili przywrócić, także we wcześniejszych wersjach z ostatnich 30 dni. Dostęp działa za pomocą losowego kodu synchronizacji.",
   co_text_kc: "Kod jest zapisany w Pęku kluczy iCloud, dzięki czemu nowy iPhone sam go znajdzie.",
@@ -10522,6 +10624,16 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  taste_title: "Az ízlésem",
+  taste_few: "Még kevés az értékelés ({n} / {min}). Értékeld a boraidat ivás közben, és itt megjelenik az ízlésprofilod.",
+  taste_grapes: "Kedvenc szőlőfajták",
+  taste_regions: "Kedvenc régiók",
+  taste_type: "Előnyben részesített típus",
+  taste_price: "Jellemző ár 4–5 ★ esetén",
+  taste_avoid: "Kevésbé tetszik",
+  taste_none: "Még nincsenek egyértelmű kedvencek: egy szőlőfajtához, régióhoz vagy típushoz ehhez legalább 3 értékelés kell.",
+  taste_basis: "{n} értékelés alapján",
+  taste_match: "illik az ízlésedhez",
   co_title: "Mented a felhőbe?",
   co_text: "A gyűjteményed egyelőre csak ezen az eszközön van tárolva. Ha telefont váltasz, vagy elveszik, a gyűjtemény elvész. A felhős biztonsági mentéssel védett marad, bármikor visszaállíthatod, a legutóbbi 30 nap korábbi állapotait is. A hozzáférés egy véletlenszerű szinkronkóddal működik.",
   co_text_kc: "A kódot az iCloud-kulcskarika őrzi, így egy új iPhone magától megtalálja.",
@@ -11118,6 +11230,16 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  taste_title: "Moje chuť",
+  taste_few: "Zatím příliš málo hodnocení ({n} z {min}). Hodnoťte svá vína při pití a zde se objeví váš chuťový profil.",
+  taste_grapes: "Oblíbené odrůdy",
+  taste_regions: "Oblíbené regiony",
+  taste_type: "Preferovaný typ",
+  taste_price: "Typická cena u 4–5 ★",
+  taste_avoid: "Méně vám vyhovuje",
+  taste_none: "Zatím žádné jasné preference: odrůda, region nebo typ k tomu potřebuje alespoň 3 hodnocení.",
+  taste_basis: "Na základě {n} hodnocení",
+  taste_match: "odpovídá vaší chuti",
   co_title: "Zálohovat do cloudu?",
   co_text: "Vaše sbírka je zatím uložena jen v tomto zařízení. Pokud změníte telefon nebo o něj přijdete, sbírka je pryč. Se zálohou v cloudu zůstane chráněná a kdykoli ji můžete obnovit, včetně dřívějších verzí za posledních 30 dní. Přístup funguje pomocí náhodného synchronizačního kódu.",
   co_text_kc: "Kód se ukládá do Klíčenky na iCloudu, aby ho nový iPhone našel sám.",
@@ -11714,6 +11836,16 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  taste_title: "Moja chuť",
+  taste_few: "Zatiaľ príliš málo hodnotení ({n} z {min}). Hodnoťte svoje vína pri pití a tu sa zobrazí váš chuťový profil.",
+  taste_grapes: "Obľúbené odrody",
+  taste_regions: "Obľúbené regióny",
+  taste_type: "Preferovaný typ",
+  taste_price: "Typická cena pri 4–5 ★",
+  taste_avoid: "Menej vám vyhovuje",
+  taste_none: "Zatiaľ žiadne jasné preferencie: odroda, región alebo typ na to potrebuje aspoň 3 hodnotenia.",
+  taste_basis: "Na základe {n} hodnotení",
+  taste_match: "zodpovedá vašej chuti",
   co_title: "Zálohovať do cloudu?",
   co_text: "Vaša zbierka je zatiaľ uložená len v tomto zariadení. Ak zmeníte telefón alebo o neho prídete, zbierka je preč. So zálohou v cloude zostane chránená a kedykoľvek ju môžete obnoviť, vrátane skorších verzií za posledných 30 dní. Prístup funguje pomocou náhodného synchronizačného kódu.",
   co_text_kc: "Kód sa ukladá do Kľúčenky na iCloude, aby ho nový iPhone našiel sám.",
@@ -12310,6 +12442,16 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  taste_title: "Gustul meu",
+  taste_few: "Încă prea puține evaluări ({n} din {min}). Evaluează-ți vinurile când le bei și aici va apărea profilul tău de gust.",
+  taste_grapes: "Soiurile preferate",
+  taste_regions: "Regiunile preferate",
+  taste_type: "Tipul preferat",
+  taste_price: "Preț obișnuit la 4–5 ★",
+  taste_avoid: "Nu e stilul tău",
+  taste_none: "Încă nu există preferințe clare: un soi, o regiune sau un tip are nevoie de cel puțin 3 evaluări pentru asta.",
+  taste_basis: "Pe baza a {n} evaluări",
+  taste_match: "se potrivește gustului tău",
   co_title: "Faci backup în cloud?",
   co_text: "Colecția ta este stocată deocamdată doar pe acest dispozitiv. Dacă schimbi telefonul sau îl pierzi pe acesta, colecția dispare. Cu backup în cloud rămâne protejată și o poți restaura oricând, inclusiv versiuni anterioare din ultimele 30 de zile. Accesul funcționează printr-un cod de sincronizare aleatoriu.",
   co_text_kc: "Codul este păstrat în iCloud Keychain, astfel încât un iPhone nou să îl găsească singur.",
@@ -12906,6 +13048,16 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  taste_title: "Moj ukus",
+  taste_few: "Još premalo ocjena ({n} od {min}). Ocijenite svoja vina kad ih popijete i ovdje će se pojaviti vaš profil ukusa.",
+  taste_grapes: "Omiljene sorte",
+  taste_regions: "Omiljene regije",
+  taste_type: "Omiljeni tip",
+  taste_price: "Uobičajena cijena za 4–5 ★",
+  taste_avoid: "Manje vam se sviđa",
+  taste_none: "Još nema jasnih sklonosti: za to su sorti, regiji ili tipu potrebne najmanje 3 ocjene.",
+  taste_basis: "Na temelju {n} ocjena",
+  taste_match: "odgovara vašem ukusu",
   co_title: "Sigurnosno kopirati u oblak?",
   co_text: "Vaša se zbirka za sada nalazi samo na ovom uređaju. Ako promijenite telefon ili ga izgubite, nestat će. Uz sigurnosnu kopiju u oblaku ostaje zaštićena i možete je u svakom trenutku vratiti, uključujući i ranija stanja iz posljednjih 30 dana. Pristup radi putem nasumičnog kôda za sinkronizaciju.",
   co_text_kc: "Kôd se sprema u iCloud privjesak ključeva kako bi ga novi iPhone sam pronašao.",
@@ -13502,6 +13654,16 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  taste_title: "O meu gosto",
+  taste_few: "Ainda há poucas avaliações ({n} de {min}). Avalie os seus vinhos quando os beber e o seu perfil de gosto aparecerá aqui.",
+  taste_grapes: "Castas favoritas",
+  taste_regions: "Regiões favoritas",
+  taste_type: "Tipo preferido",
+  taste_price: "Preço habitual com 4–5 ★",
+  taste_avoid: "Gosta menos",
+  taste_none: "Ainda sem preferências claras: uma casta, região ou tipo precisa de pelo menos 3 avaliações para isso.",
+  taste_basis: "Com base em {n} avaliações",
+  taste_match: "combina com o seu gosto",
   co_title: "Fazer cópia de segurança na nuvem?",
   co_text: "A sua coleção está, por agora, apenas neste dispositivo. Se mudar de telemóvel ou o perder, ela desaparece. Com a cópia de segurança na nuvem, fica protegida e pode ser recuperada a qualquer momento, incluindo versões anteriores dos últimos 30 dias. O acesso é feito através de um código de sincronização aleatório.",
   co_text_kc: "O código é guardado no Porta-chaves do iCloud, para que um novo iPhone o encontre sozinho.",
@@ -14098,6 +14260,16 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  taste_title: "Min smak",
+  taste_few: "Ikke nok vurderinger ennå ({n} av {min}). Vurder vinene dine når du drikker dem, så dukker smaksprofilen din opp her.",
+  taste_grapes: "Favorittdruer",
+  taste_regions: "Favorittregioner",
+  taste_type: "Foretrukket type",
+  taste_price: "Typisk pris for 4–5 ★",
+  taste_avoid: "Ikke helt din stil",
+  taste_none: "Ingen tydelige preferanser ennå: en drue, region eller type trenger minst 3 vurderinger for det.",
+  taste_basis: "Basert på {n} vurderinger",
+  taste_match: "passer din smak",
   co_title: "Sikkerhetskopiere til skyen?",
   co_text: "Samlingen din ligger foreløpig bare på denne enheten. Hvis du bytter telefon eller mister denne, er den borte. Med sikkerhetskopi i skyen er den beskyttet og kan hentes tilbake når som helst, også tidligere versjoner fra de siste 30 dagene. Tilgangen skjer via en tilfeldig synk-kode.",
   co_text_kc: "Koden lagres i iCloud-nøkkelring, slik at en ny iPhone finner den selv.",
@@ -14694,6 +14866,16 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  taste_title: "Mijn smaak",
+  taste_few: "Nog te weinig beoordelingen ({n} van {min}). Beoordeel je wijnen als je ze drinkt, dan verschijnt hier je smaakprofiel.",
+  taste_grapes: "Favoriete druiven",
+  taste_regions: "Favoriete regio's",
+  taste_type: "Voorkeurssoort",
+  taste_price: "Typische prijs bij 4–5 ★",
+  taste_avoid: "Minder jouw smaak",
+  taste_none: "Nog geen duidelijke voorkeuren: een druif, regio of soort heeft daarvoor minstens 3 beoordelingen nodig.",
+  taste_basis: "Gebaseerd op {n} beoordelingen",
+  taste_match: "past bij jouw smaak",
   co_title: "Back-up maken in de cloud?",
   co_text: "Je collectie staat voorlopig alleen op dit apparaat. Wissel je van telefoon of raak je deze kwijt, dan is alles weg. Met de cloudback-up blijft alles beschermd en kun je het op elk moment terughalen, ook eerdere versies van de afgelopen 30 dagen. De toegang loopt via een willekeurige synccode.",
   co_text_kc: "De code wordt bewaard in iCloud-sleutelhanger, zodat een nieuwe iPhone hem zelf kan vinden.",
@@ -15290,6 +15472,16 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  taste_title: "Η γεύση μου",
+  taste_few: "Δεν υπάρχουν ακόμη αρκετές βαθμολογίες ({n} από {min}). Βαθμολογήστε τα κρασιά σας όταν τα πίνετε και το προφίλ γεύσης σας θα εμφανιστεί εδώ.",
+  taste_grapes: "Αγαπημένες ποικιλίες",
+  taste_regions: "Αγαπημένες περιοχές",
+  taste_type: "Προτιμώμενος τύπος",
+  taste_price: "Τυπική τιμή για 4–5 ★",
+  taste_avoid: "Σας αρέσει λιγότερο",
+  taste_none: "Δεν υπάρχουν ακόμη σαφείς προτιμήσεις: μια ποικιλία, περιοχή ή τύπος χρειάζεται τουλάχιστον 3 βαθμολογίες γι' αυτό.",
+  taste_basis: "Με βάση {n} βαθμολογίες",
+  taste_match: "ταιριάζει με τη γεύση σας",
   co_title: "Δημιουργία αντιγράφου ασφαλείας στο cloud;",
   co_text: "Η συλλογή σας βρίσκεται προς το παρόν μόνο σε αυτή τη συσκευή. Αν αλλάξετε κινητό ή το χάσετε, θα χαθεί. Με το αντίγραφο ασφαλείας στο cloud παραμένει προστατευμένη και μπορείτε να την επαναφέρετε ανά πάσα στιγμή, ακόμη και σε παλαιότερες εκδόσεις των τελευταίων 30 ημερών. Η πρόσβαση γίνεται μέσω ενός τυχαίου κωδικού συγχρονισμού.",
   co_text_kc: "Ο κωδικός αποθηκεύεται στο Μπρελόκ iCloud, ώστε ένα νέο iPhone να τον βρίσκει μόνο του.",
@@ -15886,6 +16078,16 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  taste_title: "Мій смак",
+  taste_few: "Поки що замало оцінок ({n} з {min}). Оцінюйте свої вина, коли п'єте їх, і тут з'явиться ваш смаковий профіль.",
+  taste_grapes: "Улюблені сорти",
+  taste_regions: "Улюблені регіони",
+  taste_type: "Бажаний тип",
+  taste_price: "Типова ціна для 4–5 ★",
+  taste_avoid: "Подобається менше",
+  taste_none: "Чітких вподобань поки немає: для цього сорту, регіону чи типу потрібно щонайменше 3 оцінки.",
+  taste_basis: "На основі {n} оцінок",
+  taste_match: "відповідає вашому смаку",
   co_title: "Зберегти копію в хмарі?",
   co_text: "Ваша колекція поки що зберігається лише на цьому пристрої. Якщо ви змінюєте телефон або втратите цей, вона зникне. Резервна копія в хмарі захищає її, і її можна відновити будь-коли, зокрема попередні версії за останні 30 днів. Доступ працює через випадковий код синхронізації.",
   co_text_kc: "Код зберігається в Зв'язці ключів iCloud, щоб новий iPhone міг сам його знайти.",
@@ -16482,6 +16684,16 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  taste_title: "私の好み",
+  taste_few: "評価がまだ足りません（{n}／{min}件）。ワインを飲んだら評価をつけると、ここに好みのプロフィールが表示されます。",
+  taste_grapes: "好きなぶどう品種",
+  taste_regions: "好きな地域",
+  taste_type: "よく選ぶタイプ",
+  taste_price: "4–5 ★ のワインの価格帯",
+  taste_avoid: "あまり好みではないもの",
+  taste_none: "はっきりした好みはまだありません。品種・地域・タイプごとに、3件以上の評価が必要です。",
+  taste_basis: "{n}件の評価をもとに表示",
+  taste_match: "あなたの好みに合っています",
   co_title: "クラウドにバックアップしますか？",
   co_text: "コレクションは今のところこのデバイスにしか保存されていません。機種変更や紛失の際には、データが失われてしまいます。クラウドバックアップを使えば、データが守られ、いつでも復元できます。過去30日間の以前のバージョンにも戻せます。アクセスにはランダムな同期コードを使います。",
   co_text_kc: "コードはiCloudキーチェーンに保存されるので、新しいiPhoneが自動的に見つけてくれます。",
@@ -17078,6 +17290,16 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  taste_title: "나의 취향",
+  taste_few: "아직 평점이 부족해요({n}/{min}개). 와인을 마신 뒤 평점을 남기면 여기에 취향 프로필이 나타나요.",
+  taste_grapes: "좋아하는 품종",
+  taste_regions: "좋아하는 지역",
+  taste_type: "선호하는 종류",
+  taste_price: "4–5 ★ 와인의 평균 가격대",
+  taste_avoid: "취향이 아닌 것",
+  taste_none: "아직 뚜렷한 취향이 없어요. 품종, 지역, 종류별로 평점이 3개 이상 필요해요.",
+  taste_basis: "평점 {n}개 기준",
+  taste_match: "내 취향에 잘 맞아요",
   co_title: "클라우드에 백업할까요?",
   co_text: "지금은 컬렉션이 이 기기에만 저장되어 있어요. 휴대폰을 바꾸거나 잃어버리면 컬렉션도 사라져요. 클라우드 백업을 켜면 안전하게 보호되고, 언제든 되돌릴 수 있어요. 최근 30일간의 이전 버전도 복원할 수 있어요. 접근은 무작위 동기화 코드로 이루어져요.",
   co_text_kc: "코드는 iCloud 키체인에 저장돼서 새 iPhone이 알아서 찾을 수 있어요.",
@@ -17674,6 +17896,16 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  taste_title: "我的口味",
+  taste_few: "评分还不够（{n}/{min}）。喝酒时给葡萄酒评分，这里就会显示你的口味档案。",
+  taste_grapes: "最爱的葡萄品种",
+  taste_regions: "最爱的产区",
+  taste_type: "偏好的类型",
+  taste_price: "4–5 ★ 葡萄酒的常见价格",
+  taste_avoid: "不太合你口味",
+  taste_none: "暂时还没有明确的偏好：每个葡萄品种、产区或类型至少需要 3 条评分。",
+  taste_basis: "基于 {n} 条评分",
+  taste_match: "符合你的口味",
   co_title: "备份到云端？",
   co_text: "您的收藏目前只保存在这台设备上。一旦换手机或手机丢失，收藏就没了。开启云端备份后，收藏会受到保护，可随时找回，还能恢复最近 30 天内的历史版本。访问通过随机生成的同步码完成。",
   co_text_kc: "同步码会保存在 iCloud 钥匙串中，这样新 iPhone 就能自动找到它。",
@@ -18270,6 +18502,16 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  taste_title: "मेरी पसंद",
+  taste_few: "अभी रेटिंग बहुत कम हैं ({min} में से {n})। वाइन पीने के बाद उसे रेट करें, तो आपकी पसंद की प्रोफ़ाइल यहाँ दिखने लगेगी।",
+  taste_grapes: "पसंदीदा अंगूर",
+  taste_regions: "पसंदीदा क्षेत्र",
+  taste_type: "पसंदीदा प्रकार",
+  taste_price: "4–5 ★ वाली वाइन की आम कीमत",
+  taste_avoid: "कम पसंद आने वाले",
+  taste_none: "अभी कोई साफ़ पसंद नहीं बनी है: किसी अंगूर, क्षेत्र या प्रकार के लिए कम से कम 3 रेटिंग चाहिए।",
+  taste_basis: "{n} रेटिंग के आधार पर",
+  taste_match: "आपकी पसंद से मेल खाती है",
   co_title: "क्लाउड में बैकअप लें?",
   co_text: "आपका कलेक्शन अभी तक सिर्फ़ इसी डिवाइस पर सहेजा है। फ़ोन बदलने या खो जाने पर यह चला जाएगा। क्लाउड बैकअप से यह सुरक्षित रहता है और कभी भी वापस लाया जा सकता है, पिछले 30 दिनों के पुराने वर्शन भी। एक्सेस एक रैंडम सिंक कोड से चलता है।",
   co_text_kc: "कोड iCloud कीचेन में सहेजा जाता है, ताकि नया iPhone उसे अपने-आप ढूँढ ले।",
@@ -19032,6 +19274,9 @@ async function tonightAsk() {
   if (!dish) { showToast(t('tonight_need')); return; }
   const have = wines.filter(w => (w.count || 1) > 0);
   if (!have.length) { showToast(t('toast_enrich_none')); return; }
+  const tp = tasteProfile();
+  const tasteHint = tp.ready && (tp.grapes.length || tp.regions.length || tp.avoidGrapes.length || tp.avoidRegions.length)
+    ? { liked: tp.grapes.concat(tp.regions).map(e => cleanStr(e.raw, 40)), avoid: tp.avoidGrapes.concat(tp.avoidRegions).map(e => cleanStr(e.raw, 40)) } : null;
   const rank = { over: 0, peak: 1, optimal: 2, young: 3 };
   const cellar = have.map(w => ({ w, st: (w.drinkFrom || w.drinkTo) ? ripeStatusKey(w) : '' }))
     .sort((a, b) => (rank[a.st] ?? 4) - (rank[b.st] ?? 4)).slice(0, 120)   // bei großem Keller: erst die, die bald getrunken werden sollten
@@ -19045,8 +19290,8 @@ async function tonightAsk() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6', max_tokens: 600,
-        system: 'Du bist ein erfahrener Sommelier. Der Nutzer will zu einem Gericht einen Wein aus SEINEM Keller. Antworte NUR mit einem JSON-Objekt ohne Markdown. Feld: picks (Liste mit 1 bis 3 Einträgen, der beste zuerst). Jeder Eintrag hat id (genau eine id aus der Weinliste) und why (ein Satz, höchstens 20 Wörter, warum der Wein passt). Nimm ausschließlich Weine aus der Liste. Das Feld ripe zeigt die Trinkreife (over = überschritten, peak = auf dem Höhepunkt, optimal, young = noch zu jung, leer = unbekannt): Wenn mehrere Weine gut passen, bevorzuge over und peak, weil sie bald getrunken werden sollten, und sage das kurz in why. Passt gar kein Wein, gib eine leere Liste zurück. Schreibe why in der Sprache: ' + aiLangName() + '.',
-        messages: [{ role: 'user', content: 'Gericht: ' + dish + '\nWeinliste (JSON): ' + JSON.stringify(cellar) }]
+        system: 'Du bist ein erfahrener Sommelier. Der Nutzer will zu einem Gericht einen Wein aus SEINEM Keller. Antworte NUR mit einem JSON-Objekt ohne Markdown. Feld: picks (Liste mit 1 bis 3 Einträgen, der beste zuerst). Jeder Eintrag hat id (genau eine id aus der Weinliste) und why (ein Satz, höchstens 20 Wörter, warum der Wein passt). Nimm ausschließlich Weine aus der Liste. Das Feld ripe zeigt die Trinkreife (over = überschritten, peak = auf dem Höhepunkt, optimal, young = noch zu jung, leer = unbekannt): Wenn mehrere Weine gut passen, bevorzuge over und peak, weil sie bald getrunken werden sollten, und sage das kurz in why. Passt gar kein Wein, gib eine leere Liste zurück. Falls ein Feld Geschmack mitgegeben wird, nennt es Rebsorten und Regionen, die der Nutzer besonders mag (liked) oder eher meidet (avoid): Wenn mehrere Weine gleich gut passen, bevorzuge liked und meide avoid; das Passen zum Gericht bleibt wichtiger. Schreibe why in der Sprache: ' + aiLangName() + '.',
+        messages: [{ role: 'user', content: 'Gericht: ' + dish + '\nWeinliste (JSON): ' + JSON.stringify(cellar) + (tasteHint ? '\nGeschmack (JSON): ' + JSON.stringify(tasteHint) : '') }]
       })
     });
     const info = aiJsonFrom(await aiJson(resp));
@@ -19055,7 +19300,7 @@ async function tonightAsk() {
     const tagCol = { over: 'var(--red-alert)', peak: 'var(--gold)', optimal: 'var(--green)', young: 'var(--sparkling)' };
     out.innerHTML = picks.length ? picks.slice(0, 3).map(({ w, why }) => {
       const st = (w.drinkFrom || w.drinkTo) ? ripeStatusKey(w) : '';
-      return '<div class="stats-card tonight-pick" onclick="closeModal(\'tonight-modal\');goToWine(\'' + w.id + '\')"><div><span class="tp-name">' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '</span>' + (st ? '<span class="tp-tag" style="color:' + tagCol[st] + '">' + esc(t('seg_' + st)) + '</span>' : '') + '</div><div class="tp-why">' + esc(why) + '</div></div>';
+      return '<div class="stats-card tonight-pick" onclick="closeModal(\'tonight-modal\');goToWine(\'' + w.id + '\')"><div><span class="tp-name">' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '</span>' + (st ? '<span class="tp-tag" style="color:' + tagCol[st] + '">' + esc(t('seg_' + st)) + '</span>' : '') + (tasteMatch(w, tp) === 'like' ? '<span class="tp-tag" style="color:var(--gold)">♥ ' + esc(t('taste_match')) + '</span>' : '') + '</div><div class="tp-why">' + esc(why) + '</div></div>';
     }).join('') : '<div class="stats-card" style="color:var(--text-muted);font-size:13px">' + esc(t('tonight_none')) + '</div>';
   } catch (e) {
     out.innerHTML = '';
@@ -20393,6 +20638,55 @@ function statsRipeHtml() {
   if (cnt.over > 0) h += `<div class="stats-card stat-warn" onclick="goToRipeStatus('over')">⚠ ${t('s_over_warn', { n: cnt.over })}</div>`;
   return h;
 }
+// ═══════════════════════════════════════
+// GESCHMACKSPROFIL: aus den Bewertungen (getrunkene Weine + bewertete Weine im Keller, ohne Doppelzählung); wird bei Bedarf berechnet, nichts gespeichert
+// ═══════════════════════════════════════
+var TASTE_MIN = 10;       // ab so vielen Bewertungen zeigt die App ein Profil
+var TASTE_GROUP_MIN = 3;  // eine Gruppe (Rebsorte, Region, Typ) braucht mindestens so viele Bewertungen
+function tasteGrapes(s) { return String(s || '').split(/\s*(?:[,;/+&]|\s(?:und|and|y|et|e)\s)\s*/i).map(x => x.trim()).filter(Boolean); }
+function tasteProfile() {
+  const items = [], seen = new Set();
+  drunkWines.forEach(d => { if (d.rating > 0) { items.push({ grape: d.grape, region: d.region, type: d.type, price: d.price, r: d.rating }); seen.add(_nn(d.name) + '|' + (d.year || '')); } });
+  wines.forEach(w => { if (w.rating > 0 && !seen.has(_nn(w.name) + '|' + (w.year || ''))) items.push({ grape: w.grape, region: w.region, type: w.type, price: w.price, r: w.rating }); });
+  const group = (keysOf, labelOf) => {
+    const g = new Map();
+    items.forEach(it => keysOf(it).forEach(raw => { const k = raw.toLowerCase(); const e = g.get(k) || { label: labelOf ? labelOf(raw) : raw, raw, sum: 0, n: 0 }; e.sum += it.r; e.n++; g.set(k, e); }));
+    return [...g.values()].filter(e => e.n >= TASTE_GROUP_MIN).map(e => ({ label: e.label, raw: e.raw, avg: e.sum / e.n, n: e.n }));
+  };
+  const best = (arr) => arr.filter(e => e.avg >= 3.5).sort((a, b) => b.avg - a.avg || b.n - a.n).slice(0, 3);
+  const worst = (arr) => arr.filter(e => e.avg <= 2.5).sort((a, b) => a.avg - b.avg || b.n - a.n).slice(0, 3);
+  const grapes = group(it => tasteGrapes(it.grape)), regions = group(it => (it.region ? [String(it.region).trim()] : []).filter(Boolean));
+  const types = group(it => (it.type && it.type !== 'other' ? [it.type] : []), raw => TYPE_LABELS[raw] || raw);
+  const hi = items.filter(it => it.r >= 4 && it.price > 0).map(it => it.price).sort((a, b) => a - b);
+  const price = hi.length >= TASTE_GROUP_MIN ? hi[Math.floor((hi.length - 1) / 2)] : 0;
+  const p = { n: items.length, ready: items.length >= TASTE_MIN, grapes: best(grapes), regions: best(regions), types: best(types), price, avoidGrapes: worst(grapes), avoidRegions: worst(regions) };
+  p.likeG = new Set(p.grapes.map(e => e.raw.toLowerCase())); p.likeR = new Set(p.regions.map(e => e.raw.toLowerCase()));
+  p.noG = new Set(p.avoidGrapes.map(e => e.raw.toLowerCase())); p.noR = new Set(p.avoidRegions.map(e => e.raw.toLowerCase()));
+  return p;
+}
+// 'like' wenn Rebsorte oder Region zu den Lieblingen gehört und nichts davon zu den gemiedenen; 'avoid' umgekehrt; sonst ''
+function tasteMatch(x, p) {
+  if (!p || !p.ready) return '';
+  const gs = tasteGrapes(x.grape).map(s => s.toLowerCase()), r = String(x.region || '').trim().toLowerCase();
+  const bad = gs.some(g => p.noG.has(g)) || (r && p.noR.has(r)), good = gs.some(g => p.likeG.has(g)) || (r && p.likeR.has(r));
+  return bad ? 'avoid' : good ? 'like' : '';
+}
+function tasteProfileHtml() {
+  const p = tasteProfile();
+  const head = `<div class="stats-title" data-sec="taste_title" style="margin-top:20px">${t('taste_title')}</div>`;
+  if (!p.ready) return head + `<div class="stats-card" style="color:var(--text-muted);font-size:13px">${t('taste_few', { n: p.n, min: TASTE_MIN })}</div>`;
+  const rows = (arr, click) => statBarRows(arr.map(e => ({ label: e.label, n: e.avg, text: e.avg.toFixed(1) + '★ (' + e.n + ')', click: click(e) })), 'var(--gold)', true, 5);
+  const search = (e) => statSearchLink(e.raw);
+  let h = head;
+  if (p.grapes.length) h += `<div class="taste-sub">${t('taste_grapes')}</div>` + rows(p.grapes, search);
+  if (p.regions.length) h += `<div class="taste-sub">${t('taste_regions')}</div>` + rows(p.regions, search);
+  if (p.types.length) h += `<div class="taste-sub">${t('taste_type')}</div>` + rows(p.types, (e) => "goToFilter('" + e.raw + "')");
+  if (p.price > 0) h += `<div class="taste-sub">${t('taste_price')}</div><div class="stats-card"><div class="big">${fmtMoney(Math.round(p.price))}</div></div>`;
+  const avoid = p.avoidGrapes.concat(p.avoidRegions);
+  if (avoid.length) h += `<div class="taste-sub">${t('taste_avoid')}</div>` + rows(avoid, search);
+  if (!p.grapes.length && !p.regions.length && !p.types.length && !avoid.length) h += `<div class="stats-card" style="color:var(--text-muted);font-size:13px">${t('taste_none')}</div>`;
+  return h + `<div class="taste-note">${t('taste_basis', { n: p.n })}</div>`;
+}
 function statsMoreHtml() {
   let h = '';
   const bottles = (w) => w.count || 1;
@@ -20502,6 +20796,7 @@ function renderStats() {
       <div class="stats-card"><div class="big">${val>0?fmtMoney(Math.round(val)):'–'}</div><div class="label">${t('s_value')}</div></div>
       <div class="stats-card"><div class="big">${avg}</div><div class="label">${t('s_avg')}</div></div>
     </div>
+    ${tasteProfileHtml()}
     ${statsRipeHtml()}
     <div class="stats-title" data-sec="s_bytype">${t('s_bytype')}</div>
   `;
@@ -22004,11 +22299,12 @@ function renderWishlist() {
     el.innerHTML = `<div class="empty-state"><div class="icon">⭐</div><p>${t('wish_empty')}</p></div>`;
     return;
   }
+  const tp = tasteProfile();
   el.innerHTML = wishes.map(w => `
     <div class="wish-card" style="${w.done?'opacity:.5':''}">
       <button class="wish-check ${w.done?'done':''}" onclick="toggleWish('${w.id}')">${w.done?'✓':''}</button>
       <div class="wish-info">
-        <div class="wish-name">${w.qty ? '<b>' + w.qty + '× </b>' : ''}${esc(w.name)}</div>
+        <div class="wish-name">${w.qty ? '<b>' + w.qty + '× </b>' : ''}${esc(w.name)}${tasteMatch(w, tp) === 'like' ? ' <span style="color:var(--gold);font-size:11px;font-weight:700">♥ ' + esc(t('taste_match')) + '</span>' : ''}</div>
         <div class="wish-sub">${w.year||''} ${w.type?'· '+esc(TYPE_LABELS[w.type]||w.type):''}${w.grape?' · '+esc(w.grape):''}${(w.region||w.country)?' · '+esc([w.region,w.country].filter(Boolean).join(', ')):''} ${w.note?'· '+esc(w.note):''}</div>
         ${wishPricesHtml(w)}
       </div>
