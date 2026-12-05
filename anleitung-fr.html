@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← Vers la cave</a> &nbsp;·&nbsp; </span><a href="support.html">← Retour à l'assistance</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html" selected>Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Suggestions de plats (IA)</h3>
 <p>Sur chaque carte de vin, <em>Se marie avec …</em> demande à l'IA trois à quatre plats qui conviennent au vin (un appel à l'IA, mémorisé sur cet appareil). <strong>↻</strong> demande une nouvelle suggestion ; <strong>✕</strong> masque de nouveau la suggestion – <em>Se marie avec …</em> affiche alors à nouveau la suggestion enregistrée, sans nouvel appel à l'IA.</p>
 <p><em>Que boire ce soir ?</em> dans la cave : indiquez ce que vous cuisinez, et l'IA choisit un à trois vins dans votre propre cave, de préférence ceux qu'il faut boire bientôt (dépassés ou à l'apogée). Un appui sur un résultat ouvre le vin.</p>
+<p>Si vous avez assez de notes pour un profil de goût (<a href="#stats">section 9</a>), l'IA en tient compte : quand plusieurs vins conviennent aussi bien, elle privilégie vos cépages et régions préférés et évite ceux qui vous plaisent moins. Seuls les noms de ces cépages et régions sont transmis. L'accord avec le plat reste plus important. Les vins qui correspondent à vos goûts portent l'étiquette <em>♥ correspond à vos goûts</em>.</p>
 <h3>Dégustations</h3>
 <p>Avec <em>🥂 Dégustations</em> dans la cave (à côté de <em>Que boire ce soir ?</em>), vous planifiez et organisez une soirée dégustation :</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Case</strong> à gauche : marquer comme acheté/terminé (la ligne s'estompe).</li>
 <li><strong>→ Cave</strong> : déplace le souhait dans la cave (avec la quantité et, s'il existe, le prix le plus bas) et, si vous avez des casiers, vous mène directement au rangement.</li>
 <li>Si un vin passe sous son minimum, l'app propose de le mettre sur la liste de souhaits avec la quantité manquante (« à racheter »).</li>
+<li><strong>♥ correspond à vos goûts :</strong> les souhaits dont le cépage ou la région fait partie de vos préférés (<a href="#stats">section 9</a>) portent cette étiquette.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>De haut en bas :</p>
 <ul>
 <li><strong>Chiffres clés :</strong> bouteilles, vins, valeur totale, note moyenne.</li>
+<li><strong>Mes goûts :</strong> vos cépages et régions préférés, le type préféré, le prix habituel et ce qui vous plaît moins, calculés à partir de vos notes (à partir de 10 notes, voir ci-dessous).</li>
 <li><strong>Fenêtre de dégustation :</strong> bouteilles par état (Jeune, Optimal, Apogée, Dépassé) avec un avertissement pour les bouteilles dépassées ; un appui ouvre Maturité avec le filtre correspondant.</li>
 <li><strong>Par type</strong> et <strong>Meilleurs vins</strong> (par note ou fréquence, filtrables par étoiles).</li>
 <li><strong>Par pays, région, cépage :</strong> barres (jusqu'à 8, le reste en « +n de plus ») ; un appui lance la recherche dans la cave. <strong>Par millésime :</strong> colonnes, défilables latéralement.</li>
@@ -205,6 +208,14 @@
 <li><strong>À racheter :</strong> vins sous le stock minimum (ouvre la liste de courses), souhaits en cours et leur valeur.</li>
 </ul>
 <p>Les sections sans données (par exemple sans prix) sont masquées.</p>
+<h3>Mes goûts</h3>
+<p>La section repliable <em>Mes goûts</em> tout en haut des statistiques montre ce que vous aimez. Elle est calculée à partir de vos notes : celles des vins bus et celles des vins notés dans la cave (sans double comptage). Elle apparaît à partir de 10 notes ; avant, l'application indique combien il en manque encore. Le profil est calculé à la demande et n'est enregistré nulle part.</p>
+<ul>
+<li><strong>Cépages préférés</strong> et <strong>Régions préférées :</strong> jusqu'à trois, avec la note moyenne et le nombre de notes. Un cépage ou une région nécessite pour cela au moins 3 notes et une moyenne d'au moins 3,5 ★. Pour les assemblages, chaque cépage contenu compte.</li>
+<li><strong>Type préféré</strong> (par exemple vin rouge) et <strong>Prix habituel pour 4–5 ★ :</strong> le prix médian (médiane) de vos vins notés 4 ou 5 étoiles.</li>
+<li><strong>Moins à votre goût :</strong> cépages et régions avec au moins 3 notes et une moyenne d'au plus 2,5 ★.</li>
+<li>Un appui sur une ligne lance la recherche dans la cave.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Export, import et sauvegarde</h2>

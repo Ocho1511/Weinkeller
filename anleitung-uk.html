@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← До погреба</a> &nbsp;·&nbsp; </span><a href="support.html">← Назад до підтримки</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html" selected>Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Поради щодо страв (ШІ)</h3>
 <p>На кожній картці вина кнопка <em>Пасує до …</em> просить ШІ запропонувати три-чотири страви, що пасують до вина (один виклик ШІ, запам’ятовується на цьому пристрої). <strong>↻</strong> просить нову пропозицію; <strong>✕</strong> знову ховає пропозицію — тоді <em>Пасує до …</em> знову показує збережену пропозицію без нового виклику ШІ.</p>
 <p><em>Що пасує сьогодні?</em> у погребі: введіть, що ви готуєте, і ШІ вибере від одного до трьох вин із вашого власного погреба, віддаючи перевагу тим, які варто випити найближчим часом (прострочені або на піку). Дотик до результату відкриває вино.</p>
+<p>Якщо у вас достатньо оцінок для профілю смаку (<a href="#stats">розділ 9</a>), ШІ враховує його: коли кілька вин пасують однаково добре, він віддає перевагу вашим улюбленим сортам і регіонам та уникає тих, що подобаються менше. Для цього надсилаються лише назви цих сортів і регіонів. Відповідність страві залишається важливішою. Вина, що відповідають вашому смаку, мають позначку <em>♥ відповідає вашому смаку</em>.</p>
 <h3>Дегустації вин</h3>
 <p>За допомогою <em>🥂 Дегустації</em> в погребі (поруч із <em>Що пасує сьогодні?</em>) ви плануєте та проводите дегустаційний вечір:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Позначка</strong> ліворуч: позначити як куплене/виконане (рядок тьмяніє).</li>
 <li><strong>→ Погріб</strong>: переносить бажання в погріб (з кількістю та, за наявності, найнижчою ціною) і, якщо у вас є стелажі, одразу переходить до розміщення.</li>
 <li>Якщо запас вина опускається нижче мінімуму, застосунок пропонує додати його до списку бажань із бракуючою кількістю («докупити»).</li>
+<li><strong>♥ відповідає вашому смаку:</strong> бажання, сорт або регіон яких належить до ваших улюблених (<a href="#stats">розділ 9</a>), мають цю позначку.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Зверху вниз:</p>
 <ul>
 <li><strong>Ключові показники:</strong> пляшки, вина, загальна вартість, середня оцінка.</li>
+<li><strong>Мій смак:</strong> ваші улюблені сорти й регіони, бажаний тип, типова ціна та те, що подобається менше, — розраховано з ваших оцінок (від 10 оцінок, див. нижче).</li>
 <li><strong>Вікно споживання:</strong> пляшки за статусами (Молоде, Оптимальне, Пік, Прострочене) із попередженням про прострочені пляшки; натискання відкриває «Зрілість» з відповідним фільтром.</li>
 <li><strong>За типом</strong> і <strong>Найкращі вина</strong> (за оцінкою або частотою, можна фільтрувати за зірками).</li>
 <li><strong>За країнами, регіонами, сортами:</strong> смуги (до 8, решта як «+n ще»); натискання запускає пошук у погребі. <strong>За роками врожаю:</strong> стовпці з прокручуванням убік.</li>
@@ -205,6 +208,14 @@
 <li><strong>Докупити:</strong> вина із запасом нижче мінімуму (відкриває список покупок), відкриті бажання та їхня вартість.</li>
 </ul>
 <p>Розділи без даних (наприклад, без цін) приховано.</p>
+<h3>Мій смак</h3>
+<p>Згортний розділ <em>Мій смак</em> угорі статистики показує, що вам до смаку. Його розраховано з ваших оцінок: з випитих вин і з оцінених вин у погребі (без подвійного підрахунку). Він з’являється від 10 оцінок; до цього застосунок показує, скількох ще бракує. Профіль розраховується за потреби й ніде не зберігається.</p>
+<ul>
+<li><strong>Улюблені сорти</strong> і <strong>Улюблені регіони:</strong> до трьох, із середньою оцінкою та кількістю оцінок. Для цього сорту чи регіону потрібно щонайменше 3 оцінки й середнє щонайменше 3,5 ★. Для купажів враховується кожен сорт купажу.</li>
+<li><strong>Бажаний тип</strong> (наприклад, червоне вино) і <strong>Типова ціна для 4–5 ★:</strong> середня ціна (медіана) ваших вин, оцінених на 4 або 5 зірок.</li>
+<li><strong>Подобається менше:</strong> сорти й регіони щонайменше з 3 оцінками та середнім не вище 2,5 ★.</li>
+<li>Дотик до рядка запускає пошук у погребі.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Експорт, імпорт і резервне копіювання</h2>

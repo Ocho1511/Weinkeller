@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← U podrum</a> &nbsp;·&nbsp; </span><a href="support.html">← Natrag na podršku</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html" selected>Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Prijedlozi jela (UI)</h3>
 <p>Na svakoj kartici vina <em>Slaže se uz …</em> traži od UI-ja tri do četiri jela koja pristaju uz vino (jedan UI poziv, zapamćeno na ovom uređaju). <strong>↻</strong> traži novi prijedlog; <strong>✕</strong> ponovno skriva prijedlog – <em>Slaže se uz …</em> tada ponovno prikazuje spremljeni prijedlog, bez novog UI poziva.</p>
 <p><em>Što paše danas?</em> u podrumu: upiši što kuhaš, a UI iz tvog vlastitog podruma bira jedno do tri vina, najradije ona koja bi uskoro trebalo popiti (prekoračena ili na vrhuncu). Dodir na rezultat otvara vino.</p>
+<p>Ako imaš dovoljno ocjena za profil ukusa (<a href="#stats">odjeljak 9</a>), UI ga uzima u obzir: kad se više vina jednako dobro slaže, daje prednost tvojim omiljenim sortama i regijama, a izbjegava one koje ti se manje sviđaju. Pritom se šalju samo nazivi tih sorti i regija. Slaganje s jelom ostaje važnije. Vina koja odgovaraju tvom ukusu nose oznaku <em>♥ odgovara vašem ukusu</em>.</p>
 <h3>Degustacije vina</h3>
 <p>Pomoću <em>🥂 Degustacije</em> u podrumu (pored <em>Što paše danas?</em>) planiraš i vodiš večer degustacije:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Kvačica</strong> s lijeve strane: označi kao kupljeno/završeno (redak izblijedi).</li>
 <li><strong>→ Podrum</strong>: premješta želju u podrum (s količinom i, ako postoji, najjeftinijom cijenom) i, ako imaš police, vodi te ravno na pohranu.</li>
 <li>Ako vino padne ispod minimuma, aplikacija nudi da ga stavi na listu želja s količinom koja nedostaje („dokupljivanje”).</li>
+<li><strong>♥ odgovara vašem ukusu:</strong> želje čija je sorta ili regija među tvojim omiljenima (<a href="#stats">odjeljak 9</a>) nose ovu oznaku.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Od vrha prema dnu:</p>
 <ul>
 <li><strong>Ključne brojke:</strong> boce, vina, ukupna vrijednost, prosječna ocjena.</li>
+<li><strong>Moj ukus:</strong> tvoje omiljene sorte i regije, omiljeni tip, uobičajena cijena i ono što ti se manje sviđa, izračunato iz tvojih ocjena (od 10 ocjena nadalje, vidi dolje).</li>
 <li><strong>Razdoblje pijenja:</strong> boce po stanju (Mlado, Optimalno, Vrhunac, Prekoračeno) s upozorenjem za prekoračene boce; dodir otvara Zrelost s odgovarajućim filtrom.</li>
 <li><strong>Po vrsti</strong> i <strong>Najbolja vina</strong> (po ocjeni ili učestalosti, mogu se filtrirati po zvjezdicama).</li>
 <li><strong>Po zemlji, regiji, sorti:</strong> trake (do 8, ostalo kao „+n više”); dodir pretražuje podrum. <strong>Po berbi:</strong> stupci, mogu se pomicati u stranu.</li>
@@ -205,6 +208,14 @@
 <li><strong>Za dokupiti:</strong> vina ispod minimalnih zaliha (otvara popis za kupnju), otvorene želje i njihova vrijednost.</li>
 </ul>
 <p>Odjeljci bez podataka (npr. bez cijena) skriveni su.</p>
+<h3>Moj ukus</h3>
+<p>Sklopivi odjeljak <em>Moj ukus</em> na vrhu statistike pokazuje što ti se sviđa. Izračunava se iz tvojih ocjena: iz popijenih vina i iz ocijenjenih vina u podrumu (bez dvostrukog brojanja). Pojavljuje se od 10 ocjena nadalje; prije toga aplikacija pokazuje koliko ih još nedostaje. Profil se izračunava prema potrebi i nigdje se ne sprema.</p>
+<ul>
+<li><strong>Omiljene sorte</strong> i <strong>Omiljene regije:</strong> do tri, s prosječnom ocjenom i brojem ocjena. Sorta ili regija za to treba najmanje 3 ocjene i prosjek od najmanje 3,5 ★. Kod cuvéea računa se svaka sorta u mješavini.</li>
+<li><strong>Omiljeni tip</strong> (na primjer crno vino) i <strong>Uobičajena cijena za 4–5 ★:</strong> srednja cijena (medijan) tvojih vina ocijenjenih s 4 ili 5 zvjezdica.</li>
+<li><strong>Manje vam se sviđa:</strong> sorte i regije s najmanje 3 ocjene i prosjekom od najviše 2,5 ★.</li>
+<li>Dodir na redak pretražuje podrum.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Izvoz, uvoz i sigurnosna kopija</h2>

@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← सेलर पर</a> &nbsp;·&nbsp; </span><a href="support.html">← सहायता पर वापस जाएँ</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html" selected>हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>व्यंजन सुझाव (AI)</h3>
 <p>हर वाइन कार्ड पर <em>इसके साथ अच्छा लगता है …</em> AI से तीन-चार ऐसे व्यंजन पूछता है जो उस वाइन के साथ जँचते हैं (एक AI कॉल, इसी डिवाइस पर याद रखा जाता है)। <strong>↻</strong> नया सुझाव लाता है; <strong>✕</strong> सुझाव को फिर छिपा देता है – इसके बाद <em>इसके साथ अच्छा लगता है …</em> सहेजा हुआ सुझाव दोबारा दिखाता है, नई AI कॉल के बिना।</p>
 <p>सेलर में <em>आज क्या जमेगा?</em>: आप जो पका रहे हैं वह लिखें, और AI आपके अपने सेलर से एक से तीन वाइन चुनता है, खासकर वे जिन्हें जल्दी पीना चाहिए (अवधि पार या शिखर पर)। किसी नतीजे पर टैप करने से वह वाइन खुल जाती है।</p>
+<p>अगर आपके पास पसंद की प्रोफ़ाइल के लिए काफ़ी रेटिंग हैं (<a href="#stats">खंड 9</a>), तो AI उसे ध्यान में रखता है: जब कई वाइन बराबर अच्छी बैठती हैं, तो वह आपके पसंदीदा अंगूर और क्षेत्र चुनता है और जो आपको कम पसंद हैं उनसे बचता है। इसके लिए सिर्फ़ इन अंगूरों और क्षेत्रों के नाम भेजे जाते हैं। व्यंजन के साथ मेल खाना अब भी ज़्यादा ज़रूरी है। जो वाइन आपकी पसंद से मेल खाती हैं, उन पर <em>♥ आपकी पसंद से मेल खाती है</em> लेबल लगा होता है।</p>
 <h3>वाइन टेस्टिंग</h3>
 <p>सेलर में <em>आज क्या जमेगा?</em> के बगल में दिए <em>🥂 वाइन टेस्टिंग</em> से आप टेस्टिंग की शाम की योजना बनाते हैं और उसे चलाते हैं:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>टिक</strong> (बाईं ओर): ख़रीदी गई/पूरी हुई के रूप में चिह्नित करें (पंक्ति धुंधली हो जाती है)।</li>
 <li><strong>→ सेलर</strong>: विश को सेलर में ले जाता है (मात्रा और, अगर उपलब्ध हो, सबसे सस्ती कीमत के साथ) और अगर आपके पास रैक हैं, तो सीधे रखने के चरण पर ले जाता है।</li>
 <li>अगर कोई वाइन अपने न्यूनतम से नीचे चली जाती है, तो ऐप उसे कम पड़ी मात्रा के साथ विशलिस्ट में डालने का सुझाव देता है (“दोबारा मँगाएँ”)।</li>
+<li><strong>♥ आपकी पसंद से मेल खाती है:</strong> जिन विश का अंगूर या क्षेत्र आपके पसंदीदा में से है (<a href="#stats">खंड 9</a>), उन पर यह लेबल लगा होता है।</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>ऊपर से नीचे:</p>
 <ul>
 <li><strong>मुख्य आँकड़े:</strong> बोतलें, वाइन, कुल मूल्य, औसत रेटिंग।</li>
+<li><strong>मेरी पसंद:</strong> आपकी पसंदीदा अंगूर की किस्में और क्षेत्र, पसंदीदा प्रकार, आम कीमत और जो आपको कम पसंद आता है, आपकी रेटिंग से निकाला गया (10 रेटिंग से, नीचे देखें)।</li>
 <li><strong>पीने की अवधि:</strong> हर स्थिति (नई, उत्तम, शिखर, समय पार) की बोतलें, समय पार बोतलों के लिए चेतावनी के साथ; दबाने पर संबंधित फ़िल्टर के साथ तैयारी खुलती है।</li>
 <li><strong>प्रकार के अनुसार</strong> और <strong>शीर्ष वाइन</strong> (रेटिंग या आवृत्ति के अनुसार, सितारों से फ़िल्टर करने योग्य)।</li>
 <li><strong>देश, क्षेत्र, अंगूर के अनुसार:</strong> पट्टियाँ (8 तक, बाक़ी “+n और” के रूप में); दबाने पर सेलर में खोज होती है। <strong>विंटेज के अनुसार:</strong> स्तंभ, बग़ल में स्क्रॉल करने योग्य।</li>
@@ -205,6 +208,14 @@
 <li><strong>दोबारा खरीदें:</strong> न्यूनतम स्टॉक से कम वाली वाइन (ख़रीदारी सूची खोलता है), खुली विश और उनका मूल्य।</li>
 </ul>
 <p>जिन हिस्सों में डेटा नहीं है (जैसे कीमतों के बिना) वे छिपे रहते हैं।</p>
+<h3>मेरी पसंद</h3>
+<p>आँकड़ों में सबसे ऊपर समेटा जा सकने वाला <em>मेरी पसंद</em> हिस्सा दिखाता है कि आपको क्या पसंद है। यह आपकी रेटिंग से निकाला जाता है: पी गई वाइन और सेलर में रेटिंग वाली वाइन से (कुछ भी दोबारा नहीं गिना जाता)। यह 10 रेटिंग से दिखता है; उससे पहले ऐप बताता है कि अभी कितनी कम हैं। यह प्रोफ़ाइल ज़रूरत पड़ने पर निकाली जाती है और कहीं सहेजी नहीं जाती।</p>
+<ul>
+<li><strong>पसंदीदा अंगूर</strong> और <strong>पसंदीदा क्षेत्र:</strong> तीन तक, औसत रेटिंग और रेटिंग की संख्या के साथ। इसके लिए किसी अंगूर या क्षेत्र की कम से कम 3 रेटिंग और औसत कम से कम 3.5 ★ होना चाहिए। ब्लेंड में मिले हर अंगूर को गिना जाता है।</li>
+<li><strong>पसंदीदा प्रकार</strong> (जैसे रेड वाइन) और <strong>4–5 ★ वाली वाइन की आम कीमत:</strong> आपकी 4 या 5 सितारों वाली वाइन की बीच की कीमत (मध्यिका)।</li>
+<li><strong>कम पसंद आने वाले:</strong> कम से कम 3 रेटिंग और औसत अधिकतम 2.5 ★ वाले अंगूर और क्षेत्र।</li>
+<li>किसी पंक्ति पर टैप करने से सेलर में उसकी खोज होती है।</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. एक्सपोर्ट, इंपोर्ट और बैकअप</h2>

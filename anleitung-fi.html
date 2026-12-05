@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← Kellariin</a> &nbsp;·&nbsp; </span><a href="support.html">← Takaisin tukeen</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html" selected>Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Ruokaehdotukset (tekoäly)</h3>
 <p>Jokaisella viinikortilla <em>Sopii seuraan …</em> kysyy tekoälyltä kolmea tai neljää ruokaa, jotka sopivat viinin kanssa (yksi tekoälykutsu, muistetaan tällä laitteella). <strong>↻</strong> hakee uuden ehdotuksen; <strong>✕</strong> piilottaa ehdotuksen taas – <em>Sopii seuraan …</em> näyttää sen jälkeen tallennetun ehdotuksen uudelleen ilman uutta tekoälykutsua.</p>
 <p><em>Mikä sopii tänään?</em> kellarissa: kirjoita, mitä laitat ruoaksi, ja tekoäly valitsee yhdestä kolmeen viiniä omasta kellaristasi, mieluiten sellaisia, jotka kannattaa juoda pian (ylitetty tai huipulla). Tuloksen napautus avaa viinin.</p>
+<p>Jos arvosanoja on tarpeeksi makuprofiiliin (<a href="#stats">luku 9</a>), tekoäly ottaa sen huomioon: kun useampi viini sopii yhtä hyvin, se suosii lempirypäleitäsi ja lempialueitasi ja välttää niitä, joista pidät vähemmän. Mukana lähetetään vain näiden rypäleiden ja alueiden nimet. Ruokaan sopiminen on silti tärkeämpää. Makuusi sopivissa viineissä on tunniste <em>♥ sopii makuusi</em>.</p>
 <h3>Viinitastingit</h3>
 <p><em>🥂 Viinitastingit</em>-painikkeella kellarissa (<em>Mikä sopii tänään?</em> -painikkeen vieressä) suunnittelet ja järjestät maisteluillan:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Rasti</strong> vasemmalla: merkitse ostetuksi/tehdyksi (rivi haalistuu).</li>
 <li><strong>→ Kellari</strong>: siirtää toiveen kellariin (määrän ja mahdollisen halvimman hinnan kanssa) ja vie sinut suoraan sijoittamaan, jos sinulla on hyllyjä.</li>
 <li>Jos viini laskee minimin alle, sovellus tarjoutuu lisäämään sen toivelistalle puuttuvalla määrällä (”täydennys”).</li>
+<li><strong>♥ sopii makuusi:</strong> toiveissa, joiden rypäle tai alue kuuluu suosikkeihisi (<a href="#stats">luku 9</a>), on tämä tunniste.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Ylhäältä alas:</p>
 <ul>
 <li><strong>Tunnusluvut:</strong> pullot, viinit, kokonaisarvo, arvosanojen keskiarvo.</li>
+<li><strong>Makuni:</strong> lempirypäleesi ja lempialueesi, suosikkityyppi, tyypillinen hinta ja se, mistä pidät vähemmän, laskettuna arvosanoistasi (10 arvosanasta alkaen, katso alla).</li>
 <li><strong>Juomaikkuna:</strong> pullot tilan mukaan (Nuori, Optimaalinen, Huippu, Ylitetty) ja varoitus ylitetyistä pulloista; napautus avaa Kypsyys-näkymän vastaavalla suodattimella.</li>
 <li><strong>Tyypeittäin</strong> ja <strong>Parhaat viinit</strong> (arvosanan tai tiheyden mukaan, suodatettavissa tähdillä).</li>
 <li><strong>Maittain, alueittain, rypäleittäin:</strong> palkit (enintään 8, loput ”+n muuta”); napautus hakee kellarista. <strong>Vuosikerroittain:</strong> pylväät, vieritettävissä sivusuunnassa.</li>
@@ -205,6 +208,14 @@
 <li><strong>Täydennettävät:</strong> viinit, joiden varasto on alle minimin (avaa ostoslistan), avoimet toiveet ja niiden arvo.</li>
 </ul>
 <p>Osiot ilman tietoja (esim. ilman hintoja) piilotetaan.</p>
+<h3>Makuni</h3>
+<p>Tilastojen ylälaidassa oleva suljettava <em>Makuni</em>-osio näyttää, mistä pidät. Se lasketaan arvosanoistasi: juomistasi viineistä ja kellarin arvostelluista viineistä (ilman kaksoislaskentaa). Osio tulee näkyviin 10 arvosanasta alkaen; sitä ennen sovellus näyttää, kuinka monta vielä puuttuu. Profiili lasketaan tarvittaessa, eikä sitä tallenneta minnekään.</p>
+<ul>
+<li><strong>Lempirypäleet</strong> ja <strong>Lempialueet:</strong> enintään kolme, keskiarvosanan ja arvosanojen määrän kanssa. Rypäleellä tai alueella on oltava vähintään 3 arvosanaa ja keskiarvo vähintään 3,5 ★, jotta se pääsee mukaan. Cuvée-viineissä jokainen sen sisältämä rypäle lasketaan.</li>
+<li><strong>Suosikkityyppi</strong> (esimerkiksi punaviini) ja <strong>Tyypillinen hinta arvosanalla 4–5 ★:</strong> 4 tai 5 tähden viiniesi keskimmäinen hinta (mediaani).</li>
+<li><strong>Ei sinun makuusi:</strong> rypäleet ja alueet, joilla on vähintään 3 arvosanaa ja keskiarvo enintään 2,5 ★.</li>
+<li>Rivin napautus hakee sitä kellarista.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Vienti, tuonti ja varmuuskopio</h2>

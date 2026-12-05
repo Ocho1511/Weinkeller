@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← To cellar</a> &nbsp;·&nbsp; </span><a href="support.html">← Back to support</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html" selected>English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Dish suggestions (AI)</h3>
 <p>On every wine card, <em>Pairs with …</em> asks the AI for three to four dishes that suit the wine (one AI call, remembered on this device). <strong>↻</strong> asks for a new suggestion; <strong>✕</strong> hides the suggestion again – <em>Pairs with …</em> then shows the saved suggestion once more, without a new AI call.</p>
 <p><em>What goes with tonight?</em> in the cellar: enter what you are cooking, and the AI picks one to three wines from your own cellar, preferring wines that should be drunk soon (overdue or at their peak). Tapping a result opens the wine.</p>
+<p>If you have enough ratings for a taste profile (<a href="#stats">section 9</a>), the AI takes it into account: when several wines fit equally well, it prefers your favorite grapes and regions and avoids those you like less. Only the names of these grapes and regions are sent along. Fitting the dish remains more important. Wines that match your taste carry the label <em>♥ matches your taste</em>.</p>
 <h3>Wine tastings</h3>
 <p>With <em>🥂 Tastings</em> in the cellar (next to <em>What goes with tonight?</em>) you plan and run a tasting evening:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Tick</strong> on the left: mark as bought/done (the row fades).</li>
 <li><strong>→ Cellar</strong>: moves the wish into the cellar (with quantity and, if available, the cheapest price) and, if you have racks, takes you straight to storing.</li>
 <li>If a wine falls below its minimum, the app offers to put it on the wishlist with the missing quantity (“reorder”).</li>
+<li><strong>♥ matches your taste:</strong> wishes whose grape or region is one of your favorites (<a href="#stats">section 9</a>) carry this label.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>From top to bottom:</p>
 <ul>
 <li><strong>Key figures:</strong> bottles, wines, total value, avg rating.</li>
+<li><strong>My taste:</strong> your favorite grapes and regions, preferred type, typical price and what you like less, calculated from your ratings (from 10 ratings on, see below).</li>
 <li><strong>Drinking window:</strong> bottles per status (Young, Optimal, Peak, Overdue) with a warning for overdue bottles; a tap opens Readiness with the matching filter.</li>
 <li><strong>By type</strong> and <strong>Top wines</strong> (by rating or frequency, filterable by stars).</li>
 <li><strong>By country, region, grape:</strong> bars (up to 8, the rest as “+n more”); a tap searches the cellar. <strong>By vintage:</strong> columns, scrollable sideways.</li>
@@ -205,6 +208,14 @@
 <li><strong>Reorder:</strong> wines below minimum stock (opens the shopping list), open wishes and their value.</li>
 </ul>
 <p>Sections without data (e.g. without prices) are hidden.</p>
+<h3>My taste</h3>
+<p>The collapsible <em>My taste</em> section at the top of the statistics shows what you like. It is calculated from your ratings: from the wines you drank and from rated wines in the cellar (without counting anything twice). It appears from 10 ratings on; before that the app shows how many are still missing. The profile is calculated when needed and is not stored anywhere.</p>
+<ul>
+<li><strong>Favorite grapes</strong> and <strong>Favorite regions:</strong> up to three, with the average rating and the number of ratings. A grape or region needs at least 3 ratings and an average of at least 3.5 ★ for this. For blends, every grape in the blend counts.</li>
+<li><strong>Preferred type</strong> (for example red wine) and <strong>Typical price for 4–5 ★:</strong> the middle price (median) of your wines rated 4 or 5 stars.</li>
+<li><strong>Not your style:</strong> grapes and regions with at least 3 ratings and an average of at most 2.5 ★.</li>
+<li>Tapping a row searches the cellar for it.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Export, import and backup</h2>

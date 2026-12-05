@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← 返回酒窖</a> &nbsp;·&nbsp; </span><a href="support.html">← 返回支持页面</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html" selected>简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>菜肴推荐（AI）</h3>
 <p>在每张葡萄酒卡片上，<em>适合搭配 …</em>会向 AI 询问三到四道适合这款酒的菜肴（一次 AI 调用，结果会记在本设备上）。<strong>↻</strong>会获取新的推荐；<strong>✕</strong>会再次隐藏推荐——之后<em>适合搭配 …</em>会重新显示已保存的推荐，无需再次调用 AI。</p>
 <p>酒窖中的<em>今天配什么？</em>：输入您要做的菜，AI 会从您自己的酒窖中挑选一到三款葡萄酒，优先选择应该尽快饮用的酒（已过适饮期或正处于巅峰）。点按结果即可打开这款酒。</p>
+<p>如果您的评分足够生成口味档案（<a href="#stats">第 9 节</a>），AI 会将其考虑在内：当有几款酒同样合适时，它会优先选择您最爱的品种和产区，并避开您不太喜欢的。为此只会发送这些品种和产区的名称。与菜肴相配仍然更重要。符合您口味的葡萄酒会带有<em>♥ 符合你的口味</em>标签。</p>
 <h3>品酒会</h3>
 <p>在酒窖中，通过<em>今天配什么？</em>旁边的<em>🥂 品酒会</em>，您可以策划并举办一场品酒会之夜：</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>勾选框</strong>（位于左侧）：标记为已购买/已完成（该行会变淡）。</li>
 <li><strong>→ 酒窖</strong>：把这个心愿移入酒窖（带上数量，如有的话还有最低价格）；如果您已设置酒架，会直接带您去存放。</li>
 <li>如果某款葡萄酒低于其最低库存，应用会提议按缺少的数量把它加入心愿单（“补货”）。</li>
+<li><strong>♥ 符合你的口味：</strong>品种或产区属于您的最爱之一的心愿（<a href="#stats">第 9 节</a>）会带有此标签。</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>从上到下依次为：</p>
 <ul>
 <li><strong>关键数据：</strong>瓶数、款数、总价值、均分。</li>
+<li><strong>我的口味：</strong>根据您的评分计算出您最爱的葡萄品种和产区、偏好的类型、常见价格，以及不太合您口味的酒（评分满 10 个后显示，详见下文）。</li>
 <li><strong>适饮期：</strong>每种状态（尚年轻、最佳、巅峰、已过期）的瓶数，已过期的酒瓶会有警告；点按会打开适饮页面并应用对应的筛选。</li>
 <li><strong>按类型</strong>和<strong>最佳葡萄酒</strong>（按评分或频率，可按星级筛选）。</li>
 <li><strong>按国家、产区、品种：</strong>条形图（最多 8 项，其余显示为“另有 +n 项”）；点按会在酒窖中搜索。<strong>按年份：</strong>柱状图，可左右滚动。</li>
@@ -205,6 +208,14 @@
 <li><strong>补货：</strong>低于最低库存的葡萄酒（会打开购物清单）、未完成的心愿及其价值。</li>
 </ul>
 <p>没有数据的部分（例如没有价格时）会被隐藏。</p>
+<h3>我的口味</h3>
+<p>统计页面顶部可折叠的<em>我的口味</em>部分会显示您喜欢什么。它根据您的评分计算得出：来自已饮用的葡萄酒，以及酒窖中已评分的葡萄酒（不会重复计算）。评分满 10 个后才会出现；在此之前，应用会告诉您还差多少个。这份口味档案会在需要时才计算，不会保存在任何地方。</p>
+<ul>
+<li><strong>最爱的葡萄品种</strong>和<strong>最爱的产区：</strong>最多三个，并显示平均评分和评分数量。某个品种或产区至少要有 3 个评分，且平均分不低于 3.5 ★，才会入选。对于混酿，其中包含的每个品种都会计入。</li>
+<li><strong>偏好的类型</strong>（例如红葡萄酒）和<strong>4–5 ★ 葡萄酒的常见价格：</strong>您评为 4 星或 5 星的葡萄酒的中间价格（中位数）。</li>
+<li><strong>不太合你口味：</strong>至少有 3 个评分且平均分不高于 2.5 ★ 的品种和产区。</li>
+<li>点按某一行，就会在酒窖中搜索相关的酒。</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. 导出、导入与备份</h2>

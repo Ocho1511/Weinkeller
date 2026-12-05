@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← В погреб</a> &nbsp;·&nbsp; </span><a href="support.html">← Назад в поддержку</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html" selected>Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Рекомендации блюд (ИИ)</h3>
 <p>На каждой карточке вина кнопка <em>Подходит к …</em> запрашивает у ИИ три–четыре блюда, которые подходят к вину (один вызов ИИ, результат запоминается на этом устройстве). <strong>↻</strong> запрашивает новое предложение; <strong>✕</strong> снова скрывает предложение — тогда <em>Подходит к …</em> опять показывает сохранённое предложение, без нового вызова ИИ.</p>
 <p><em>Что подойдёт сегодня?</em> в погребе: введите, что вы готовите, и ИИ выберет от одного до трёх вин из вашего собственного погреба, предпочитая те, которые стоит выпить в ближайшее время (просроченные или на пике). Нажатие на результат открывает вино.</p>
+<p>Если у вас достаточно оценок для профиля вкуса (<a href="#stats">раздел 9</a>), ИИ учитывает его: когда несколько вин подходят одинаково хорошо, он отдаёт предпочтение вашим любимым сортам и регионам и избегает тех, что нравятся вам меньше. При этом отправляются только названия этих сортов и регионов. Сочетание с блюдом по-прежнему важнее. Вина, подходящие вашему вкусу, отмечены меткой <em>♥ подходит вашему вкусу</em>.</p>
 <h3>Дегустации вина</h3>
 <p>С помощью <em>🥂 Дегустации</em> в погребе (рядом с <em>Что подойдёт сегодня?</em>) вы планируете и проводите дегустационный вечер:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Галочка</strong> слева: отметить как купленное/выполненное (строка бледнеет).</li>
 <li><strong>→ Погреб</strong>: переносит желание в погреб (с количеством и, если есть, самой низкой ценой) и, если у вас есть полки, сразу переводит к размещению.</li>
 <li>Если вино опускается ниже минимума, приложение предлагает добавить его в список желаний с недостающим количеством («докупка»).</li>
+<li><strong>♥ подходит вашему вкусу:</strong> эту метку получают желания, сорт или регион которых входит в число ваших любимых (<a href="#stats">раздел 9</a>).</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Сверху вниз:</p>
 <ul>
 <li><strong>Ключевые показатели:</strong> бутылки, вина, общая стоимость, средняя оценка.</li>
+<li><strong>Мой вкус:</strong> ваши любимые сорта и регионы, предпочитаемый тип, обычная цена и то, что нравится вам меньше, — на основе ваших оценок (от 10 оценок, см. ниже).</li>
 <li><strong>Окно употребления:</strong> бутылки по статусам (Молодое, Оптимально, Пик, Просрочено) с предупреждением о просроченных бутылках; нажатие открывает «Зрелость» с соответствующим фильтром.</li>
 <li><strong>По типу</strong> и <strong>Лучшие вина</strong> (по оценке или частоте, можно фильтровать по звёздам).</li>
 <li><strong>По странам, регионам, сортам:</strong> столбцы (до 8, остальное как «+n ещё»); нажатие запускает поиск в погребе. <strong>По годам урожая:</strong> колонки, прокручиваются вбок.</li>
@@ -205,6 +208,14 @@
 <li><strong>Докупить:</strong> вина ниже минимального запаса (открывает список покупок), открытые желания и их стоимость.</li>
 </ul>
 <p>Разделы без данных (например, без цен) скрыты.</p>
+<h3>Мой вкус</h3>
+<p>Сворачиваемый раздел <em>Мой вкус</em> в самом верху статистики показывает, что вам нравится. Он рассчитывается по вашим оценкам: по выпитым винам и по оценённым винам в погребе (без двойного учёта). Он появляется от 10 оценок; до этого приложение показывает, сколько ещё не хватает. Профиль рассчитывается по мере необходимости и нигде не сохраняется.</p>
+<ul>
+<li><strong>Любимые сорта</strong> и <strong>Любимые регионы:</strong> до трёх, со средней оценкой и количеством оценок. Чтобы попасть сюда, сорту или региону нужно не менее 3 оценок и средняя оценка не ниже 3,5 ★. У купажей учитывается каждый входящий в них сорт.</li>
+<li><strong>Предпочитаемый тип</strong> (например, красное вино) и <strong>Обычная цена при 4–5 ★:</strong> средняя цена (медиана) ваших вин, оценённых в 4 или 5 звёзд.</li>
+<li><strong>Не в вашем вкусе:</strong> сорта и регионы как минимум с 3 оценками и средней оценкой не выше 2,5 ★.</li>
+<li>Нажатие на строку запускает поиск по ней в погребе.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Экспорт, импорт и резервная копия</h2>

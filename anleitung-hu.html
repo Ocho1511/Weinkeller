@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← A pincéhez</a> &nbsp;·&nbsp; </span><a href="support.html">← Vissza a támogatáshoz</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html" selected>Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Ételjavaslatok (MI)</h3>
 <p>Minden borkártyán az <em>Illik hozzá …</em> három-négy olyan ételt kér az MI-től, amely illik a borhoz (egy MI-hívás, ezen az eszközön megjegyezve). A <strong>↻</strong> új javaslatot kér; a <strong>✕</strong> ismét elrejti a javaslatot – az <em>Illik hozzá …</em> ilyenkor újra a megjegyzett javaslatot mutatja, új MI-hívás nélkül.</p>
 <p><em>Mi illik ma estére?</em> a pincében: add meg, mit főzöl, az MI pedig egy-három bort választ a saját pincédből, lehetőleg olyanokat, amelyeket hamarosan meg kellene inni (túlhaladott vagy a csúcson lévő). Egy találatra koppintva megnyílik a bor.</p>
+<p>Ha elég értékelésed van az ízlésprofilhoz (<a href="#stats">9. fejezet</a>), az MI figyelembe veszi: ha több bor egyformán illik, a kedvenc szőlőfajtáidat és régióidat részesíti előnyben, és kerüli azokat, amelyek kevésbé tetszenek. Csak e szőlőfajták és régiók nevei kerülnek elküldésre. Az ételhez illés továbbra is fontosabb. Az ízlésedhez illő borok <em>♥ illik az ízlésedhez</em> címkét kapnak.</p>
 <h3>Borkóstolók</h3>
 <p>A pincében a <em>🥂 Borkóstolók</em> gombbal (a <em>Mi illik ma estére?</em> mellett) kóstolóestét tervezhetsz és bonyolíthatsz le:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Pipa</strong> a bal oldalon: megvettnek/késznek jelölés (a sor elhalványul).</li>
 <li><strong>→ Pince</strong>: áthelyezi a kívánságot a pincébe (a mennyiséggel és, ha van, a legolcsóbb árral), és ha vannak polcaid, rögtön az elhelyezéshez visz.</li>
 <li>Ha egy bor a minimum alá csökken, az alkalmazás felajánlja, hogy a hiányzó mennyiséggel felveszi a kívánságlistára („utánrendelés”).</li>
+<li><strong>♥ illik az ízlésedhez:</strong> azok a kívánságok, amelyeknek a szőlőfajtája vagy régiója a kedvenceid közé tartozik (<a href="#stats">9. fejezet</a>), ezt a címkét kapják.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Fentről lefelé:</p>
 <ul>
 <li><strong>Főbb számok:</strong> palackok, borok, teljes érték, átlagos értékelés.</li>
+<li><strong>Az ízlésem:</strong> a kedvenc szőlőfajtáid és régióid, az előnyben részesített típus, a jellemző ár és ami kevésbé tetszik, az értékeléseidből számolva (10 értékeléstől, lásd lent).</li>
 <li><strong>Ivási időablak:</strong> palackok állapotonként (Fiatal, Optimális, Csúcs, Túlhaladt), figyelmeztetéssel a túlhaladott palackokra; koppintásra megnyílik az Érettség a megfelelő szűrővel.</li>
 <li><strong>Típus szerint</strong> és <strong>Legjobb borok</strong> (értékelés vagy gyakoriság szerint, csillagokra szűrhető).</li>
 <li><strong>Ország, régió, szőlőfajta szerint:</strong> sávok (legfeljebb 8, a többi „+n további”); koppintásra a pincében keres. <strong>Évjárat szerint:</strong> oszlopok, oldalirányban görgethetők.</li>
@@ -205,6 +208,14 @@
 <li><strong>Újravásárlás:</strong> a minimális készlet alatti borok (megnyitja a bevásárlólistát), nyitott kívánságok és az értékük.</li>
 </ul>
 <p>Az adat nélküli szakaszok (pl. ár nélkül) rejtve maradnak.</p>
+<h3>Az ízlésem</h3>
+<p>A statisztika tetején található, összecsukható <em>Az ízlésem</em> szakasz megmutatja, mi ízlik neked. Az értékeléseidből számolódik: az elfogyasztott borokból és a pincében lévő értékelt borokból (dupla számolás nélkül). 10 értékeléstől jelenik meg; addig az alkalmazás megmutatja, még hány hiányzik. A profil szükség esetén számolódik ki, és sehol sincs eltárolva.</p>
+<ul>
+<li><strong>Kedvenc szőlőfajták</strong> és <strong>Kedvenc régiók:</strong> legfeljebb három, az átlagos értékeléssel és az értékelések számával. Ehhez egy szőlőfajtának vagy régiónak legalább 3 értékelés és legalább 3,5 ★ átlag kell. Házasításoknál minden benne lévő szőlőfajta számít.</li>
+<li><strong>Előnyben részesített típus</strong> (például vörösbor) és <strong>Jellemző ár 4–5 ★ esetén:</strong> a 4 vagy 5 csillagra értékelt boraid középső ára (medián).</li>
+<li><strong>Kevésbé tetszik:</strong> legalább 3 értékeléssel és legfeljebb 2,5 ★ átlaggal rendelkező szőlőfajták és régiók.</li>
+<li>Egy sorra koppintva a pincében keres rá.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Export, import és biztonsági mentés</h2>

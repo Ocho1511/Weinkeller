@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← La pivniță</a> &nbsp;·&nbsp; </span><a href="support.html">← Înapoi la asistență</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html" selected>Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Sugestii de preparate (IA)</h3>
 <p>Pe fiecare card de vin, <em>Se potrivește cu …</em> cere IA trei-patru preparate care merg cu vinul (un apel IA, reținut pe acest dispozitiv). <strong>↻</strong> cere o sugestie nouă; <strong>✕</strong> ascunde din nou sugestia – <em>Se potrivește cu …</em> arată apoi din nou sugestia reținută, fără un nou apel IA.</p>
 <p><em>Ce se potrivește azi?</em> în pivniță: scrie ce gătești, iar IA alege unul până la trei vinuri din propria ta pivniță, de preferință cele care ar trebui băute curând (depășite sau la apogeu). O atingere pe un rezultat deschide vinul.</p>
+<p>Dacă ai suficiente evaluări pentru un profil de gust (<a href="#stats">secțiunea 9</a>), IA îl ia în considerare: când mai multe vinuri se potrivesc la fel de bine, preferă soiurile și regiunile tale favorite și le evită pe cele care îți plac mai puțin. Sunt trimise doar numele acestor soiuri și regiuni. Potrivirea cu preparatul rămâne mai importantă. Vinurile care se potrivesc gustului tău poartă eticheta <em>♥ se potrivește gustului tău</em>.</p>
 <h3>Degustări de vin</h3>
 <p>Cu <em>🥂 Degustări</em> în pivniță (lângă <em>Ce se potrivește azi?</em>) planifici și organizezi o seară de degustare:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Bifa</strong> din stânga: marchează ca achiziționat/gata (rândul se estompează).</li>
 <li><strong>→ Pivniță</strong>: mută dorința în pivniță (cu cantitatea și, dacă există, cel mai mic preț) și, dacă ai rafturi, te duce direct la depozitare.</li>
 <li>Dacă un vin scade sub minim, aplicația se oferă să îl pună pe lista de dorințe cu cantitatea lipsă („recumpărare”).</li>
+<li><strong>♥ se potrivește gustului tău:</strong> dorințele al căror soi sau regiune se numără printre favoritele tale (<a href="#stats">secțiunea 9</a>) poartă această etichetă.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>De sus în jos:</p>
 <ul>
 <li><strong>Cifre cheie:</strong> sticle, vinuri, valoare totală, evaluare medie.</li>
+<li><strong>Gustul meu:</strong> soiurile și regiunile tale preferate, tipul preferat, prețul obișnuit și ce îți place mai puțin, calculate din evaluările tale (de la 10 evaluări, vezi mai jos).</li>
 <li><strong>Interval de consum:</strong> sticle pe stare (Tânăr, Optim, Apogeu, Depășit) cu un avertisment pentru sticlele depășite; o atingere deschide Maturitate cu filtrul corespunzător.</li>
 <li><strong>După tip</strong> și <strong>Cele mai bune vinuri</strong> (după evaluare sau frecvență, filtrabile după stele).</li>
 <li><strong>După țară, regiune, soi:</strong> bare (până la 8, restul ca „+n în plus”); o atingere caută în pivniță. <strong>După recoltă:</strong> coloane, derulabile lateral.</li>
@@ -205,6 +208,14 @@
 <li><strong>De recumpărat:</strong> vinuri sub stocul minim (deschide lista de cumpărături), dorințe deschise și valoarea lor.</li>
 </ul>
 <p>Secțiunile fără date (de exemplu fără prețuri) sunt ascunse.</p>
+<h3>Gustul meu</h3>
+<p>Secțiunea pliabilă <em>Gustul meu</em> din partea de sus a statisticilor arată ce îți place. Este calculată din evaluările tale: din vinurile băute și din vinurile evaluate din pivniță (fără numărare dublă). Apare de la 10 evaluări; până atunci aplicația arată câte mai lipsesc. Profilul este calculat la nevoie și nu este salvat nicăieri.</p>
+<ul>
+<li><strong>Soiurile preferate</strong> și <strong>Regiunile preferate:</strong> până la trei, cu evaluarea medie și numărul de evaluări. Un soi sau o regiune are nevoie pentru aceasta de cel puțin 3 evaluări și de o medie de cel puțin 3,5 ★. La cupaje contează fiecare soi conținut.</li>
+<li><strong>Tipul preferat</strong> (de exemplu vin roșu) și <strong>Preț obișnuit la 4–5 ★:</strong> prețul de mijloc (mediana) al vinurilor tale evaluate cu 4 sau 5 stele.</li>
+<li><strong>Nu e stilul tău:</strong> soiuri și regiuni cu cel puțin 3 evaluări și o medie de cel mult 2,5 ★.</li>
+<li>O atingere pe un rând caută în pivniță.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Export, import și backup</h2>

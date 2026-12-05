@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← Do sklepa</a> &nbsp;·&nbsp; </span><a href="support.html">← Zpět na podporu</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html" selected>Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Tipy na jídlo (AI)</h3>
 <p>Na každé kartě vína se <em>Hodí se k …</em> zeptá AI na tři až čtyři jídla, která k vínu pasují (jedno volání AI, tip se zapamatuje v tomto zařízení). <strong>↻</strong> vyžádá nový návrh; <strong>✕</strong> návrh opět skryje – <em>Hodí se k …</em> pak znovu zobrazí uložený návrh, bez nového volání AI.</p>
 <p><em>Co se hodí dnes?</em> ve sklepě: zadejte, co vaříte, a AI vybere jedno až tři vína z vašeho vlastního sklepa, nejraději taková, která by se měla brzy vypít (překročená nebo na vrcholu). Klepnutím na výsledek se víno otevře.</p>
+<p>Pokud máte dost hodnocení pro profil chuti (<a href="#stats">kapitola 9</a>), AI k němu přihlédne: když se hodí několik vín stejně dobře, upřednostní vaše oblíbené odrůdy a regiony a vyhne se těm, které se vám líbí méně. Odesílají se jen názvy těchto odrůd a regionů. Shoda s jídlem zůstává důležitější. Vína, která odpovídají vaší chuti, nesou štítek <em>♥ odpovídá vaší chuti</em>.</p>
 <h3>Degustace</h3>
 <p>Pomocí <em>🥂 Degustace</em> ve sklepě (vedle <em>Co se hodí dnes?</em>) naplánujete a uspořádáte degustační večer:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Zaškrtnutí</strong> vlevo: označí jako koupené/hotové (řádek zeslábne).</li>
 <li><strong>→ Sklep</strong>: přesune přání do sklepa (s množstvím a, je-li k dispozici, nejnižší cenou) a pokud máte regály, rovnou vás zavede k ukládání.</li>
 <li>Pokud víno klesne pod své minimum, aplikace nabídne, že ho zapíše na seznam přání s chybějícím množstvím („dokoupení“).</li>
+<li><strong>♥ odpovídá vaší chuti:</strong> přání, jejichž odrůda nebo region patří k vašim oblíbeným (<a href="#stats">kapitola 9</a>), nesou tento štítek.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Odshora dolů:</p>
 <ul>
 <li><strong>Klíčové údaje:</strong> lahve, vína, celková hodnota, průměrné hodnocení.</li>
+<li><strong>Moje chuť:</strong> vaše oblíbené odrůdy a regiony, preferovaný typ, typická cena a to, co se vám líbí méně, vypočítané z vašich hodnocení (od 10 hodnocení, viz níže).</li>
 <li><strong>Okno pití:</strong> lahve podle stavu (Mladé, Optimální, Vrchol, Překročeno) s varováním před překročenými lahvemi; klepnutím otevřete Zralost s odpovídajícím filtrem.</li>
 <li><strong>Podle typu</strong> a <strong>Nejlepší vína</strong> (podle hodnocení nebo četnosti, s možností filtrovat podle hvězdiček).</li>
 <li><strong>Podle země, regionu, odrůdy:</strong> pruhy (nejvýše 8, zbytek jako „+n dalších“); klepnutím se hledá ve sklepě. <strong>Podle ročníku:</strong> sloupce, posouvatelné do stran.</li>
@@ -205,6 +208,14 @@
 <li><strong>Dokoupit:</strong> vína pod minimální zásobou (otevře nákupní seznam), otevřená přání a jejich hodnota.</li>
 </ul>
 <p>Sekce bez dat (např. bez cen) jsou skryty.</p>
+<h3>Moje chuť</h3>
+<p>Rozbalovací sekce <em>Moje chuť</em> úplně nahoře ve statistikách ukazuje, co vám chutná. Počítá se z vašich hodnocení: z vypitých vín a z ohodnocených vín ve sklepě (bez dvojího započítání). Zobrazí se od 10 hodnocení; předtím aplikace ukazuje, kolik jich ještě chybí. Profil se počítá podle potřeby a nikde se neukládá.</p>
+<ul>
+<li><strong>Oblíbené odrůdy</strong> a <strong>Oblíbené regiony:</strong> nejvýše tři, s průměrným hodnocením a počtem hodnocení. Odrůda nebo region k tomu potřebuje alespoň 3 hodnocení a průměr alespoň 3,5 ★. U cuvée se počítá každá obsažená odrůda.</li>
+<li><strong>Preferovaný typ</strong> (například červené víno) a <strong>Typická cena u 4–5 ★:</strong> střední cena (medián) vašich vín hodnocených 4 nebo 5 hvězdičkami.</li>
+<li><strong>Méně vám vyhovuje:</strong> odrůdy a regiony s alespoň 3 hodnoceními a průměrem nejvýše 2,5 ★.</li>
+<li>Klepnutím na řádek se ve sklepě vyhledává.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Export, import a záloha</h2>

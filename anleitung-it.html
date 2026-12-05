@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
 <p class="back"><span class="toapp"><a href="index.html">← Alla cantina</a> &nbsp;·&nbsp; </span><a href="support.html">← Torna al supporto</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html" selected>Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -108,6 +108,7 @@
 <h3>Suggerimenti di piatti (IA)</h3>
 <p>Su ogni scheda del vino, <em>Si abbina a …</em> chiede all'IA da tre a quattro piatti adatti al vino (una chiamata all'IA, memorizzata su questo dispositivo). <strong>↻</strong> chiede un nuovo suggerimento; <strong>✕</strong> nasconde di nuovo il suggerimento – <em>Si abbina a …</em> mostra allora ancora il suggerimento memorizzato, senza una nuova chiamata all'IA.</p>
 <p><em>Cosa si abbina stasera?</em> in cantina: inserisci cosa stai cucinando e l'IA sceglie da uno a tre vini dalla tua cantina, preferibilmente quelli da bere presto (superati o all'apice). Un tocco su un risultato apre il vino.</p>
+<p>Se hai abbastanza valutazioni per un profilo del gusto (<a href="#stats">sezione 9</a>), l'IA ne tiene conto: quando più vini si abbinano ugualmente bene, preferisce i tuoi vitigni e le tue regioni preferiti ed evita quelli che ti piacciono meno. Vengono inviati solo i nomi di questi vitigni e di queste regioni. L'abbinamento al piatto resta più importante. I vini in linea con il tuo gusto portano l'etichetta <em>♥ è in linea con il tuo gusto</em>.</p>
 <h3>Degustazioni di vino</h3>
 <p>Con <em>🥂 Degustazioni</em> in cantina (accanto a <em>Cosa si abbina stasera?</em>) pianifichi e conduci una serata di degustazione:</p>
 <ul>
@@ -187,6 +188,7 @@
 <li><strong>Spunta</strong> a sinistra: segna come acquistato/fatto (la riga si attenua).</li>
 <li><strong>→ Cantina</strong>: sposta il desiderio in cantina (con la quantità e, se disponibile, il prezzo più basso) e, se hai degli scaffali, ti porta direttamente alla sistemazione.</li>
 <li>Se un vino scende sotto il suo minimo, l'app propone di metterlo nella lista desideri con la quantità mancante (“riordino”).</li>
+<li><strong>♥ è in linea con il tuo gusto:</strong> i desideri il cui vitigno o la cui regione è tra i tuoi preferiti (<a href="#stats">sezione 9</a>) portano questa etichetta.</li>
 </ul>
 
 <!-- ───────────────── 9 ───────────────── -->
@@ -195,6 +197,7 @@
 <p>Dall'alto in basso:</p>
 <ul>
 <li><strong>Cifre chiave:</strong> bottiglie, vini, valore totale, valutazione media.</li>
+<li><strong>Il mio gusto:</strong> i tuoi vitigni e le tue regioni preferiti, il tipo preferito, il prezzo tipico e ciò che ti piace meno, calcolati dalle tue valutazioni (da 10 valutazioni, vedi sotto).</li>
 <li><strong>Finestra di consumo:</strong> bottiglie per stato (Giovane, Ottimale, Apice, Superato) con un avviso per le bottiglie superate; un tocco apre Maturità con il filtro corrispondente.</li>
 <li><strong>Per tipo</strong> e <strong>Vini migliori</strong> (per valutazione o frequenza, filtrabili per stelle).</li>
 <li><strong>Per paese, regione, vitigno:</strong> barre (fino a 8, il resto come “+n altri”); un tocco cerca in cantina. <strong>Per annata:</strong> colonne, scorrevoli lateralmente.</li>
@@ -205,6 +208,14 @@
 <li><strong>Da riacquistare:</strong> vini sotto la scorta minima (apre la lista della spesa), desideri aperti e il loro valore.</li>
 </ul>
 <p>Le sezioni senza dati (ad esempio senza prezzi) vengono nascoste.</p>
+<h3>Il mio gusto</h3>
+<p>La sezione comprimibile <em>Il mio gusto</em> in cima alle statistiche mostra ciò che ti piace. Viene calcolata dalle tue valutazioni: dai vini bevuti e dai vini valutati in cantina (senza contare nulla due volte). Compare da 10 valutazioni; prima di allora l'app mostra quante ne mancano. Il profilo viene calcolato quando serve e non viene salvato da nessuna parte.</p>
+<ul>
+<li><strong>Vitigni preferiti</strong> e <strong>Regioni preferite:</strong> fino a tre, con la valutazione media e il numero di valutazioni. Per rientrarci, un vitigno o una regione deve avere almeno 3 valutazioni e una media di almeno 3,5 ★. Per i blend conta ogni vitigno contenuto.</li>
+<li><strong>Tipo preferito</strong> (ad esempio vino rosso) e <strong>Prezzo tipico con 4–5 ★:</strong> il prezzo centrale (mediana) dei tuoi vini valutati con 4 o 5 stelle.</li>
+<li><strong>Non fa per te:</strong> vitigni e regioni con almeno 3 valutazioni e una media di al massimo 2,5 ★.</li>
+<li>Un tocco su una riga cerca in cantina.</li>
+</ul>
 
 <!-- ───────────────── 10 ───────────────── -->
 <h2 id="export">10. Esportazione, importazione e backup</h2>
