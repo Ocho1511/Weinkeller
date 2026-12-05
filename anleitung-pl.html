@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9-->
 <p class="back"><span class="toapp"><a href="index.html">← Do piwnicy</a> &nbsp;·&nbsp; </span><a href="support.html">← Wróć do wsparcia</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html" selected>Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -109,6 +109,16 @@
 <p>Na każdej karcie wina <em>Pasuje do …</em> prosi AI o trzy do czterech dań pasujących do wina (jedno wywołanie AI, zapamiętane na tym urządzeniu). <strong>↻</strong> pobiera nową propozycję; <strong>✕</strong> ponownie ukrywa propozycję – <em>Pasuje do …</em> pokazuje wtedy znów zapamiętaną propozycję, bez nowego wywołania AI.</p>
 <p><em>Co pasuje dziś?</em> w piwniczce: wpisz, co gotujesz, a AI wybierze od jednego do trzech win z twojej własnej piwniczki, najchętniej takich, które warto wypić wkrótce (przekroczone lub u szczytu). Dotknięcie wyniku otwiera wino.</p>
 <p>Jeśli masz dość ocen na profil gustu (<a href="#stats">rozdział 9</a>), AI bierze go pod uwagę: gdy kilka win pasuje równie dobrze, preferuje twoje ulubione szczepy i regiony, a unika tych, które podobają ci się mniej. Przesyłane są tylko nazwy tych szczepów i regionów. Dopasowanie do dania pozostaje ważniejsze. Wina pasujące do twojego gustu mają etykietę <em>♥ pasuje do Twojego gustu</em>.</p>
+<h3>Sprawdź w sklepie</h3>
+<p>Za pomocą <em>🛒 Sprawdź w sklepie</em> w piwniczce (obok <em>Co pasuje dziś?</em>) skanujesz kod kreskowy butelki, zanim ją kupisz. Aplikacja od razu pokazuje:</p>
+<ul>
+<li><strong>W Twojej piwniczce:</strong> ile butelek masz, gdzie leżą i jak daleko są w dojrzewaniu; dotknięcie otwiera wino.</li>
+<li><strong>Wypite wcześniej:</strong> Twoją ostatnią ocenę (★), datę i to, ile razy już je piłeś.</li>
+<li><strong>Na Twojej liście życzeń:</strong> jeśli wino już tam jest, przycisk <em>Na listę życzeń</em> znika.</li>
+<li><strong>Nowość dla Ciebie:</strong> nie ma w piwniczce, nie było wypite ani na liście życzeń.</li>
+</ul>
+<p>Przyciskiem <em>Na listę życzeń</em> lub <em>Kup i dodaj</em> przejmujesz butelkę bezpośrednio. Formularz jest już wypełniony; w przypadku wina, które już masz, ze szczepem i regionem, a rocznik zostaje do wpisania przez Ciebie. Numer kodu kreskowego jest zapisywany razem z winem, aby aplikacja rozpoznała je od razu następnym razem.</p>
+<p>Warto wiedzieć: kod kreskowy nie podaje rocznika. Jeśli aplikacja nie zna numeru od Ciebie, pyta bazę danych kodów kreskowych o nazwę i porównuje ją z Twoimi winami (wtedy dla wszystkich roczników, a aplikacja Cię o tym informuje). Nie kosztuje to żadnych środków AI i wymaga internetu; bez połączenia aplikacja sprawdza tylko to, co jest na urządzeniu. Nie każde wino jest w bazie danych. Wtedy aplikacja pokazuje „Brak informacji o winie dla tego kodu kreskowego”, a Ty możesz je mimo to zapisać lub dodać.</p>
 <h3>Degustacje wina</h3>
 <p>Przyciskiem <em>🥂 Degustacje</em> w piwnicy (obok <em>Co pasuje dziś?</em>) planujesz i prowadzisz wieczór degustacyjny:</p>
 <ul>
