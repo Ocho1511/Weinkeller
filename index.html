@@ -1024,6 +1024,13 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
   white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* ── RÜCKGÄNGIG ── */
+.undo-bar { position: fixed; left: 50%; bottom: 204px; transform: translateX(-50%) translateY(20px); max-width: calc(100% - 32px); background: #2e2a20; border: 1px solid var(--gold); color: var(--gold-light); border-radius: 22px; padding: 6px 6px 6px 16px; font-size: 13px; display: flex; align-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: all .3s; z-index: 510; white-space: nowrap; }
+.undo-bar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.undo-bar button { background: var(--gold); color: #1a1408; border: 0; border-radius: 16px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+.undo-chip { position: fixed; left: 16px; bottom: 84px; width: 42px; height: 42px; border-radius: 50%; background: #2e2a20; border: 1px solid var(--gold); color: var(--gold-light); font-size: 22px; line-height: 1; padding: 0; display: none; align-items: center; justify-content: center; z-index: 100; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.undo-chip.show { display: flex; }
+.undo-chip:active { transform: scale(.92); }
 /* ── EMPTY STATE ── */
 .empty-state {
   text-align: center;
@@ -1202,6 +1209,8 @@ input[type="file"] { display: none; }
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
+<div class="undo-bar" id="undo-bar" role="status"><span id="undo-bar-txt"></span><button type="button" onclick="undoLast()" data-i18n="undo_btn">Rückgängig</button></div>
+<button type="button" class="undo-chip" id="undo-chip" onclick="undoLast()" aria-label="Rückgängig">↶</button>
 
 <!-- CAMERA INPUT -->
 <input type="file" id="camera-input" accept="image/*" capture="environment" onchange="handleScan(event)">
@@ -1417,7 +1426,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-06</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-09</span></div>
       </div>
     </details>
   </div>
@@ -2431,10 +2440,186 @@ let ripeFilterCountry = '*';   // Land-Filter der Trinkreife ('*' = alle)
 let histFilterType = 'alle';
 let histFilterOcc = 'alle';
 
-function save() { safeSet(STORE_KEY, JSON.stringify(wines)); touchData(); photoGC(); scheduleRemindSoon(); }
-function saveWishes() { safeSet(WISH_KEY, JSON.stringify(wishes)); touchData(); }
-function saveDrunk() { safeSet(DRUNK_KEY, JSON.stringify(drunkWines)); touchData(); photoGC(); }
+function save() { const s = JSON.stringify(wines); undoNote('wines', s); safeSet(STORE_KEY, s); touchData(); photoGCSoon(); scheduleRemindSoon(); }
+function saveWishes() { const s = JSON.stringify(wishes); undoNote('wishes', s); safeSet(WISH_KEY, s); touchData(); }
+function saveDrunk() { const s = JSON.stringify(drunkWines); undoNote('drunk', s); safeSet(DRUNK_KEY, s); touchData(); photoGCSoon(); }
 function saveSettings() { safeSet(SETTINGS_KEY, JSON.stringify(settings)); }
+
+// ═══════════════════════════════════════
+// RÜCKGÄNGIG (10 Minuten): jede wichtige Änderung am Bestand (Wein entfernt, Flasche getrunken, Wunsch oder Weinprobe gelöscht,
+// Flaschenzahl oder Lagerplatz geändert) merkt sich, was sich geändert hat. Nur im Speicher, nicht in der Cloud.
+// Gemerkt wird je Eintrag der Vorzustand der betroffenen Einträge (kein Gesamtabbild), darum bleiben spätere Änderungen an anderen Weinen erhalten.
+// Ein wieder eingesetzter Wein bekommt eine neue ID, weil seine alte ID als gelöscht in der Cloud steht (sonst würde ein anderes Gerät ihn wieder entfernen).
+// ═══════════════════════════════════════
+var UNDO_MS = 600000, UNDO_MAX = 12, UNDO_BAR_MS = 8000;
+var undoStack = [], undoPending = null, undoBusy = false, undoBarTimer = null, undoExpTimer = null, photoGCTimer = null;
+var UNDO_COLL = {
+  wines: { key: STORE_KEY, get: function () { return wines; }, set: function (v) { wines = v; }, gone: 'wines' },
+  wishes: { key: WISH_KEY, get: function () { return wishes; }, set: function (v) { wishes = v; }, gone: 'wishes' },
+  drunk: { key: DRUNK_KEY, get: function () { return drunkWines; }, set: function (v) { drunkWines = v; }, gone: 'drunk' },
+  tastings: { key: TASTING_KEY, get: function () { return tastings; }, set: function (v) { tastings = v; }, gone: 'tastings' }
+};
+// Aufgerufen von den Speicherfunktionen VOR dem Schreiben: der bisherige Speicherstand ist der Vorzustand
+function undoNote(name, post) {
+  if (undoBusy) return;
+  try {
+    if (!undoPending) { undoPending = {}; setTimeout(undoFlush, 0); }
+    if (!undoPending[name]) { const pre = localStorage.getItem(UNDO_COLL[name].key); undoPending[name] = { pre: pre == null ? '[]' : pre, post: post }; }
+    else undoPending[name].post = post;
+  } catch (e) { /* Rückgängig ist ein Zusatz */ }
+}
+function undoDiff(pre, post) {
+  if (!Array.isArray(pre) || !Array.isArray(post)) return null;
+  const pm = new Map(), qm = new Set(), d = { add: [], del: [], mod: [] };
+  pre.forEach(function (x, i) { if (x && x.id) pm.set(x.id, { o: x, i: i }); });
+  post.forEach(function (x) { if (x && x.id) qm.add(x.id); });
+  pm.forEach(function (v, id) { if (!qm.has(id)) d.del.push({ o: v.o, i: v.i }); });
+  post.forEach(function (x) {
+    if (!x || !x.id) return;
+    const q = pm.get(x.id);
+    if (!q) d.add.push(x.id);
+    else if (JSON.stringify(q.o) !== JSON.stringify(x)) d.mod.push({ o: q.o, n: x });
+  });
+  return (d.add.length || d.del.length || d.mod.length) ? d : null;
+}
+// Was für eine Änderung war das? null = unwichtig (Bearbeiten im Formular, Hintergrund-Aktualisierung), wird nicht gemerkt
+function undoKind(P) {
+  const has = function (n, k) { return P[n] && P[n][k].length; };
+  if (has('drunk', 'add')) return 'drunk';
+  if (has('tastings', 'del')) return 'tasting';
+  if (has('wines', 'del')) return 'removed';
+  if (has('wishes', 'del') && !P.wines) return 'wish';
+  const m = P.wines ? P.wines.mod : [];
+  if (m.some(function (x) { return (x.n.count || 1) < (x.o.count || 1); })) return 'count';
+  if (m.length >= 3) return 'bulk';
+  if (m.some(function (x) { return JSON.stringify(x.n.placements) !== JSON.stringify(x.o.placements); })) return 'move';
+  return null;
+}
+function undoFlush() {
+  const p = undoPending; undoPending = null;
+  if (!p) return;
+  try {
+    const parts = {};
+    let any = false;
+    Object.keys(p).forEach(function (name) {
+      if (p[name].pre === p[name].post) return;
+      const d = undoDiff(JSON.parse(p[name].pre), JSON.parse(p[name].post));
+      if (d) { parts[name] = d; any = true; }
+    });
+    if (!any) return;
+    const kind = undoKind(parts);
+    if (!kind) return;
+    if (parts.wines) parts.wines.mod = parts.wines.mod.map(function (x) { return { o: x.o }; });
+    const e = { ts: Date.now(), kind: kind, parts: parts };
+    undoStack.push(e);
+    undoPrune();
+    undoUi();
+    if (kind !== 'move') undoBarShow(e);
+  } catch (err) { /* Rückgängig ist ein Zusatz */ }
+}
+function undoPrune() {
+  const lim = Date.now() - UNDO_MS, n0 = undoStack.length;
+  undoStack = undoStack.filter(function (e) { return e.ts > lim; }).slice(-UNDO_MAX);
+  return undoStack.length !== n0;
+}
+function undoClear() {
+  undoStack = []; undoPending = null;
+  const bar = document.getElementById('undo-bar'); if (bar) bar.classList.remove('show');
+  undoUi(); photoGCSoon();
+}
+// Fotos von Weinen, die noch zurückgeholt werden können, dürfen noch nicht gelöscht werden
+function undoHeldPhotos() {
+  const s = new Set();
+  undoStack.forEach(function (e) {
+    Object.keys(e.parts).forEach(function (n) {
+      e.parts[n].del.concat(e.parts[n].mod).forEach(function (x) { if (x.o.photo) s.add(x.o.photo); if (x.o.tphoto) s.add(x.o.tphoto); });
+    });
+  });
+  return s;
+}
+function photoGCSoon() { clearTimeout(photoGCTimer); photoGCTimer = setTimeout(photoGC, 50); }
+function undoUi() {
+  if (undoPrune()) photoGCSoon();
+  clearTimeout(undoExpTimer);
+  const chip = document.getElementById('undo-chip'); if (!chip) return;
+  const top = undoStack[undoStack.length - 1];
+  chip.classList.toggle('show', !!top);
+  if (top) {
+    const txt = t('undo_btn') + ': ' + t('undo_' + top.kind);
+    chip.title = txt; chip.setAttribute('aria-label', txt);
+    undoExpTimer = setTimeout(undoUi, Math.max(1000, undoStack[0].ts + UNDO_MS - Date.now() + 200));
+  }
+}
+function undoBarShow(e) {
+  const bar = document.getElementById('undo-bar'); if (!bar) return;
+  document.getElementById('undo-bar-txt').textContent = t('undo_' + e.kind);
+  bar.classList.add('show');
+  clearTimeout(undoBarTimer);
+  undoBarTimer = setTimeout(function () { bar.classList.remove('show'); }, UNDO_BAR_MS);
+}
+function undoIsGone(kind, id) { const m = (settings.gone || {})[kind]; return !!(m && m[id]); }
+function undoNewId() { return Date.now().toString() + Math.random().toString(36).slice(2, 7); }
+// Den letzten gemerkten Schritt zurücknehmen (Knopf in der Leiste und der runde Knopf unten links; mehrfach tippen geht weiter zurück)
+function undoLast() {
+  undoPrune();
+  const bar = document.getElementById('undo-bar'); if (bar) bar.classList.remove('show');
+  const e = undoStack.pop();
+  if (!e) { undoUi(); return; }
+  try { undoApply(e); showToast(t('undo_done')); }
+  catch (err) { undoStack.push(e); }
+  undoUi();
+}
+function undoApply(e) {
+  const out = {}, gones = [], remap = new Map(), touched = new Set();
+  const clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  Object.keys(e.parts).forEach(function (name) {
+    const C = UNDO_COLL[name], part = e.parts[name];
+    let list = C.get().slice();
+    part.mod.forEach(function (m) { const i = list.findIndex(function (x) { return x.id === m.o.id; }); if (i >= 0) { list[i] = clone(m.o); touched.add(m.o.id); } });
+    if (part.add.length) {
+      const rm = new Set(part.add);
+      list = list.filter(function (x) { return !rm.has(x.id); });
+      part.add.forEach(function (id) { gones.push([C.gone, id]); });
+    }
+    part.del.slice().sort(function (a, b) { return a.i - b.i; }).forEach(function (d) {
+      const o = clone(d.o);
+      if (list.some(function (x) { return x.id === o.id; })) return;
+      if (undoIsGone(C.gone, o.id)) { const nid = undoNewId(); if (name === 'wines') remap.set(o.id, nid); o.id = nid; }
+      list.splice(Math.min(d.i, list.length), 0, o);
+      touched.add(o.id);
+    });
+    out[name] = list;
+  });
+  // Lagerplätze: ein Fach, das inzwischen von einem anderen Wein belegt ist, bleibt dort; die Flasche gilt dann als "nicht eingelagert"
+  if (out.wines) {
+    const occ = new Map(), key = function (x) { return x.rack + '|' + x.e + '|' + x.p; };
+    out.wines.forEach(function (w) { if (!touched.has(w.id)) (w.placements || []).forEach(function (x) { occ.set(key(x), (occ.get(key(x)) || 0) + 1); }); });
+    out.wines.forEach(function (w) {
+      if (!touched.has(w.id) || !(w.placements || []).length) return;
+      const keep = (w.placements || []).filter(function (x) {
+        const k = key(x), n = occ.get(k) || 0;
+        if (n >= rackCap(rackById(x.rack), x.e)) return false;
+        occ.set(k, n + 1); return true;
+      });
+      if (keep.length !== w.placements.length) { setPlacements(w, keep); }
+    });
+  }
+  undoBusy = true;
+  try {
+    Object.keys(out).forEach(function (name) { UNDO_COLL[name].set(out[name]); });
+    gones.forEach(function (g) { markGone(g[0], g[1]); });
+    let tChanged = false;
+    if (remap.size) tastings.forEach(function (x) { (x.wines || []).forEach(function (en) { if (remap.has(en.wineId)) { en.wineId = remap.get(en.wineId); tChanged = true; } }); });
+    if (out.wines) save();
+    if (out.wishes) saveWishes();
+    if (out.drunk) saveDrunk();
+    if (out.tastings || tChanged) saveTastings();
+  } finally { undoBusy = false; }
+  try { rerenderActive(); if (lvlSheetOpen()) renderLevelSheet(); } catch (err) {}
+}
+// Cloud-Stand oder Import ersetzt die Daten von außen: dann passen die gemerkten Schritte nicht mehr
+function undoSigStart() { return undoStack.length ? JSON.stringify([wines, wishes, drunkWines, tastings]) : null; }
+function undoSigEnd(s0) { if (s0 !== null && s0 !== JSON.stringify([wines, wishes, drunkWines, tastings])) undoClear(); }
 
 // Daten-Zeitstempel: bei jeder inhaltlichen Änderung neu setzen (nie rückwärts, auch bei falscher Geräteuhr) + (falls Cloud) abgleichen
 function touchData() {
@@ -2486,6 +2671,7 @@ function persistAll() {
 // Cloud-Stand übernehmen (ersetzt die lokalen Daten); alles wird vorher bereinigt
 function applyData(d) {
   if (!d || typeof d !== 'object') return;
+  const us0 = undoSigStart();
   wines = cleanWines(d.wines); wishes = cleanWishes(d.wishes); drunkWines = cleanDrunk(d.drunkWines);
   if (Array.isArray(d.tastings)) tastings = cleanTastings(d.tastings);   // ältere Geräte schicken keine Weinproben mit: dann bleiben die lokalen erhalten
   settings.cellars = cleanCellars(d.cellars);
@@ -2494,6 +2680,7 @@ function applyData(d) {
   settings.owner = cleanStr(d.owner, 60);
   mergeGone(d.gone); dropAllGone();   // Löschvermerke von allen Geräten beachten, auch wenn ein älteres Gerät den Wein noch mitschickt
   persistAll();
+  undoSigEnd(us0);
   adoptPrefs(d.prefs);
 }
 // Cloud-Stand mit den lokalen Daten zusammenführen: Vereinigung nach id, bei gleicher id gewinnt die lokale Version
@@ -2503,6 +2690,7 @@ function mergeById(local, remote) {
 }
 function mergeData(d) {
   if (!d || typeof d !== 'object') return;
+  const us0 = undoSigStart();
   wines = mergeById(wines, cleanWines(d.wines));
   wishes = mergeById(wishes, cleanWishes(d.wishes));
   drunkWines = mergeById(drunkWines, cleanDrunk(d.drunkWines));
@@ -2515,6 +2703,7 @@ function mergeData(d) {
   if (!settings.owner && d.owner) settings.owner = cleanStr(d.owner, 60);
   mergeGone(d.gone); dropAllGone();   // gelöscht bleibt gelöscht, auch wenn das andere Gerät den Wein noch hat
   persistAll();
+  undoSigEnd(us0);
 }
 // ── Löschvermerke ──
 function goneMap(kind) { const g = settings.gone || (settings.gone = {}); return g[kind] || (g[kind] = {}); }
@@ -2527,7 +2716,7 @@ function markGone(kind, id) {
 function cleanGone(o) {
   const out = {};
   if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
-  ['wines', 'wishes', 'tastings'].forEach(kind => {
+  ['wines', 'wishes', 'tastings', 'drunk'].forEach(kind => {
     const m = o[kind]; if (!m || typeof m !== 'object' || Array.isArray(m)) return;
     Object.keys(m).forEach(id => { const v = Number(m[id]); if (ID_RE.test(id) && Number.isFinite(v) && v > 0) (out[kind] = out[kind] || {})[id] = v; });
   });
@@ -2539,7 +2728,7 @@ function mergeGone(remote) {
   saveSettings();
 }
 function dropGone(kind, list) { const m = (settings.gone || {})[kind]; return m ? list.filter(x => !m[x.id]) : list; }
-function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wishes', wishes); tastings = dropGone('tastings', tastings); }
+function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wishes', wishes); tastings = dropGone('tastings', tastings); drunkWines = dropGone('drunk', drunkWines); }
 function setStamp(v) { dataStamp = v; safeSet(STAMP_KEY, String(v)); }
 function setSyncBase(v) { syncBase = v; try { localStorage.setItem(SYNCBASE_KEY, String(v)); } catch (e) {} }
 async function cloudCall(op, extra, code) {
@@ -2585,6 +2774,7 @@ async function photoSyncCycle() {
   }
   if (wines.length) {
     const used = new Set(want);
+    undoHeldPhotos().forEach(id => used.add(id));
     for (const id of remote) if (!used.has(id)) await photoCall('del', { id });
   }
   if (got) { try { rerenderActive(); } catch (e) {} }
@@ -3048,6 +3238,7 @@ function photoGC() {
   drunkWines.forEach(d => { if (d.tphoto) used.add(d.tphoto); });
   Object.keys(tasteCur).forEach(p => { const c = tasteCur[p]; if (c) { if (c.id) used.add(c.id); if (c.orig) used.add(c.orig); } });
   if (formPhotoPending) used.add(formPhotoPending);
+  undoHeldPhotos().forEach(id => used.add(id));
   [...photoCache.keys()].forEach(id => { if (!used.has(id)) photoDel(id); });
 }
 async function handlePhotoPick(e) {
@@ -4582,6 +4773,15 @@ de: {
   store_filter: "Einlagern: {name} · {n} Fl. – freies Fach antippen",
   store_filter_off: "Alle anzeigen",
   store_back: "← Zum Keller",
+  undo_btn: "Rückgängig",
+  undo_done: "Rückgängig gemacht",
+  undo_drunk: "Flasche getrunken",
+  undo_removed: "Wein entfernt",
+  undo_wish: "Wunsch entfernt",
+  undo_tasting: "Weinprobe gelöscht",
+  undo_move: "Flasche verschoben",
+  undo_count: "Flaschenzahl geändert",
+  undo_bulk: "Mehrere Weine geändert",
   sc_btn: "Im Laden prüfen",
   sc_title: "Im Laden prüfen",
   sc_in_cellar: "Im Keller",
@@ -5200,6 +5400,15 @@ en: {
   store_filter: "Store: {name} · {n} btl. – tap a free slot",
   store_filter_off: "Show all",
   store_back: "← To cellar",
+  undo_btn: "Undo",
+  undo_done: "Undone",
+  undo_drunk: "Bottle drunk",
+  undo_removed: "Wine removed",
+  undo_wish: "Wish removed",
+  undo_tasting: "Tasting deleted",
+  undo_move: "Bottle moved",
+  undo_count: "Bottle count changed",
+  undo_bulk: "Several wines changed",
   sc_btn: "Check in store",
   sc_title: "Check in store",
   sc_in_cellar: "In your cellar",
@@ -5818,6 +6027,15 @@ es: {
   store_filter: "Colocar: {name} · {n} bot. – toca un hueco libre",
   store_filter_off: "Mostrar todo",
   store_back: "← A la bodega",
+  undo_btn: "Deshacer",
+  undo_done: "Deshecho",
+  undo_drunk: "Botella bebida",
+  undo_removed: "Vino eliminado",
+  undo_wish: "Deseo eliminado",
+  undo_tasting: "Cata eliminada",
+  undo_move: "Botella movida",
+  undo_count: "Nº de botellas modificado",
+  undo_bulk: "Varios vinos modificados",
   sc_btn: "Comprobar en tienda",
   sc_title: "Comprobar en tienda",
   sc_in_cellar: "En tu bodega",
@@ -6436,6 +6654,15 @@ sv: {
   store_filter: "Placera: {name} · {n} fl. – tryck på en ledig plats",
   store_filter_off: "Visa alla",
   store_back: "← Till källaren",
+  undo_btn: "Ångra",
+  undo_done: "Ångrat",
+  undo_drunk: "Flaska urdruckin",
+  undo_removed: "Vin borttaget",
+  undo_wish: "Önskning borttagen",
+  undo_tasting: "Provning raderad",
+  undo_move: "Flaska flyttad",
+  undo_count: "Antal flaskor ändrat",
+  undo_bulk: "Flera viner ändrade",
   sc_btn: "Kolla i butiken",
   sc_title: "Kolla i butiken",
   sc_in_cellar: "I din vinkällare",
@@ -7054,6 +7281,15 @@ da: {
   store_filter: "Placér: {name} · {n} fl. – tryk på en ledig plads",
   store_filter_off: "Vis alle",
   store_back: "← Til kælderen",
+  undo_btn: "Fortryd",
+  undo_done: "Fortrudt",
+  undo_drunk: "Flaske drukket",
+  undo_removed: "Vin fjernet",
+  undo_wish: "Ønske fjernet",
+  undo_tasting: "Smagning slettet",
+  undo_move: "Flaske flyttet",
+  undo_count: "Antal flasker ændret",
+  undo_bulk: "Flere vine ændret",
   sc_btn: "Tjek i butikken",
   sc_title: "Tjek i butikken",
   sc_in_cellar: "I din vinkælder",
@@ -7672,6 +7908,15 @@ fi: {
   store_filter: "Sijoita: {name} · {n} pul. – napauta vapaata paikkaa",
   store_filter_off: "Näytä kaikki",
   store_back: "← Kellariin",
+  undo_btn: "Kumoa",
+  undo_done: "Kumottu",
+  undo_drunk: "Pullo juotu",
+  undo_removed: "Viini poistettu",
+  undo_wish: "Toive poistettu",
+  undo_tasting: "Maistelu poistettu",
+  undo_move: "Pullo siirretty",
+  undo_count: "Pullomäärä muutettu",
+  undo_bulk: "Useita viinejä muutettu",
   sc_btn: "Tarkista kaupassa",
   sc_title: "Tarkista kaupassa",
   sc_in_cellar: "Kellarissasi",
@@ -8290,6 +8535,15 @@ ru: {
   store_filter: "Разместить: {name} · {n} бут. – коснитесь свободной ячейки",
   store_filter_off: "Показать все",
   store_back: "← В погреб",
+  undo_btn: "Отменить",
+  undo_done: "Отменено",
+  undo_drunk: "Бутылка выпита",
+  undo_removed: "Вино удалено",
+  undo_wish: "Желание удалено",
+  undo_tasting: "Дегустация удалена",
+  undo_move: "Бутылка перемещена",
+  undo_count: "Число бутылок изменено",
+  undo_bulk: "Несколько вин изменено",
   sc_btn: "Проверка в магазине",
   sc_title: "Проверка в магазине",
   sc_in_cellar: "В вашем погребе",
@@ -8908,6 +9162,15 @@ it: {
   store_filter: "Riponi: {name} · {n} bott. – tocca uno scomparto libero",
   store_filter_off: "Mostra tutto",
   store_back: "← Alla cantina",
+  undo_btn: "Annulla",
+  undo_done: "Annullato",
+  undo_drunk: "Bottiglia bevuta",
+  undo_removed: "Vino rimosso",
+  undo_wish: "Desiderio rimosso",
+  undo_tasting: "Degustazione eliminata",
+  undo_move: "Bottiglia spostata",
+  undo_count: "Numero bottiglie modificato",
+  undo_bulk: "Più vini modificati",
   sc_btn: "Controlla in negozio",
   sc_title: "Controlla in negozio",
   sc_in_cellar: "In cantina",
@@ -9526,6 +9789,15 @@ fr: {
   store_filter: "Ranger : {name} · {n} bout. – touchez un emplacement libre",
   store_filter_off: "Tout afficher",
   store_back: "← Vers la cave",
+  undo_btn: "Annuler",
+  undo_done: "Annulé",
+  undo_drunk: "Bouteille bue",
+  undo_removed: "Vin supprimé",
+  undo_wish: "Souhait supprimé",
+  undo_tasting: "Dégustation supprimée",
+  undo_move: "Bouteille déplacée",
+  undo_count: "Nombre de bouteilles modifié",
+  undo_bulk: "Plusieurs vins modifiés",
   sc_btn: "Vérifier en magasin",
   sc_title: "Vérifier en magasin",
   sc_in_cellar: "Dans votre cave",
@@ -10144,6 +10416,15 @@ pl: {
   store_filter: "Ułóż: {name} · {n} but. – dotknij wolne miejsce",
   store_filter_off: "Pokaż wszystko",
   store_back: "← Do piwnicy",
+  undo_btn: "Cofnij",
+  undo_done: "Cofnięto",
+  undo_drunk: "Butelka wypita",
+  undo_removed: "Wino usunięte",
+  undo_wish: "Życzenie usunięte",
+  undo_tasting: "Degustacja usunięta",
+  undo_move: "Butelka przeniesiona",
+  undo_count: "Zmieniono liczbę butelek",
+  undo_bulk: "Zmieniono kilka win",
   sc_btn: "Sprawdź w sklepie",
   sc_title: "Sprawdź w sklepie",
   sc_in_cellar: "W Twojej piwniczce",
@@ -10762,6 +11043,15 @@ hu: {
   store_filter: "Elhelyezés: {name} · {n} üveg – koppints egy szabad helyre",
   store_filter_off: "Összes mutatása",
   store_back: "← A pincéhez",
+  undo_btn: "Visszavonás",
+  undo_done: "Visszavonva",
+  undo_drunk: "Palack megiva",
+  undo_removed: "Bor eltávolítva",
+  undo_wish: "Kívánság eltávolítva",
+  undo_tasting: "Borkóstoló törölve",
+  undo_move: "Palack áthelyezve",
+  undo_count: "Palackszám módosítva",
+  undo_bulk: "Több bor módosítva",
   sc_btn: "Ellenőrzés a boltban",
   sc_title: "Ellenőrzés a boltban",
   sc_in_cellar: "A pincédben",
@@ -11380,6 +11670,15 @@ cs: {
   store_filter: "Uložit: {name} · {n} lahví – klepni na volné místo",
   store_filter_off: "Zobrazit vše",
   store_back: "← Do sklepa",
+  undo_btn: "Zpět",
+  undo_done: "Vráceno zpět",
+  undo_drunk: "Láhev vypita",
+  undo_removed: "Víno odebráno",
+  undo_wish: "Přání odebráno",
+  undo_tasting: "Degustace smazána",
+  undo_move: "Láhev přesunuta",
+  undo_count: "Počet lahví změněn",
+  undo_bulk: "Změněno více vín",
   sc_btn: "Zkontrolovat v obchodě",
   sc_title: "Zkontrolovat v obchodě",
   sc_in_cellar: "Ve vašem sklípku",
@@ -11998,6 +12297,15 @@ sk: {
   store_filter: "Uložiť: {name} · {n} fliaš – ťukni na voľné miesto",
   store_filter_off: "Zobraziť všetko",
   store_back: "← Do pivnice",
+  undo_btn: "Späť",
+  undo_done: "Vrátené späť",
+  undo_drunk: "Fľaša vypitá",
+  undo_removed: "Víno odstránené",
+  undo_wish: "Želanie odstránené",
+  undo_tasting: "Degustácia zmazaná",
+  undo_move: "Fľaša presunutá",
+  undo_count: "Počet fliaš zmenený",
+  undo_bulk: "Zmenených viac vín",
   sc_btn: "Skontrolovať v obchode",
   sc_title: "Skontrolovať v obchode",
   sc_in_cellar: "Vo vašej pivnici",
@@ -12616,6 +12924,15 @@ ro: {
   store_filter: "Așază: {name} · {n} stic. – atinge un loc liber",
   store_filter_off: "Arată tot",
   store_back: "← La pivniță",
+  undo_btn: "Anulează",
+  undo_done: "Anulat",
+  undo_drunk: "Sticlă băută",
+  undo_removed: "Vin eliminat",
+  undo_wish: "Dorință eliminată",
+  undo_tasting: "Degustare ștearsă",
+  undo_move: "Sticlă mutată",
+  undo_count: "Număr de sticle modificat",
+  undo_bulk: "Mai multe vinuri modificate",
   sc_btn: "Verifică în magazin",
   sc_title: "Verifică în magazin",
   sc_in_cellar: "În pivnița ta",
@@ -13234,6 +13551,15 @@ hr: {
   store_filter: "Pohrani: {name} · {n} boc. – dodirni slobodno mjesto",
   store_filter_off: "Prikaži sve",
   store_back: "← U podrum",
+  undo_btn: "Poništi",
+  undo_done: "Poništeno",
+  undo_drunk: "Boca popijena",
+  undo_removed: "Vino uklonjeno",
+  undo_wish: "Želja uklonjena",
+  undo_tasting: "Kušanje izbrisano",
+  undo_move: "Boca premještena",
+  undo_count: "Broj boca promijenjen",
+  undo_bulk: "Više vina promijenjeno",
   sc_btn: "Provjera u trgovini",
   sc_title: "Provjera u trgovini",
   sc_in_cellar: "U podrumu",
@@ -13852,6 +14178,15 @@ pt: {
   store_filter: "Arrumar: {name} · {n} gar. – toca num lugar livre",
   store_filter_off: "Mostrar tudo",
   store_back: "← Para a adega",
+  undo_btn: "Anular",
+  undo_done: "Anulado",
+  undo_drunk: "Garrafa bebida",
+  undo_removed: "Vinho removido",
+  undo_wish: "Desejo removido",
+  undo_tasting: "Prova eliminada",
+  undo_move: "Garrafa movida",
+  undo_count: "Número de garrafas alterado",
+  undo_bulk: "Vários vinhos alterados",
   sc_btn: "Ver na loja",
   sc_title: "Verificar na loja",
   sc_in_cellar: "Na adega",
@@ -14470,6 +14805,15 @@ no: {
   store_filter: "Plasser: {name} · {n} fl. – trykk på en ledig plass",
   store_filter_off: "Vis alle",
   store_back: "← Til kjelleren",
+  undo_btn: "Angre",
+  undo_done: "Angret",
+  undo_drunk: "Flaske drukket",
+  undo_removed: "Vin fjernet",
+  undo_wish: "Ønske fjernet",
+  undo_tasting: "Vinsmaking slettet",
+  undo_move: "Flaske flyttet",
+  undo_count: "Antall flasker endret",
+  undo_bulk: "Flere viner endret",
   sc_btn: "Sjekk i butikk",
   sc_title: "Sjekk i butikken",
   sc_in_cellar: "I kjelleren",
@@ -15088,6 +15432,15 @@ nl: {
   store_filter: "Opbergen: {name} · {n} fl. – tik op een vrij vak",
   store_filter_off: "Toon alles",
   store_back: "← Naar de kelder",
+  undo_btn: "Ongedaan maken",
+  undo_done: "Ongedaan gemaakt",
+  undo_drunk: "Fles gedronken",
+  undo_removed: "Wijn verwijderd",
+  undo_wish: "Wens verwijderd",
+  undo_tasting: "Proeverij verwijderd",
+  undo_move: "Fles verplaatst",
+  undo_count: "Aantal flessen gewijzigd",
+  undo_bulk: "Meerdere wijnen gewijzigd",
   sc_btn: "Check in winkel",
   sc_title: "Check in de winkel",
   sc_in_cellar: "In je kelder",
@@ -15706,6 +16059,15 @@ el: {
   store_filter: "Τοποθέτηση: {name} · {n} φιάλ. – πατήστε μια ελεύθερη θέση",
   store_filter_off: "Εμφάνιση όλων",
   store_back: "← Στο κελάρι",
+  undo_btn: "Αναίρεση",
+  undo_done: "Αναιρέθηκε",
+  undo_drunk: "Το μπουκάλι καταναλώθηκε",
+  undo_removed: "Το κρασί αφαιρέθηκε",
+  undo_wish: "Η επιθυμία αφαιρέθηκε",
+  undo_tasting: "Η γευσιγνωσία διαγράφηκε",
+  undo_move: "Το μπουκάλι μετακινήθηκε",
+  undo_count: "Ο αριθμός μπουκαλιών άλλαξε",
+  undo_bulk: "Πολλά κρασιά άλλαξαν",
   sc_btn: "Έλεγχος στο κατάστημα",
   sc_title: "Έλεγχος στο κατάστημα",
   sc_in_cellar: "Στο κελάρι",
@@ -16324,6 +16686,15 @@ uk: {
   store_filter: "Розмістити: {name} · {n} пл. – торкніться вільного місця",
   store_filter_off: "Показати все",
   store_back: "← До погреба",
+  undo_btn: "Скасувати",
+  undo_done: "Скасовано",
+  undo_drunk: "Пляшку випито",
+  undo_removed: "Вино видалено",
+  undo_wish: "Бажання видалено",
+  undo_tasting: "Дегустацію видалено",
+  undo_move: "Пляшку переміщено",
+  undo_count: "Кількість пляшок змінено",
+  undo_bulk: "Кілька вин змінено",
   sc_btn: "Перевірка в магазині",
   sc_title: "Перевірка в магазині",
   sc_in_cellar: "У погребі",
@@ -16942,6 +17313,15 @@ ja: {
   store_filter: "配置: {name} · {n}本 – 空いている場所をタップ",
   store_filter_off: "すべて表示",
   store_back: "← セラーへ戻る",
+  undo_btn: "元に戻す",
+  undo_done: "元に戻しました",
+  undo_drunk: "ボトルを飲みました",
+  undo_removed: "ワインを削除しました",
+  undo_wish: "ウィッシュを削除しました",
+  undo_tasting: "テイスティングを削除しました",
+  undo_move: "ボトルを移動しました",
+  undo_count: "ボトル数を変更しました",
+  undo_bulk: "複数のワインを変更しました",
   sc_btn: "お店でチェック",
   sc_title: "お店でチェック",
   sc_in_cellar: "セラーにあります",
@@ -17560,6 +17940,15 @@ ko: {
   store_filter: "보관: {name} · {n}병 – 빈 칸을 탭하세요",
   store_filter_off: "모두 보기",
   store_back: "← 셀러로",
+  undo_btn: "실행 취소",
+  undo_done: "실행 취소됨",
+  undo_drunk: "병을 마셨어요",
+  undo_removed: "와인 삭제됨",
+  undo_wish: "위시 삭제됨",
+  undo_tasting: "시음회 삭제됨",
+  undo_move: "병 이동됨",
+  undo_count: "병 수 변경됨",
+  undo_bulk: "여러 와인 변경됨",
   sc_btn: "매장에서 확인",
   sc_title: "매장에서 확인",
   sc_in_cellar: "셀러에 있어요",
@@ -18178,6 +18567,15 @@ zh: {
   store_filter: "存放：{name} · {n} 瓶 – 请点按空位",
   store_filter_off: "显示全部",
   store_back: "← 返回酒窖",
+  undo_btn: "撤销",
+  undo_done: "已撤销",
+  undo_drunk: "已喝完一瓶",
+  undo_removed: "已移除葡萄酒",
+  undo_wish: "已移除心愿",
+  undo_tasting: "已删除品鉴会",
+  undo_move: "已移动酒瓶",
+  undo_count: "已更改瓶数",
+  undo_bulk: "已更改多款葡萄酒",
   sc_btn: "店内查询",
   sc_title: "店内查询",
   sc_in_cellar: "已在酒窖中",
@@ -18796,6 +19194,15 @@ hi: {
   store_filter: "रखें: {name} · {n} बोतल – खाली स्थान पर टैप करें",
   store_filter_off: "सब दिखाएँ",
   store_back: "← सेलर पर",
+  undo_btn: "पूर्ववत करें",
+  undo_done: "पूर्ववत किया गया",
+  undo_drunk: "बोतल पी ली गई",
+  undo_removed: "वाइन हटाई गई",
+  undo_wish: "विश हटाई गई",
+  undo_tasting: "टेस्टिंग हटाई गई",
+  undo_move: "बोतल स्थानांतरित की गई",
+  undo_count: "बोतलों की संख्या बदली गई",
+  undo_bulk: "कई वाइन बदली गईं",
   sc_btn: "दुकान में जाँचें",
   sc_title: "दुकान में जाँचें",
   sc_in_cellar: "आपके सेलर में है",
@@ -19616,7 +20023,7 @@ async function tonightAsk() {
 }
 // ── Weinproben (lokal; Online-Teilnahme ist im Datenmodell vorbereitet: guests[].src, tasting.online, tastMergeRatings) ──
 var tastView = { mode: 'list', id: null, guest: null, pickQ: '' }, tastSaveTimer = null;
-function saveTastings() { safeSet(TASTING_KEY, JSON.stringify(tastings)); touchData(); }
+function saveTastings() { const s = JSON.stringify(tastings); undoNote('tastings', s); safeSet(TASTING_KEY, s); touchData(); }
 function tastSaveSoon() { clearTimeout(tastSaveTimer); tastSaveTimer = setTimeout(saveTastings, 400); }
 function tastById(id) { return tastings.find(x => x.id === id); }
 function tastNewId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -23184,7 +23591,7 @@ syncOnLoad();
 let lastVisSync = Date.now();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Date.now() - lastVisSync > 20000) { lastVisSync = Date.now(); syncNow(true); recoverPurchases(); }
-  if (document.visibilityState === 'visible') { scheduleRemindSoon(); bakCheck(); }
+  if (document.visibilityState === 'visible') { scheduleRemindSoon(); bakCheck(); undoUi(); }
 });
 splashInit();
 initRemind();
