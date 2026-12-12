@@ -1426,7 +1426,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-09</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-12</span></div>
       </div>
     </details>
   </div>
@@ -22913,12 +22913,22 @@ function goToWine(id) {
   showTab('keller', document.querySelector('.bottom-nav .nav-btn'));
   setTimeout(() => {
     kellerFlush();
-    const card = document.querySelector(`[data-wine-id="${id}"]`);
-    if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      card.classList.add('wine-highlight');
-      setTimeout(() => card.classList.remove('wine-highlight'), 2500);
-    }
+    const find = () => document.querySelector(`[data-wine-id="${id}"]`);
+    if (!find()) return;
+    // Karten außerhalb des Bildschirms haben nur geschätzte Höhen (content-visibility): ein einzelnes (weiches) Scrollen landet bei vielen Weinen weit daneben.
+    // Deshalb sofort scrollen und die Lage nach dem Rendern nachkorrigieren, bis der Wein in der Mitte steht.
+    let tries = 0;
+    const flash = () => { const c = find(); if (c) { c.classList.add('wine-highlight'); setTimeout(() => c.classList.remove('wine-highlight'), 2500); } };
+    const settle = () => {
+      const c = find(); if (!c) return;
+      c.scrollIntoView({ block: 'center' });
+      requestAnimationFrame(() => {
+        const c2 = find(); if (!c2) return;
+        const b = c2.getBoundingClientRect();
+        if (++tries < 8 && Math.abs(b.top + b.height / 2 - window.innerHeight / 2) > 24) settle(); else flash();
+      });
+    };
+    settle();
   }, 50);
 }
 
