@@ -30,7 +30,7 @@
   .btn:hover{filter:brightness(1.08)}
   .sub{color:var(--mut);font-size:14px;margin-top:10px}
   .shots{display:flex;gap:14px;justify-content:center}
-  .shots img{width:48%;border-radius:22px;border:2px solid #c9a45a;box-shadow:0 12px 40px #000a}
+  .shots img{width:48%;height:auto;border-radius:22px;border:2px solid #c9a45a;box-shadow:0 12px 40px #000a}
   .shots img:nth-child(2){margin-top:46px}
   h2{font-family:Georgia,serif;color:var(--gold);font-size:clamp(26px,4vw,34px);margin:50px 0 18px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -74,8 +74,8 @@
       <p class="sub de">Für iPhone · einmalig 4,99 € · 50 KI-Scans inklusive · kein Konto nötig</p>
       <p class="sub en">For iPhone · one-time purchase (€4.99, may vary by country) · 50 AI scans included · no account needed</p>
     </div>
-    <div class="shots de"><img src="info/de_01_keller.jpg" alt="Keller-Übersicht" loading="lazy"><img src="info/de_03_racks.jpg" alt="Kellerplan mit Regalen" loading="lazy"></div>
-    <div class="shots en"><img src="info/en_01_keller.jpg" alt="Cellar overview" loading="lazy"><img src="info/en_03_racks.jpg" alt="Cellar plan with racks" loading="lazy"></div>
+    <div class="shots de"><img src="info/de_01_keller.jpg" alt="Keller-Übersicht" width="520" height="1131" loading="lazy"><img src="info/de_03_racks.jpg" alt="Kellerplan mit Regalen" width="520" height="1131" loading="lazy"></div>
+    <div class="shots en"><img src="info/en_01_keller.jpg" alt="Cellar overview" width="520" height="1131" loading="lazy"><img src="info/en_03_racks.jpg" alt="Cellar plan with racks" width="520" height="1131" loading="lazy"></div>
   </section>
 
   <h2 class="de">Was die App kann</h2><h2 class="en">What it does</h2>
@@ -98,10 +98,10 @@
 
   <h2 class="de">Ein Blick in die App</h2><h2 class="en">A look inside</h2>
   <div class="strip de">
-    <img src="info/de_01_keller.jpg" alt="Keller" loading="lazy"><img src="info/de_02_trinkreife.jpg" alt="Trinkreife" loading="lazy"><img src="info/de_03_racks.jpg" alt="Regale" loading="lazy"><img src="info/de_04_stats.jpg" alt="Statistik" loading="lazy"><img src="info/de_05_history.jpg" alt="Historie" loading="lazy"><img src="info/de_06_wishlist.jpg" alt="Wunschliste" loading="lazy">
+    <img src="info/de_01_keller.jpg" alt="Keller" width="520" height="1131" loading="lazy"><img src="info/de_02_trinkreife.jpg" alt="Trinkreife" width="520" height="1131" loading="lazy"><img src="info/de_03_racks.jpg" alt="Regale" width="520" height="1131" loading="lazy"><img src="info/de_04_stats.jpg" alt="Statistik" width="520" height="1131" loading="lazy"><img src="info/de_05_history.jpg" alt="Historie" width="520" height="1131" loading="lazy"><img src="info/de_06_wishlist.jpg" alt="Wunschliste" width="520" height="1131" loading="lazy">
   </div>
   <div class="strip en">
-    <img src="info/en_01_keller.jpg" alt="Cellar" loading="lazy"><img src="info/en_02_trinkreife.jpg" alt="Drinking windows" loading="lazy"><img src="info/en_03_racks.jpg" alt="Racks" loading="lazy"><img src="info/en_04_stats.jpg" alt="Statistics" loading="lazy"><img src="info/en_05_history.jpg" alt="History" loading="lazy"><img src="info/en_06_wishlist.jpg" alt="Wishlist" loading="lazy">
+    <img src="info/en_01_keller.jpg" alt="Cellar" width="520" height="1131" loading="lazy"><img src="info/en_02_trinkreife.jpg" alt="Drinking windows" width="520" height="1131" loading="lazy"><img src="info/en_03_racks.jpg" alt="Racks" width="520" height="1131" loading="lazy"><img src="info/en_04_stats.jpg" alt="Statistics" width="520" height="1131" loading="lazy"><img src="info/en_05_history.jpg" alt="History" width="520" height="1131" loading="lazy"><img src="info/en_06_wishlist.jpg" alt="Wishlist" width="520" height="1131" loading="lazy">
   </div>
 
   <h2 class="de">So fängst du an</h2><h2 class="en">Get started</h2>
@@ -164,6 +164,9 @@
     document.documentElement.lang = l;
     document.getElementById('b-de').classList.toggle('on', l === 'de');
     document.getElementById('b-en').classList.toggle('on', l === 'en');
+    // Bilder der gewählten Sprache sofort laden: Verzögertes Laden in vorher versteckten Blöcken klappt nicht in jedem Browser (z. B. Safari)
+    var imgs = document.querySelectorAll('.' + l + ' img');
+    for (var i = 0; i < imgs.length; i++) { imgs[i].loading = 'eager'; var s = imgs[i].getAttribute('src'); if (!imgs[i].complete || !imgs[i].naturalWidth) { imgs[i].removeAttribute('src'); imgs[i].setAttribute('src', s); } }
     try { localStorage.setItem('wk-info-lang', l); } catch (e) {}
   }
   (function(){
