@@ -2284,6 +2284,21 @@ function cleanCellars(arr) {
   if (!ids.has(DEFAULT_CELLAR_ID)) out.unshift({ id: DEFAULT_CELLAR_ID, name: 'Keller' });
   return out;
 }
+// Reifezeit (Jahre nach Jahrgang) je Rebsorte bzw. Typ → lokale Trinkfenster-Schätzung
+const MATURATION_GRAPE = {
+  'barolo':[4,30],'barbaresco':[4,25],'nebbiolo':[4,25],'brunello':[5,30],'sangiovese':[3,15],
+  'cabernet':[5,25],'bordeaux':[5,30],'merlot':[3,15],'malbec':[3,12],'carmenère':[3,12],
+  'syrah':[4,20],'shiraz':[4,20],'grenache':[3,12],'garnacha':[3,12],'tempranillo':[4,20],'rioja':[3,20],
+  'pinot noir':[3,15],'spätburgunder':[3,15],'zinfandel':[2,8],'primitivo':[2,8],'barbera':[2,8],
+  'montepulciano':[3,12],'touriga':[4,20],'portugieser':[1,5],'dornfelder':[1,6],'zweigelt':[2,8],'blaufränkisch':[3,12],
+  'riesling':[2,20],'chardonnay':[1,8],'sauvignon':[0,3],'grüner veltliner':[1,7],'chenin':[2,15],
+  'gewürztraminer':[1,8],'grauburgunder':[1,6],'pinot gris':[1,6],'weißburgunder':[1,6],'pinot blanc':[1,6],
+  'silvaner':[1,5],'müller-thurgau':[0,3],'viognier':[1,5],'sémillon':[2,15],'albariño':[1,4],
+  'vermentino':[0,3],'muskateller':[0,3],'scheurebe':[1,6],'kerner':[1,6],
+  'champagne':[1,10],'champagner':[1,10],'crémant':[1,5],'cava':[1,4],'prosecco':[0,2]
+};
+const MATURATION_TYPE = { rot:[3,12], 'weiß':[1,5], 'rosé':[0,2], sekt:[1,6], other:[2,8] };
+const SPARKLING_KEYS = ['champagne', 'champagner', 'crémant', 'cava', 'prosecco'];   // nur diese Rebsorten-Einträge gelten für Schaumwein
 // Trinkfenster plausibel machen (KI-Schätzungen sind manchmal unsinnig, z. B. Jahrgang 2025, trinken ab 2023): "ab" liegt nie vor dem Jahrgang, "bis" nie vor "ab".
 // Regel: "Trinken ab" = Jahrgang + 1; "Trinken bis" richtet sich nach Weinart und Rebsorte (Tabelle MATURATION_*, ab dem Jahrgang gerechnet).
 const drinkYearOk = (y) => y >= 1900 && y <= 2100;
@@ -2312,7 +2327,7 @@ function cleanWine(w, used) {
     region: cleanText(w.region, 120), country: cleanText(w.country, 120), grape: cleanText(w.grape, 120),
     locRegal: cleanText(w.locRegal, 60), locEbene: cleanSlot(w.locEbene), locPlatz: cleanSlot(w.locPlatz),
     placements: cleanPlacements(w, count),
-    ean: /^\d{8,14}$/.test(String(w.ean || '')) ? String(w.ean) : null,
+    ean: /^\d{8,14}$/.test(String(w.ean || '')) ? normEan(w.ean) : null,
     photo: ID_RE.test(String(w.photo || '')) ? String(w.photo) : null,
     photoCloud: !!w.photoCloud && ID_RE.test(String(w.photo || '')),
     minMax: cleanMinMax(w.minMax),
@@ -2338,7 +2353,7 @@ function cleanWishes(arr) {
     year: cleanInt(w.year, 1000, 2200), type: VALID_TYPES.includes(w.type) ? w.type : 'other',
     region: cleanText(w.region, 120), country: cleanText(w.country, 120), grape: cleanText(w.grape, 120),
     note: cleanText(w.note, 5000), done: !!w.done, minMax: cleanMinMax(w.minMax), restock: !!w.restock, qty: cleanInt(w.qty, 1, 9999), prices: cleanPrices(w.prices),
-    ean: /^\d{8,14}$/.test(String(w.ean || '')) ? String(w.ean) : null
+    ean: /^\d{8,14}$/.test(String(w.ean || '')) ? normEan(w.ean) : null
   }));
 }
 function cleanDrunk(arr) {
@@ -2349,7 +2364,7 @@ function cleanDrunk(arr) {
     year: cleanInt(d.year, 1000, 2200), type: VALID_TYPES.includes(d.type) ? d.type : 'other',
     region: cleanStr(d.region, 120), country: cleanStr(d.country, 120), grape: cleanStr(d.grape, 120),
     location: cleanStr(d.location, 200), price: parsePrice(d.price) || 0,
-    ean: /^\d{8,14}$/.test(String(d.ean || '')) ? String(d.ean) : null,
+    ean: /^\d{8,14}$/.test(String(d.ean || '')) ? normEan(d.ean) : null,
     rating: Math.min(5, Math.max(0, parseInt(d.rating) || 0)),
     companions: cleanStr(d.companions, 300), meal: cleanStr(d.meal, 200),
     tnote: cleanStr(d.tnote, 1000), tphoto: ID_RE.test(String(d.tphoto || '')) ? String(d.tphoto) : null, tcloud: !!d.tcloud && ID_RE.test(String(d.tphoto || '')),
@@ -2693,11 +2708,11 @@ function persistAll() {
 function applyData(d) {
   if (!d || typeof d !== 'object') return;
   const us0 = undoSigStart();
-  wines = cleanWines(d.wines); wishes = cleanWishes(d.wishes); drunkWines = cleanDrunk(d.drunkWines);
+  if (Array.isArray(d.wines)) wines = cleanWines(d.wines);   // unvollständiger Stand (älteres Gerät): vorhandene lokale Daten nicht löschen
+  if (Array.isArray(d.wishes)) wishes = cleanWishes(d.wishes);
+  if (Array.isArray(d.drunkWines)) drunkWines = cleanDrunk(d.drunkWines);
   if (Array.isArray(d.tastings)) tastings = cleanTastings(d.tastings);   // ältere Geräte schicken keine Weinproben mit: dann bleiben die lokalen erhalten
-  settings.cellars = cleanCellars(d.cellars);
-  settings.racks = cleanRacks(d.racks);
-  fixRackCellars();
+  if (Array.isArray(d.racks)) { settings.cellars = cleanCellars(d.cellars); settings.racks = cleanRacks(d.racks); fixRackCellars(); }
   settings.owner = cleanStr(d.owner, 60);
   mergeGone(d.gone); dropAllGone();   // Löschvermerke von allen Geräten beachten, auch wenn ein älteres Gerät den Wein noch mitschickt
   persistAll();
@@ -2753,12 +2768,16 @@ function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wi
 function setStamp(v) { dataStamp = v; safeSet(STAMP_KEY, String(v)); }
 function setSyncBase(v) { syncBase = v; try { localStorage.setItem(SYNCBASE_KEY, String(v)); } catch (e) {} }
 async function cloudCall(op, extra, code) {
-  const resp = await fetch(SCAN_PROXY_URL + '/sync', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(Object.assign({ op, code: code || settings.syncCode }, extra || {}))
-  });
-  if (!resp.ok) throw new Error('sync_http_' + resp.status);
-  return resp.json();
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = ctl ? setTimeout(() => ctl.abort(), 45000) : null;   // hängende Verbindung hält sonst den Abgleich bis zum Neustart fest
+  try {
+    const resp = await fetch(SCAN_PROXY_URL + '/sync', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ op, code: code || settings.syncCode }, extra || {})),
+      signal: ctl ? ctl.signal : undefined
+    });
+    if (!resp.ok) throw new Error('sync_http_' + resp.status);
+    return await resp.json();
+  } finally { if (to) clearTimeout(to); }
 }
 let cloudTimer = null, cloudBusy = false, cloudAgain = false;
 function cloudPushDebounced() {
@@ -3668,7 +3687,7 @@ function tasteDiscard(p) {
   c.fresh.forEach(id => photoDel(id));
   tasteCur[p] = null;
 }
-photoLoadAll();
+var photoReady = photoLoadAll();   // Sicherungen warten darauf, damit keine Fotos fehlen
 
 // ═══════════════════════════════════════
 // MIN-/MAX-BESTÄNDE (pro Wein) und Einkaufsliste
@@ -3804,23 +3823,14 @@ function updateImagePreview() {
   }
 }
 
-// Reifezeit (Jahre nach Jahrgang) je Rebsorte bzw. Typ → lokale Trinkfenster-Schätzung
-const MATURATION_GRAPE = {
-  'barolo':[4,30],'barbaresco':[4,25],'nebbiolo':[4,25],'brunello':[5,30],'sangiovese':[3,15],
-  'cabernet':[5,25],'bordeaux':[5,30],'merlot':[3,15],'malbec':[3,12],'carmenère':[3,12],
-  'syrah':[4,20],'shiraz':[4,20],'grenache':[3,12],'garnacha':[3,12],'tempranillo':[4,20],'rioja':[3,20],
-  'pinot noir':[3,15],'spätburgunder':[3,15],'zinfandel':[2,8],'primitivo':[2,8],'barbera':[2,8],
-  'montepulciano':[3,12],'touriga':[4,20],'portugieser':[1,5],'dornfelder':[1,6],'zweigelt':[2,8],'blaufränkisch':[3,12],
-  'riesling':[2,20],'chardonnay':[1,8],'sauvignon':[0,3],'grüner veltliner':[1,7],'chenin':[2,15],
-  'gewürztraminer':[1,8],'grauburgunder':[1,6],'pinot gris':[1,6],'weißburgunder':[1,6],'pinot blanc':[1,6],
-  'silvaner':[1,5],'müller-thurgau':[0,3],'viognier':[1,5],'sémillon':[2,15],'albariño':[1,4],
-  'vermentino':[0,3],'muskateller':[0,3],'scheurebe':[1,6],'kerner':[1,6],
-  'champagne':[1,10],'champagner':[1,10],'crémant':[1,5],'cava':[1,4],'prosecco':[0,2]
-};
-const MATURATION_TYPE = { rot:[3,12], 'weiß':[1,5], 'rosé':[0,2], sekt:[1,6], other:[2,8] };
 function maturationOffset(grape, type) {
   const g = (grape||'').toLowerCase();
-  for (const key in MATURATION_GRAPE) if (g.includes(key)) return MATURATION_GRAPE[key];
+  for (const key in MATURATION_GRAPE) {
+    if (!g.includes(key)) continue;
+    if (type === 'rosé') continue;   // Rosé reift nach der Weinart, nicht nach der (roten) Rebsorte
+    if (type === 'sekt' && !SPARKLING_KEYS.includes(key)) continue;
+    return MATURATION_GRAPE[key];
+  }
   return MATURATION_TYPE[type] || MATURATION_TYPE.other;
 }
 let autoDrink = { from: null, to: null };
@@ -20029,13 +20039,20 @@ const LANG_CURRENCY = { de: ['€', 'CHF'], en: ['£', 'A$', 'C$'], us: ['$'], e
 const CUR_ISO = { '€': 'EUR', '$': 'USD', '£': 'GBP', 'CHF': 'CHF', 'A$': 'AUD', 'C$': 'CAD', 'SEK': 'SEK', 'NOK': 'NOK', 'DKK': 'DKK', 'PLN': 'PLN', 'JPY': 'JPY', 'CNY': 'CNY', 'KRW': 'KRW', 'INR': 'INR', 'HUF': 'HUF', 'CZK': 'CZK', 'RON': 'RON' };
 const WHOLE_CUR = ['JPY', 'KRW', 'HUF'];   // üblicherweise ohne Nachkommastellen
 const hasAnyPrice = () => wines.some(w => w.price) || drunkWines.some(d => d.price) || wishes.some(w => w.prices && w.prices.items && w.prices.items.length);
+var priceConvBusy = false;
 async function offerPriceConversion(fromCur, toCur) {
+  if (priceConvBusy) return;
+  priceConvBusy = true;
+  try { await offerPriceConversionRun(fromCur, toCur); } finally { priceConvBusy = false; }
+}
+async function offerPriceConversionRun(fromCur, toCur) {
   if (fromCur === toCur || !CUR_ISO[fromCur] || !CUR_ISO[toCur] || !CURRENCIES[fromCur] || !CURRENCIES[toCur] || !hasAnyPrice()) return;
   if (!confirm(t('cur_convert_ask', { from: t(CURRENCIES[fromCur].key), to: t(CURRENCIES[toCur].key) }))) return;
   try {
     const resp = await fetch(SCAN_PROXY_URL + '/rates', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     if (!resp.ok) throw new Error('http ' + resp.status);
     const d = await resp.json();
+    if (settings.currency !== toCur && CUR_ISO[settings.currency]) toCur = settings.currency;   // Währung wurde während der Abfrage erneut gewechselt: gleich auf die aktuelle umrechnen
     const rates = d && d.rates;
     if (!rates || !rates[CUR_ISO[fromCur]] || !rates[CUR_ISO[toCur]]) throw new Error('rates');
     const factor = (a, b) => rates[CUR_ISO[b]] / rates[CUR_ISO[a]];
@@ -20121,7 +20138,10 @@ function initRemind() {
 }
 // ── Speiseempfehlung per KI: "Passt zu …" je Wein (Ergebnis nur auf diesem Gerät gemerkt) und "Was passt heute?" aus dem eigenen Keller ──
 var pairMem = {}, pairBusy = new Set();   // Arbeitsspeicher-Kopie der Vorschläge; Wein-IDs, bei denen gerade die KI gefragt wird
-function pairLoad() { let st = {}; try { st = JSON.parse(localStorage.getItem('wk_pairing_v1') || '{}') || {}; } catch (e) {} return Object.assign({}, st, pairMem); }
+var pairRaw = null, pairParsed = {};   // eingelesener Speicher, nur bei Änderung neu geparst
+function pairParsedNow() { let raw = '{}'; try { raw = localStorage.getItem('wk_pairing_v1') || '{}'; } catch (e) {} if (raw !== pairRaw) { pairRaw = raw; try { pairParsed = JSON.parse(raw) || {}; } catch (e) { pairParsed = {}; } } return pairParsed; }
+function pairGet(id) { const has = (o) => Object.prototype.hasOwnProperty.call(o, id); if (has(pairMem)) return pairMem[id]; const st = pairParsedNow(); return has(st) ? st[id] : undefined; }
+function pairLoad() { return Object.assign({}, pairParsedNow(), pairMem); }
 function pairSave(o) { pairMem = o; try { localStorage.setItem('wk_pairing_v1', JSON.stringify(o)); } catch (e) {} }
 function aiLangName() { const c = baseLang(); try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(c) || c; } catch (e) { return c; } }
 function aiJsonFrom(data) {   // erstes JSON-Objekt aus der Textantwort der KI
@@ -20130,7 +20150,7 @@ function aiJsonFrom(data) {   // erstes JSON-Objekt aus der Textantwort der KI
 }
 function pairHtml(w) {
   if (typeof pairBusy !== 'undefined' && pairBusy.has(w.id)) return '<span class="pair-busy">' + esc(t('pair_loading')) + '</span>';
-  const c = pairLoad()[w.id];
+  const c = pairGet(w.id);
   if (c && c.lang === baseLang() && Array.isArray(c.dishes) && c.dishes.length) {
     if (c.hide) return '<button class="pair-btn" onclick="pairShow(\'' + w.id + '\')">' + esc(t('pair_btn')) + '</button>';
     return '<div class="pair-row"><button class="pair-text" title="' + esc(t('pair_refresh')) + '" onclick="pairWine(\'' + w.id + '\', true)">🍽 ' + c.dishes.map(esc).join(' · ') + ' <span class="pair-re">↻</span></button><button class="pair-x" title="' + esc(t('pair_hide')) + '" aria-label="' + esc(t('pair_hide')) + '" onclick="pairHide(\'' + w.id + '\')">✕</button></div>';
@@ -20264,12 +20284,12 @@ function tastGo(mode) {
 function tastBack() {
   const x = tastById(tastView.id);
   if (tastView.mode === 'edit' || (tastView.mode === 'result' && x && x.status === 'done') || !x) {
-    if (x && x.status === 'plan' && !x.title && !x.wines.length && !x.theme && !x.place && x.guests.length <= 1 && !Object.keys(x.ratings).length) { tastings = tastings.filter(q => q.id !== x.id); saveTastings(); }
+    if (x && x.status === 'plan' && !x.title && !x.wines.length && !x.theme && !x.place && x.guests.length <= 1 && !Object.keys(x.ratings).length) { tastings = tastings.filter(q => q.id !== x.id); markGone('tastings', x.id); saveTastings(); }
     tastView = { mode: 'list', id: null, guest: null, pickQ: '' };
   } else tastView.mode = x && x.status === 'done' ? 'result' : 'edit';
   renderTasting();
 }
-function tastSet(key, v) { const x = tastById(tastView.id); if (!x) return; x[key] = key === 'date' ? String(v).slice(0, 10) : cleanStr(v, key === 'note' ? 1000 : 120); tastSaveSoon(); }
+function tastSet(key, v) { const x = tastById(tastView.id); if (!x) return; x[key] = key === 'date' ? (String(v).slice(0, 10) || x.date || tastToday()) : cleanStr(v, key === 'note' ? 1000 : 120); tastSaveSoon(); }
 function tastGuestAdd() {
   const x = tastById(tastView.id), inp = document.getElementById('tast-guest-in');
   const name = cleanStr(inp && inp.value, 60).trim();
@@ -20280,6 +20300,7 @@ function tastGuestAdd() {
 }
 function tastGuestDel(gid) {
   const x = tastById(tastView.id); if (!x) return;
+  if (x.guests.length <= 1) return;   // ohne Gast lassen sich keine Sterne vergeben
   x.guests = x.guests.filter(g => g.id !== gid); delete x.ratings[gid];
   if (tastView.guest === gid) tastView.guest = null;
   saveTastings(); renderTasting();
@@ -20509,6 +20530,7 @@ async function bakRun(manual) {
   if (bakRunning) return;
   bakRunning = true;
   try {
+    try { if (typeof photoReady !== 'undefined') await photoReady; } catch (e) {}
     const name = 'weinkeller-sicherung-' + bakDay() + '.json';
     await P.writeFile({ path: BAK_DIR + '/' + name, data: JSON.stringify(buildBackupObject(bakCfg().photos)), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
     bakSet({ last: Date.now() });
@@ -20927,7 +20949,8 @@ function confirmDrink() {
   const occasions = [...document.querySelectorAll('#drink-occasions .occ-chip.active')].map(c => c.getAttribute('data-occ'));
   const ref = drinkSlotRef; drinkSlotRef = null;
   const rr = ref && rackById(ref.rack);
-  const where = rr ? t('ph_regal') + ' ' + rr.name + ' · ' + t('ph_ebene') + ' ' + ref.e + ' · ' + t('loc_slot') + ' ' + ref.p : null;   // aus dem Regal getrunken: genau dieser Platz kommt in die Historie
+  const hadSlots = !ref && validPlacements(w).length > 0;   // "nicht eingelagerte Flasche" gewählt, obwohl andere Flaschen Plätze haben: kein Ort (nicht den der übrigen)
+  const where = rr ? t('ph_regal') + ' ' + rr.name + ' · ' + t('ph_ebene') + ' ' + ref.e + ' · ' + t('loc_slot') + ' ' + ref.p : (hadSlots ? '' : null);   // aus dem Regal getrunken: genau dieser Platz kommt in die Historie
   if ((w.count||1) <= 1) { wines = wines.filter(x => x.id !== drinkId); markGone('wines', drinkId); }
   else {
     w.count = (w.count||1) - 1;
@@ -21018,7 +21041,7 @@ function occLabels(occs) { return (occs||[]).map(o => t('occ_'+o)).join(', '); }
 
 function findMatchingWine(info) {
   if (!info || !info.name) return null;
-  const normalize = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[^\w\s]/g,'').trim();
+  const normalize = s => scNorm(s);   // Unicode-fest (kyrillisch, griechisch, asiatisch) und ß = ss
   const targetName = normalize(info.name);
   if (!targetName) return null;
   const targetTokens = targetName.split(/\s+/).filter(Boolean);
@@ -21028,7 +21051,7 @@ function findMatchingWine(info) {
     if (!wName) return;
     let score = 0;
     if (wName === targetName) score += 3;
-    else if (wName.includes(targetName) || targetName.includes(wName)) score += 2;
+    else if (wName.includes(targetName) || targetName.includes(wName)) score += (Math.min(wName.split(' ').length, targetTokens.length) >= 2 ? 2 : 1);   // ein einzelnes allgemeines Wort (z. B. Riesling) reicht nicht
     else {
       const wTokens = new Set(wName.split(/\s+/).filter(Boolean));
       const overlap = targetTokens.filter(t => wTokens.has(t)).length;
@@ -21067,9 +21090,7 @@ async function handleDrinkScan(e) {
       })
     });
     const data = await aiJson(resp);
-    const text = data.content?.find(b => b.type==='text')?.text || '{}';
-    let info;
-    try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; }
+    const info = aiJsonFrom(data);   // findet das JSON auch, wenn die KI Text darum schreibt
     const match = findMatchingWine(info);
     if (match) {
       drinkOne(match.id);
@@ -21362,6 +21383,8 @@ async function handleScan(e) {
 // Store-App: Plugin CapacitorBarcodeScanner (Apple-Kamera). Web: html5-qrcode (lokal, wird erst beim ersten Scan geladen).
 // ═══════════════════════════════════════
 // EAN-8 / UPC-A / EAN-13 / GTIN-14 mit Prüfziffer (GS1)
+// Einheitliche Schreibweise: UPC-A (12 Stellen) und GTIN-14 mit führender 0 sind dieselbe Nummer wie die EAN-13 mit führender 0
+function normEan(s) { s = String(s == null ? '' : s).trim(); if (!/^\d+$/.test(s)) return s; if (s.length === 12) return '0' + s; if (s.length === 14 && s[0] === '0') return s.slice(1); return s; }
 function validEan(s) {
   if (!/^\d+$/.test(s) || ![8, 12, 13, 14].includes(s.length)) return false;
   const d = s.split('').map(Number), check = d.pop();
@@ -21434,9 +21457,9 @@ async function scanBarcodeForWine() {
   showBarcodeMiss(false);
   const r = await scanCode('barcode');
   if (!r) return;
-  const ean = r.text.replace(/\s+/g, '');
+  const ean = normEan(r.text.replace(/\s+/g, ''));
   if (!validEan(ean)) { showToast(t('barcode_invalid')); return; }
-  const have = editId ? null : wines.find(w => w.ean === ean);
+  const have = editId ? null : wines.find(w => normEan(w.ean) === ean);
   if (have && confirm(t('barcode_known', { name: have.name + (have.year && !have.name.includes(String(have.year)) ? ' ' + have.year : '') }))) {
     have.count = (have.count || 1) + 1;
     save(); closeModal('add-modal'); renderKeller();
@@ -21472,8 +21495,9 @@ async function scanBarcodeForWine() {
 // ═══════════════════════════════════════
 var scEanPending = null;   // EAN, die beim Speichern eines Wunsches aus dem Händler-Check mitgegeben wird
 var scCtx = null;          // Ergebnis des letzten Checks (für die beiden Schaltflächen)
-function scNorm(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim(); }
+function scNorm(s) { return String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim(); }
 // Gleicher Wein? Jahrgänge dürfen sich nicht widersprechen; Namen: gleich oder mindestens 2 gemeinsame Wörter und ≥ 60 % der Wörter des kürzeren Namens im längeren
+const SC_GENERIC = new Set(['weingut', 'weinhaus', 'kellerei', 'weinkellerei', 'schloss', 'chateau', 'domaine', 'maison', 'tenuta', 'cantina', 'azienda', 'agricola', 'bodega', 'bodegas', 'estate', 'winery', 'vineyards', 'de', 'du', 'la', 'le', 'di', 'del', 'von', 'der', 'the']);
 function scSameWine(aName, aYear, bName, bYear) {
   const a = scNorm(aName), b = scNorm(bName);
   if (!a || !b) return false;
@@ -21482,11 +21506,14 @@ function scSameWine(aName, aYear, bName, bYear) {
   const ta = a.split(' '), tb = b.split(' ');
   const sh = ta.length <= tb.length ? ta : tb, set = new Set(ta.length <= tb.length ? tb : ta);
   const common = sh.filter(x => set.has(x)).length;
-  return common >= 2 && common / sh.length >= 0.6;
+  // Allerweltswörter (Weingut, Château, Domaine …) zählen in der Quote nicht mit: "Margaux Rouge" und "Latour Rouge" teilen nur "Rouge", sind also verschieden
+  let shSig = sh.filter(x => !SC_GENERIC.has(x)); if (!shSig.length) shSig = sh;
+  const commonSig = shSig.filter(x => set.has(x)).length;
+  return common >= 2 && commonSig / shSig.length >= 0.75;
 }
 function scFind(ean, name, year) {
-  const hit = (x) => (ean && x.ean === ean) || (name && scSameWine(name, year, x.name, x.year));
-  const viaName = (x) => !(ean && x.ean === ean);
+  const hit = (x) => (ean && normEan(x.ean) === ean) || (name && scSameWine(name, year, x.name, x.year));
+  const viaName = (x) => !(ean && normEan(x.ean) === ean);
   const cellar = wines.filter(hit), wish = wishes.filter(w => !w.done && hit(w));
   const groups = new Map();   // getrunken: ein Eintrag je Wein (Name + Jahrgang), mit der neuesten Bewertung
   drunkWines.filter(hit).forEach(d => { const k = _nn(d.name) + '|' + (d.year || ''), g = groups.get(k); if (!g || String(d.date) > String(g.date)) groups.set(k, Object.assign({ n: (g ? g.n : 0) + 1 }, d)); else g.n++; });
@@ -21496,7 +21523,7 @@ function scFind(ean, name, year) {
 async function scStart() {
   const r = await scanCode('barcode');
   if (!r) return;
-  const ean = r.text.replace(/\s+/g, '');
+  const ean = normEan(r.text.replace(/\s+/g, ''));
   if (!validEan(ean)) { showToast(t('barcode_invalid')); return; }
   let res = scFind(ean, '', null), info = null, state = '';
   if (!(res.cellar.length || res.wish.length || res.drunk.length)) {
@@ -21544,7 +21571,7 @@ function scShow(ean, info, res, state) {
   document.getElementById('sc-body').innerHTML = h;
   document.getElementById('sc-wish-btn').style.display = scCtx.hasWish ? 'none' : '';
   // Zuordnen anbieten, solange kein Eintrag diese Nummer schon trägt (sonst kennt die App die Flasche bereits)
-  const linked = [].concat(res.cellar, res.wish, res.drunk).some(x => x.ean === ean);
+  const linked = [].concat(res.cellar, res.wish, res.drunk).some(x => normEan(x.ean) === ean);
   document.getElementById('sc-assign-btn').style.display = linked ? 'none' : '';
   document.getElementById('sc-modal').classList.add('show');
 }
@@ -21584,7 +21611,7 @@ function scAssignPick(i) {
   const c = scCtx, r = scPickList[i];
   if (!c || !r) return;
   const x = r.x;
-  if (x.ean && x.ean !== c.ean && !confirm(t('sc_assign_replace'))) return;
+  if (x.ean && normEan(x.ean) !== c.ean && !confirm(t('sc_assign_replace'))) return;
   if (r.kind === 'c') { const w = wines.find(v => v.id === r.id); if (!w) return; w.ean = c.ean; save(); }
   else if (r.kind === 'w') { const w = wishes.find(v => v.id === r.id); if (!w) return; w.ean = c.ean; saveWishes(); }
   else { drunkWines.forEach(d => { if (_nn(d.name) + '|' + (d.year || '') === r.id) d.ean = c.ean; }); saveDrunk(); }
@@ -21707,6 +21734,7 @@ async function handleWishScan(e) {
 let statRatingFilter = [];   // gewählte Sterne-Stufen (leer = alle)
 let statSort = 'rating';     // 'rating' oder 'drunk'
 const _nn = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function drunkCountMap() { const m = new Map(); drunkWines.forEach(d => { const k = _nn(d.name) + '|' + (d.year || ''); m.set(k, (m.get(k) || 0) + 1); }); return m; }
 function drunkCountFor(w) {
   const n = _nn(w.name), y = w.year||null;
   return drunkWines.reduce((c,d) => c + ((_nn(d.name)===n && (d.year||null)===y) ? 1 : 0), 0);
@@ -21949,9 +21977,10 @@ function renderStats() {
     </div>`;
     // Liste aufbauen
     const cmpName = (a,b) => String(a.name||'').localeCompare(String(b.name||''), dateLocale());
+    const dcm = drunkCountMap();
     let fav = ratedAll
       .filter(w => statRatingFilter.length === 0 || statRatingFilter.includes(w.rating))
-      .map(w => ({ w, drunk: drunkCountFor(w) }));
+      .map(w => ({ w, drunk: dcm.get(_nn(w.name) + '|' + (w.year || '')) || 0 }));
     if (statSort === 'drunk') fav.sort((a,b) => b.drunk - a.drunk || b.w.rating - a.w.rating || cmpName(a.w, b.w));
     else fav.sort((a,b) => b.w.rating - a.w.rating || b.drunk - a.drunk || cmpName(a.w, b.w));
     if (statRatingFilter.length === 0) fav = fav.slice(0, 10); // ohne Filter: Top 10
