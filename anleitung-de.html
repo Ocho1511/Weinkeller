@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10-->
 <p class="back"><span class="toapp"><a href="index.html">← Zum Keller</a> &nbsp;·&nbsp; </span><a href="support.html">← Zurück zum Support</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html" selected>Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -119,6 +119,7 @@
 </ul>
 <p>Mit <em>Auf die Wunschliste</em> oder <em>Kaufen &amp; einlagern</em> übernimmst du die Flasche direkt. Das Formular ist schon vorausgefüllt; bei einem Wein, den du schon hast, mit Rebsorte und Region, der Jahrgang bleibt für dich frei. Die Barcode-Nummer wird mit dem Wein gespeichert, damit die App ihn beim nächsten Mal sofort erkennt.</p>
 <p>Gut zu wissen: Der Barcode nennt keinen Jahrgang. Kennt die App die Nummer nicht von dir, fragt sie die Barcode-Datenbank nach dem Namen und vergleicht ihn mit deinen Weinen (dann über alle Jahrgänge, die App weist darauf hin). Das kostet kein KI-Guthaben und braucht Internet; ohne Verbindung prüft die App nur, was auf dem Gerät steht. Nicht jeder Wein steht in der Datenbank. Dann meldet die App „Barcode unbekannt“, und du kannst ihn trotzdem merken oder einlagern.</p>
+<p><strong>Barcode unbekannt?</strong> Tippe auf <em>Einem vorhandenen Wein zuordnen</em>, wähle den Wein aus deinem Keller, deiner Wunschliste oder deiner Historie, und der Barcode wird bei diesem Wein gespeichert. Beim nächsten Scan erkennt die App die Flasche sofort. Hat der Wein schon einen anderen Barcode, fragt die App, ob sie ihn ersetzen soll.</p>
 <h3>Weinproben</h3>
 <p>Mit <em>🥂 Weinproben</em> im Keller (neben <em>Was passt heute?</em>) planst und veranstaltest du einen Probierabend:</p>
 <ul>
@@ -242,6 +243,9 @@
 </tbody></table>
 <div class="tip"><strong>Mach regelmäßig ein JSON Backup.</strong> Der JSON-Import ersetzt den Keller durch die Sicherung (die App fragt vorher nach). Auf einem neuen Gerät stellst du so alles wieder her. Alternativ nutzt du den Cloud-Sync (<a href="#sync">Abschnitt 12</a>).</div>
 <p>In der iPhone-App kann die Sicherung automatisch laufen: <em>Setup › Datensicherung</em> (<a href="#setup">Abschnitt 11</a>).</p>
+<h3>Rückgängig</h3>
+<p>Aus Versehen einen Wein entfernt, eine Flasche getrunken, einen Wunsch oder eine Weinprobe gelöscht oder eine Flasche umgelagert? Direkt danach erscheint unten etwa 8 Sekunden lang eine Leiste mit <em>Rückgängig</em>. Danach bleibt unten links der runde Knopf <strong>↶</strong>: Er nimmt den letzten Schritt zurück, und jeder weitere Tipp geht einen Schritt weiter zurück.</p>
+<p>Die App merkt sich bis zu 12 Schritte der letzten 10 Minuten: Wein entfernt, Flasche getrunken, Flaschenzahl geändert, Flasche umgelagert, Wunsch entfernt, Weinprobe gelöscht und Änderungen an mehreren Weinen. Schließt du die App, ist diese Liste leer; das Leeren eines Regals lässt sich so nicht zurücknehmen. Für alles Größere gibt es die Sicherung.</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Setup (Einstellungen)</h2>
@@ -281,6 +285,8 @@
 <p>Siehe <a href="#racks">Abschnitt 6</a>. Die Überschrift zeigt die Zahl der Regale.</p>
 <h3>Datenschutz, Support, Version</h3>
 <p>Die Verweise führen zur Datenschutzerklärung und zu dieser Support-Seite. Ganz unten steht die <strong>Version</strong> der App – bitte nenne sie bei Fragen.</p>
+<h3>App bewerten (nur iPhone-App)</h3>
+<p>Unter <em>Support &amp; Hilfe</em> öffnet <em>App bewerten</em> die Bewertungsseite im App Store, damit du der App Sterne und ein paar Worte geben kannst. Das ist freiwillig. Nach einem gut bewerteten Wein kann iOS zusätzlich von sich aus um eine Bewertung bitten; ob und wann der Dialog erscheint, entscheidet Apple.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Zwei Geräte synchronisieren</h2>

@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10-->
 <p class="back"><span class="toapp"><a href="index.html">← Do sklepa</a> &nbsp;·&nbsp; </span><a href="support.html">← Zpět na podporu</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html" selected>Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -119,6 +119,7 @@
 </ul>
 <p>Tlačítkem <em>Na seznam přání</em> nebo <em>Koupit &amp; uložit</em> lahev rovnou převezmete. Formulář je již vyplněný; u vína, které už máte, s odrůdou a oblastí, a ročník necháváme na vás. Číslo čárového kódu se uloží spolu s vínem, aby ho aplikace příště hned poznala.</p>
 <p>Dobré vědět: čárový kód ročník neuvádí. Pokud aplikace číslo od vás nezná, zeptá se databáze čárových kódů na název a porovná ho s vašimi víny (pak napříč všemi ročníky, což vám aplikace oznámí). Nestojí to žádný kredit AI a vyžaduje to internet; bez připojení aplikace zkontroluje jen to, co je uloženo v zařízení. Ne každé víno je v databázi. Pak aplikace ohlásí „K tomuto čárovému kódu není známo žádné víno“ a vy si ho můžete přesto poznamenat nebo uložit.</p>
+<p><strong>Neznámý čárový kód?</strong> Klepněte na <em>Přiřadit k existujícímu vínu</em>, vyberte víno ze svého sklípku, ze seznamu přání nebo z historie a čárový kód se uloží u tohoto vína. Při příštím skenování aplikace láhev hned pozná. Pokud má víno už jiný čárový kód, aplikace se zeptá, zda ho má nahradit.</p>
 <h3>Degustace</h3>
 <p>Pomocí <em>🥂 Degustace</em> ve sklepě (vedle <em>Co se hodí dnes?</em>) naplánujete a uspořádáte degustační večer:</p>
 <ul>
@@ -242,6 +243,9 @@
 </tbody></table>
 <div class="tip"><strong>Zálohu JSON dělejte pravidelně.</strong> Import JSON nahradí sklep zálohou (aplikace se předtím zeptá). Na novém zařízení tím obnovíte vše. Případně použijte synchronizaci přes cloud (<a href="#sync">kapitola 12</a>).</div>
 <p>V aplikaci pro iPhone může záloha probíhat automaticky: <em>Nastavení › Zálohování dat</em> (<a href="#setup">kapitola 11</a>).</p>
+<h3>Zpět</h3>
+<p>Omylem odebrané víno, vypitá láhev, smazané přání nebo degustace, přesunutá láhev? Hned potom se dole asi na 8 sekund objeví lišta s tlačítkem <em>Zpět</em>. Poté dole vlevo zůstane kulaté tlačítko <strong>↶</strong>: vrátí poslední krok a každé další klepnutí jde o krok dál zpět.</p>
+<p>Aplikace si pamatuje až 12 kroků z posledních 10 minut: odebrání vína, vypití láhve, změnu počtu lahví, přesunutí láhve, odebrání přání, smazání degustace a změny u více vín. Pokud aplikaci zavřete, je tento seznam prázdný; vyprázdnění regálu se takto vrátit nedá. Pro vše větší existuje záloha.</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Nastavení</h2>
@@ -281,6 +285,8 @@
 <p>Viz <a href="#racks">kapitola 6</a>. Nadpis zobrazuje počet regálů.</p>
 <h3>Soukromí, podpora, verze</h3>
 <p>Odkazy vedou na zásady ochrany osobních údajů a na tuto stránku podpory. Úplně dole najdete <strong>verzi</strong> aplikace – uveďte ji, když nás budete kontaktovat.</p>
+<h3>Ohodnotit aplikaci (pouze aplikace pro iPhone)</h3>
+<p>V části <em>Podpora a nápověda</em> otevře <em>Ohodnotit aplikaci</em> stránku s recenzemi v App Store, abyste mohli aplikaci dát hvězdičky a pár slov. Je to zcela dobrovolné. Po dobře ohodnoceném víně může o recenzi požádat i samotný iOS; zda a kdy se toto okno objeví, rozhoduje Apple.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Synchronizace dvou zařízení</h2>

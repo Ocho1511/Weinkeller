@@ -1426,7 +1426,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-21</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-22</span></div>
       </div>
     </details>
   </div>
@@ -2168,6 +2168,7 @@ const cleanStr = (v, max) => (v == null ? '' : String(v)).slice(0, max || 500);
 const cleanText = (v, max) => cleanStr(v, max).trim() || null;
 function cleanId(v, used) {
   let id = String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') id = '';   // würden Eigenschaften von Object verändern
   if (!id || (used && used.has(id))) id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   if (used) used.add(id);
   return id;
@@ -2251,7 +2252,7 @@ function cleanSlot(v) {
 // Derselbe Wein darf an mehreren Orten liegen: `placements` hat einen Eintrag je eingelagerter Flasche {rack: Regal-ID, e: Ebene, p: Platz};
 // die Felder locRegal/locEbene/locPlatz spiegeln die erste Flasche (ältere App-Versionen und Exporte lesen nur diese).
 const DEFAULT_CELLAR_ID = 'c1';
-const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+const ID_RE = /^(?!(?:__proto__|constructor|prototype)$)[A-Za-z0-9_-]{1,40}$/;
 // Regal-ID aus dem Namen abgeleitet: alle Geräte (auch ältere Versionen ohne ID) kommen ohne Absprache auf dieselbe ID
 function rackIdFor(name) {
   let h = 5381; const s = String(name || '');
@@ -2372,7 +2373,7 @@ function cleanTastings(arr) {
     if (x.ratings && typeof x.ratings === 'object' && !Array.isArray(x.ratings)) Object.keys(x.ratings).forEach(gid => {
       if (!gIds.has(gid)) return;
       const rr = x.ratings[gid]; if (!rr || typeof rr !== 'object') return;
-      Object.keys(rr).forEach(wid => { if (!wIds.has(wid)) return; const v = rr[wid], sv = cleanInt(v && v.s, 1, 5) || 0, nv = cleanStr(v && v.n, 300); if (!sv && !nv) return; (ratings[gid] = ratings[gid] || {})[wid] = { s: sv, n: nv }; });
+      Object.keys(rr).forEach(wid => { if (!wIds.has(wid)) return; const v = rr[wid], sv = cleanInt(v && v.s, 1, 5) || 0, nv = cleanStr(v && v.n, 300); if (!sv && !nv) return; (ratings[gid] = Object.prototype.hasOwnProperty.call(ratings, gid) ? ratings[gid] : {})[wid] = { s: sv, n: nv }; });
     });
     const d = String(x.date || '').slice(0, 10), o = x.online && typeof x.online === 'object' ? x.online : null;
     return {
@@ -2747,7 +2748,7 @@ function mergeGone(remote) {
   Object.keys(c).forEach(kind => { const m = goneMap(kind); Object.keys(c[kind]).forEach(id => { if (c[kind][id] > lim && !(m[id] >= c[kind][id])) m[id] = c[kind][id]; }); });
   saveSettings();
 }
-function dropGone(kind, list) { const m = (settings.gone || {})[kind]; return m ? list.filter(x => !m[x.id]) : list; }
+function dropGone(kind, list) { const m = (settings.gone || {})[kind]; return m ? list.filter(x => !(Object.prototype.hasOwnProperty.call(m, x.id) && m[x.id])) : list; }
 function dropAllGone() { wines = dropGone('wines', wines); wishes = dropGone('wishes', wishes); tastings = dropGone('tastings', tastings); drunkWines = dropGone('drunk', drunkWines); }
 function setStamp(v) { dataStamp = v; safeSet(STAMP_KEY, String(v)); }
 function setSyncBase(v) { syncBase = v; try { localStorage.setItem(SYNCBASE_KEY, String(v)); } catch (e) {} }
@@ -2814,8 +2815,9 @@ async function syncCycle() {
     setStamp(Math.max(Date.now(), cloudAt + 1, dataStamp + 1)); rerenderActive();
   }
   if (!exists || localChanged || cloudChanged) {
-    const pr = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1 });
-    if (pr && pr.stored) setSyncBase(dataStamp);
+    const sentA = dataStamp;   // Stempel zum Zeitpunkt des Sendens: Änderungen während des Hochladens bleiben "ungesichert"
+    const pr = await cloudCall('push', { data: collectData(), updatedAt: sentA, guard: 1 });
+    if (pr && pr.stored) setSyncBase(sentA);
     else if (pr && pr.shrink) await cloudShrinkAsk(pr);
     else if (pr && pr.newer && pr.data) {          // zwischenzeitlich hat ein weiteres Gerät hochgeladen: zusammenführen, erneut abgleichen
       mergeData(pr.data); setStamp(Math.max(Date.now(), (pr.updatedAt || 0) + 1, dataStamp + 1)); rerenderActive();
@@ -2845,8 +2847,9 @@ async function createSyncCode() {
   settings.storage = 'cloud'; settings.syncCode = code; saveSettings();
   if (!dataStamp) setStamp(Date.now());
   try {
-    await cloudCall('push', { data: collectData(), updatedAt: dataStamp });
-    setSyncBase(dataStamp);
+    const sentB = dataStamp;   // Stempel zum Zeitpunkt des Sendens: Änderungen während des Hochladens bleiben "ungesichert"
+    await cloudCall('push', { data: collectData(), updatedAt: sentB });
+    setSyncBase(sentB);
     kcSave(code);
     showToast(t('sync_code_created'));
   } catch(e) { showToast(t('sync_fail')); }
@@ -2962,8 +2965,9 @@ async function cloudShrinkAsk(pr) {
     const r = await cloudCall('pull');
     if (r && r.exists) { applyData(r.data); setStamp(r.updatedAt || Date.now()); setSyncBase(r.updatedAt || 0); rerenderActive(); showToast(t('sync_connected')); }
   } else if (confirm(t('sync_shrink_overwrite', p))) {
-    const p2 = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1, force: 1 });
-    if (p2 && p2.stored) setSyncBase(dataStamp);
+    const sentC = dataStamp;   // Stempel zum Zeitpunkt des Sendens: Änderungen während des Hochladens bleiben "ungesichert"
+    const p2 = await cloudCall('push', { data: collectData(), updatedAt: sentC, guard: 1, force: 1 });
+    if (p2 && p2.stored) setSyncBase(sentC);
   }
 }
 
@@ -2991,8 +2995,9 @@ async function cloudVersionRestore(id) {
       applyData(d);
       setStamp(Date.now());
       rerenderActive();
-      const pr = await cloudCall('push', { data: collectData(), updatedAt: dataStamp, guard: 1, force: 1 });
-      if (pr && pr.stored) setSyncBase(dataStamp);
+      const sentD = dataStamp;   // Stempel zum Zeitpunkt des Sendens: Änderungen während des Hochladens bleiben "ungesichert"
+      const pr = await cloudCall('push', { data: collectData(), updatedAt: sentD, guard: 1, force: 1 });
+      if (pr && pr.stored) setSyncBase(sentD);
       showToast(t('ver_restored'));
     } finally { cloudBusy = false; }
     cloudVersionsOpen();
@@ -20500,6 +20505,7 @@ async function bakPrune() {
 async function bakRun(manual) {
   const P = bakFs();
   if (!P) { if (manual) exportJSON(); return; }   // im Browser: Datei speichern bzw. teilen
+  if (!manual && !(wines.length || wishes.length || drunkWines.length || tastings.length)) return;   // leere Sammlung nie automatisch sichern: sie würde nach einigen Tagen die guten Sicherungen verdrängen
   if (bakRunning) return;
   bakRunning = true;
   try {
@@ -21304,6 +21310,7 @@ function saveWine() {
 async function handleScan(e) {
   const file = e.target.files[0];
   if (!file) return;
+  const tok = formToken;   // späte Antwort nach Schließen/Neuöffnen des Formulars nicht in ein anderes Formular schreiben
   const loading = document.getElementById('scan-loading');
   loading.style.display = 'block';
   showBarcodeMiss(false);
@@ -21325,6 +21332,7 @@ async function handleScan(e) {
       })
     });
     const data = await aiJson(resp);
+    if (tok !== formToken) return;
     const text = data.content?.find(b => b.type==='text')?.text || '{}';
     let info;
     try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; } if (!scanKindOk(info)) return;
@@ -23744,8 +23752,8 @@ function importBackupData(data) {
       if (nwish) { nwish.forEach(w => { delete goneMap('wishes')[w.id]; }); saveSettings(); }
       if (nw) { wines = nw; save(); restorePhotos(data.photos, nw).then(() => { try { rerenderActive(); } catch (e) {} }); }
       if (nwish) { wishes = nwish; saveWishes(); }
-      if (Array.isArray(data.tastings)) { tastings = cleanTastings(data.tastings); saveTastings(); }
-      if (nd) { drunkWines = nd; saveDrunk(); restorePhotos(data.photos, nd).then(() => { try { rerenderActive(); } catch (e) {} }); }
+      if (Array.isArray(data.tastings)) { tastings = cleanTastings(data.tastings); tastings.forEach(x => { delete goneMap('tastings')[x.id]; }); saveSettings(); saveTastings(); }
+      if (nd) { nd.forEach(x => { delete goneMap('drunk')[x.id]; }); saveSettings(); drunkWines = nd; saveDrunk(); restorePhotos(data.photos, nd).then(() => { try { rerenderActive(); } catch (e) {} }); }
       if (Array.isArray(data.racks)) { settings.cellars = cleanCellars(data.cellars); settings.racks = cleanRacks(data.racks); fixRackCellars(); saveSettings(); }
       if (typeof data.owner === 'string') { settings.owner = cleanStr(data.owner, 60); saveSettings(); }
       renderKeller();

@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10-->
 <p class="back"><span class="toapp"><a href="index.html">← U podrum</a> &nbsp;·&nbsp; </span><a href="support.html">← Natrag na podršku</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html" selected>Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -119,6 +119,7 @@
 </ul>
 <p>Gumbom <em>Na listu želja</em> ili <em>Kupi &amp; pohrani</em> bocu odmah preuzimaš. Obrazac je već ispunjen; za vino koje već imaš, sa sortom i regijom, a godinu berbe upisuješ ti. Broj barkoda sprema se uz vino pa ga aplikacija sljedeći put odmah prepozna.</p>
 <p>Dobro je znati: barkod ne otkriva godinu berbe. Ako aplikacija ne poznaje broj od tebe, pita bazu barkodova za naziv i uspoređuje ga s tvojim vinima (tada preko svih berbi, a aplikacija te na to upozori). To ne troši UI kredit i treba internet; bez veze aplikacija provjerava samo ono što je na uređaju. Nije svako vino u bazi. Tada aplikacija javlja da barkod nije poznat („Za ovaj barkod nije poznato nijedno vino”), a ti ga ipak možeš zabilježiti ili dodati.</p>
+<p><strong>Barkod nepoznat?</strong> Dodirni <em>Dodijeli postojećem vinu</em>, odaberi vino iz svojeg podruma, liste želja ili povijesti i barkod se sprema uz to vino. Kad ga sljedeći put skeniraš, aplikacija odmah prepoznaje bocu. Ako vino već ima drugi barkod, aplikacija te pita želiš li ga zamijeniti.</p>
 <h3>Degustacije vina</h3>
 <p>Pomoću <em>🥂 Degustacije</em> u podrumu (pored <em>Što paše danas?</em>) planiraš i vodiš večer degustacije:</p>
 <ul>
@@ -242,6 +243,9 @@
 </tbody></table>
 <div class="tip"><strong>Redovito napravi JSON sigurnosnu kopiju.</strong> JSON uvoz zamjenjuje podrum sigurnosnom kopijom (aplikacija prethodno pita). Na novom uređaju time se vraća sve. Alternativno koristi sinkronizaciju u oblaku (<a href="#sync">odjeljak 12</a>).</div>
 <p>U iPhone aplikaciji sigurnosna kopija može se izrađivati automatski: <em>Postavke › Sigurnosna kopija podataka</em> (<a href="#setup">odjeljak 11</a>).</p>
+<h3>Poništi</h3>
+<p>Greškom si uklonio vino, popio bocu, izbrisao želju ili kušanje ili premjestio bocu? Odmah nakon toga dolje se oko 8 sekundi prikazuje traka s <em>Poništi</em>. Poslije toga dolje lijevo ostaje okrugli gumb <strong>↶</strong>: on vraća zadnji korak, a svaki sljedeći dodir vraća još jedan korak unatrag.</p>
+<p>Aplikacija pamti do 12 koraka iz zadnjih 10 minuta: uklonjeno vino, popijenu bocu, promijenjen broj boca, premještenu bocu, uklonjenu želju, izbrisano kušanje i promjene na više vina. Ako zatvoriš aplikaciju, ovaj je popis prazan; pražnjenje police ovako se ne može poništiti. Za sve veće promjene postoji sigurnosna kopija.</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Postavke</h2>
@@ -281,6 +285,8 @@
 <p>Vidi <a href="#racks">odjeljak 6</a>. Naslov prikazuje broj polica.</p>
 <h3>Privatnost, podrška, verzija</h3>
 <p>Poveznice vode na pravila privatnosti i na ovu stranicu podrške. Posve na dnu nalazi se <strong>verzija</strong> aplikacije – navedi je kad nas kontaktiraš.</p>
+<h3>Ocijeni aplikaciju (samo aplikacija za iPhone)</h3>
+<p>Pod <em>Podrška i pomoć</em> gumb <em>Ocijeni aplikaciju</em> otvara stranicu za recenzije u App Storeu da aplikaciji možeš dati zvjezdice i nekoliko riječi. To je potpuno neobavezno. Nakon dobro ocijenjenog vina iOS može i sam zatražiti recenziju; hoće li se i kada taj dijalog pojaviti, odlučuje Apple.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Sinkronizacija dvaju uređaja</h2>

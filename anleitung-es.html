@@ -15,7 +15,7 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10-->
 <p class="back"><span class="toapp"><a href="index.html">← A la bodega</a> &nbsp;·&nbsp; </span><a href="support.html">← Volver al soporte</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html" selected>Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
@@ -119,6 +119,7 @@
 </ul>
 <p>Con <em>A la lista de deseos</em> o <em>Comprar y guardar</em> te quedas con la botella directamente. El formulario ya viene rellenado; en un vino que ya tienes, con uva y región, y el año de la cosecha lo introduces tú. El número del código de barras se guarda con el vino para que la app lo reconozca enseguida la próxima vez.</p>
 <p>Conviene saber: un código de barras no indica la añada. Si la app no conoce el número por ti, consulta el nombre en la base de datos de códigos de barras y lo compara con tus vinos (entonces entre todas las añadas, y la app te lo indica). Esto no gasta crédito de IA y necesita internet; sin conexión, la app solo comprueba lo que hay en el dispositivo. No todos los vinos están en la base de datos. Entonces la app avisa de que no se conoce ningún vino para este código de barras, y aun así puedes anotarlo o añadirlo.</p>
+<p><strong>¿Código de barras desconocido?</strong> Toca <em>Asignar a un vino existente</em>, elige el vino de tu bodega, de tu lista de deseos o de tu historial, y el código de barras se guarda con ese vino. La próxima vez que lo escanees, la app reconocerá la botella enseguida. Si el vino ya tiene otro código de barras, la app te pregunta si quieres sustituirlo.</p>
 <h3>Catas de vino</h3>
 <p>Con <em>🥂 Catas</em> en la bodega (junto a <em>¿Qué va bien hoy?</em>) planificas y organizas una velada de cata:</p>
 <ul>
@@ -242,6 +243,9 @@
 </tbody></table>
 <div class="tip"><strong>Haz una copia JSON con regularidad.</strong> La importación de JSON sustituye la bodega por la copia (la app pregunta antes). En un dispositivo nuevo, esto lo restaura todo. Como alternativa, usa la sincronización en la nube (<a href="#sync">apartado 12</a>).</div>
 <p>En la app para iPhone la copia puede hacerse automáticamente: <em>Ajustes › Copia de seguridad de datos</em> (<a href="#setup">sección 11</a>).</p>
+<h3>Deshacer</h3>
+<p>¿Has eliminado un vino por error, te has bebido una botella, has borrado un deseo o una cata, o has cambiado una botella de sitio? Justo después aparece abajo, durante unos 8 segundos, una barra con <em>Deshacer</em>. Después queda abajo a la izquierda el botón redondo <strong>↶</strong>: deshace el último paso, y cada toque adicional retrocede un paso más.</p>
+<p>La app recuerda hasta 12 pasos de los últimos 10 minutos: vino eliminado, botella bebida, número de botellas modificado, botella movida, deseo eliminado, cata borrada y cambios en varios vinos. Si cierras la app, esta lista queda vacía; vaciar un estante no se puede deshacer de este modo. Para cualquier cosa más grande existe la copia de seguridad.</p>
 
 <!-- ───────────────── 11 ───────────────── -->
 <h2 id="setup">11. Ajustes</h2>
@@ -281,6 +285,8 @@
 <p>Consulta el <a href="#racks">apartado 6</a>. El encabezado muestra el número de estantes.</p>
 <h3>Privacidad, soporte, versión</h3>
 <p>Los enlaces llevan a la política de privacidad y a esta página de soporte. Al final del todo encontrarás la <strong>versión</strong> de la app; indícala cuando te pongas en contacto con nosotros.</p>
+<h3>Valorar la app (solo en la app para iPhone)</h3>
+<p>En <em>Soporte y ayuda</em>, <em>Valorar la app</em> abre la página de reseñas del App Store para que puedas dar estrellas a la app y escribir unas palabras. Es totalmente opcional. Tras un vino bien valorado, iOS también puede pedir una reseña por sí mismo; si ese cuadro de diálogo aparece y cuándo lo hace, lo decide Apple.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="sync">12. Sincronizar dos dispositivos</h2>
