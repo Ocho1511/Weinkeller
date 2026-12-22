@@ -3689,6 +3689,33 @@ function tasteDiscard(p) {
 }
 var photoReady = photoLoadAll();   // Sicherungen warten darauf, damit keine Fotos fehlen
 
+// Barrierefreiheit: Die sichtbaren Beschriftungen (<label>) stehen im HTML ohne for=. Hier bekommt jedes Eingabefeld daraus einen Namen für VoiceOver
+// (aria-label); bei mehreren Feldern unter einer Beschriftung zusätzlich der Platzhalter. Läuft nach Sprachwechsel und nach jedem Neuaufbau der Seite.
+var a11yTimer = null;
+function a11yLabelFields() {
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    const ty = (el.getAttribute('type') || '').toLowerCase();
+    if (['hidden', 'file', 'button', 'submit', 'reset', 'image'].includes(ty)) return;
+    if (el.hasAttribute('aria-labelledby')) return;
+    if (el.hasAttribute('aria-label') && !el.hasAttribute('data-a11y')) return;   // von Hand gesetzt
+    if (el.labels && el.labels.length) { if (el.hasAttribute('data-a11y')) { el.removeAttribute('aria-label'); el.removeAttribute('data-a11y'); } return; }
+    const ph = (el.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim();
+    let txt = '';
+    if (ty !== 'checkbox' && ty !== 'radio') {
+      const g = el.closest('.form-group'), lab = g && g.querySelector('label');
+      if (lab && !lab.contains(el)) {
+        txt = lab.textContent.replace(/\s+/g, ' ').trim();
+        const n = g.querySelectorAll('input:not([type=hidden]):not([type=file]), select, textarea').length;
+        if (n > 1 && ph && ph !== txt) txt += ': ' + ph;
+      }
+    }
+    if (!txt) txt = ph || (el.getAttribute('title') || '').trim();
+    if (txt) { if (el.getAttribute('aria-label') !== txt) el.setAttribute('aria-label', txt); el.setAttribute('data-a11y', '1'); }
+  });
+}
+function a11yLater() { clearTimeout(a11yTimer); a11yTimer = setTimeout(() => { try { a11yLabelFields(); } catch (e) {} }, 400); }
+try { a11yLabelFields(); new MutationObserver(a11yLater).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+
 // ═══════════════════════════════════════
 // MIN-/MAX-BESTÄNDE (pro Wein) und Einkaufsliste
 // Bestand = alle Flaschen des Weins, egal in welchem Keller/Regal sie liegen oder ob sie noch nicht eingelagert sind.
@@ -21655,6 +21682,7 @@ async function handleLocationScan(e) {
   const file = e.target.files[0];
   if (!file) return;
   showToast(t('toast_locreading'));
+  const tok = formToken;   // späte Antwort nach Schließen/Neuöffnen des Formulars verwerfen
   try {
     const base64 = await imageToBase64(file);
     const resp = await aiFetch(SCAN_PROXY_URL, {
@@ -21671,6 +21699,7 @@ async function handleLocationScan(e) {
       })
     });
     const data = await aiJson(resp);
+    if (tok !== formToken) return;
     const text = (data.content?.find(b => b.type==='text')?.text || '{}');
     let info;
     try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; }
@@ -21694,6 +21723,7 @@ async function handleWishScan(e) {
   if (!file) return;
   const loading = document.getElementById('wish-scan-loading');
   loading.style.display = 'block';
+  const wtok = wishToken;   // späte Antwort nach Schließen/Neuöffnen des Wunsch-Fensters verwerfen
   try {
     const base64 = await imageToBase64(file);
     const resp = await aiFetch(SCAN_PROXY_URL, {
@@ -21710,6 +21740,7 @@ async function handleWishScan(e) {
       })
     });
     const data = await aiJson(resp);
+    if (wtok !== wishToken || !document.getElementById('wish-modal').classList.contains('show')) return;
     const text = data.content?.find(b => b.type==='text')?.text || '{}';
     let info;
     try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; } if (!scanKindOk(info)) return;
@@ -23366,7 +23397,9 @@ function renderTrinkreife() {
 // ═══════════════════════════════════════
 // WISHLIST
 // ═══════════════════════════════════════
+var wishToken = 0;   // zählt jede Sitzung des Wunsch-Fensters (öffnen, speichern)
 function openWishModal() {
+  wishToken++;
   scEanPending = null;
   ['w-name','w-year','w-region','w-country','w-grape','w-note'].forEach(id => document.getElementById(id).value='');
   document.getElementById('w-type').value = 'rot';
@@ -23388,6 +23421,7 @@ function saveWish() {
     ean: scEanPending, done: false
   });
   scEanPending = null;
+  wishToken++;
   saveWishes();
   closeModal('wish-modal');
   renderWishlist();
@@ -23522,8 +23556,10 @@ function exportRows() {
   return wines.map(w => [w.name,w.year||'',w.type,w.region||'',w.country||'',w.grape||'',w.locRegal||'',w.locEbene||'',w.locPlatz||'',w.count||1,w.rating||'',w.price||'',w.drinkFrom||'',w.drinkTo||'',w.note||'']);
 }
 
+// Zellen, die mit = + - @ (oder Tab/Zeilenumbruch) beginnen, führt Excel beim Öffnen als Formel aus: ein Apostroph davor macht sie zu Text (beim Import wieder entfernt)
+function csvCell(v) { let s = String(v == null ? '' : v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 async function exportCSV() {
-  const rows = exportRows().map(row => row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  const rows = exportRows().map(row => row.map(csvCell).join(','));
   try {
     await saveFile('weinkeller.csv', new Blob(['\uFEFF' + [EXPORT_HEADERS.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' }));
     showToast(t('toast_csv'));
@@ -23824,6 +23860,7 @@ function parseCSVText(text) {
     }
   }
   if (field.length || row.length) { row.push(field); rows.push(row); }
+  rows.forEach(rw => rw.forEach((v, i) => { if (/^'[=+\-@\t\r]/.test(v)) rw[i] = v.slice(1); }));   // Schutz-Apostroph aus dem Export wieder entfernen
   return rows.filter(r => r.some(v => v.trim() !== ''));
 }
 
