@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Weinkeller">
@@ -188,6 +188,8 @@ body {
 }
 .search-input::placeholder { color: var(--text-dim); }
 input::placeholder, textarea::placeholder { color: #9a8893; opacity: 1; }
+/* Zoomen ist erlaubt (Barrierefreiheit). iOS zoomt aber beim Antippen eines Feldes mit weniger als 16 px Schrift von selbst hinein: darum auf Touch-Geräten mindestens 16 px in Eingabefeldern */
+@media (pointer: coarse) { input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea { font-size: 16px !important; } }
 .filter-scroll {
   padding: 0 16px 16px;
   display: flex;
