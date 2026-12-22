@@ -477,6 +477,10 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .form-row { display: flex; gap: 10px; }
 .form-row .form-group { flex: 1; }
 .form-group select option { background: #1e1620; }
+/* Lagerplatz-Zeile: drei Felder und zwei Knoepfe teilen sich die Breite -> schmaler Innenabstand, damit Hinweistexte und Eingaben nicht abgeschnitten werden */
+#f-loc-regal, #f-loc-ebene, #f-loc-platz { padding-left: 8px; padding-right: 8px; text-overflow: ellipsis; }
+#f-loc-platz { flex: 1.25; }
+#f-loc-regal::placeholder, #f-loc-ebene::placeholder, #f-loc-platz::placeholder { font-size: 13px; }
 .star-select { display: flex; gap: 6px; margin-top: 2px; }
 .star-btn {
   font-size: 22px;
@@ -9286,7 +9290,7 @@ it: {
   l_location: "Posizione (scaffale · ripiano · posto da sinistra)",
   ph_regal: "Scaffale",
   ph_ebene: "Ripiano",
-  ph_platz: "Posto da sx",
+  ph_platz: "Posto (sx)",
   l_from: "Bevi da",
   l_to: "Bevi fino",
   l_price: "Prezzo",
@@ -10568,7 +10572,7 @@ pl: {
   l_location: "Miejsce przechowywania (regał · poziom · miejsce od lewej)",
   ph_regal: "Regał",
   ph_ebene: "Poziom",
-  ph_platz: "Miejsce od l.",
+  ph_platz: "Miejsce (l.)",
   l_from: "Pić od",
   l_to: "Pić do",
   l_price: "Cena",
@@ -14412,7 +14416,7 @@ pt: {
   l_country: "País",
   l_grape: "Casta",
   l_location: "Local de armazenamento (prateleira · nível · lugar a partir da esquerda)",
-  ph_regal: "Prateleira",
+  ph_regal: "Estante",
   ph_ebene: "Nível",
   ph_platz: "Lugar esq.",
   l_from: "Beber a partir de",
@@ -16337,7 +16341,7 @@ el: {
   l_location: "Αποθήκευση (ράφι · επίπεδο · θέση από αριστερά)",
   ph_regal: "Ράφι",
   ph_ebene: "Επίπεδο",
-  ph_platz: "Θέση από αρ.",
+  ph_platz: "Θέση (αρ.)",
   l_from: "Πιείτε από",
   l_to: "Πιείτε έως",
   l_price: "Τιμή",
@@ -18260,7 +18264,7 @@ ko: {
   l_location: "보관 위치 (랙 · 단 · 왼쪽부터 칸)",
   ph_regal: "랙",
   ph_ebene: "단",
-  ph_platz: "칸(왼쪽부터)",
+  ph_platz: "칸(왼쪽)",
   l_from: "마시기 시작",
   l_to: "마시기 종료",
   l_price: "가격",
