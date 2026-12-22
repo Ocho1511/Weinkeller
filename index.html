@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Weinkeller">
@@ -21400,6 +21400,9 @@ function closeModal(id) { if (id === 'drink-modal') tasteDiscard('drink'); if (i
   const AREA = 64;   // px ab Oberkante des Fensters: Griff + Überschrift
   let g = null;
   document.addEventListener('touchstart', (ev) => {
+    if (g && ev.touches.length > 1) {   // zweiter Finger = Zoomen: Wisch-Schließen abbrechen, Fenster zurücksetzen
+      g.modal.style.transform = ''; g.modal.style.transition = ''; g.overlay.style.background = '';
+    }
     g = null;
     if (ev.touches.length !== 1) return;
     const modal = ev.target.closest && ev.target.closest('.modal-overlay.show .modal');
@@ -21410,7 +21413,7 @@ function closeModal(id) { if (id === 'drink-modal') tasteDiscard('drink'); if (i
     modal.style.transition = 'none';
   }, { passive: true });
   document.addEventListener('touchmove', (ev) => {
-    if (!g) return;
+    if (!g || ev.touches.length !== 1) return;   // mit zwei Fingern nie eingreifen (Zoomen)
     const dy = ev.touches[0].clientY - g.y0;
     g.dy = Math.max(0, dy);
     if (dy <= 0) { g.modal.style.transform = ''; return; }
@@ -23454,7 +23457,7 @@ function sortRacksAlpha() {
     ev.preventDefault();
   });
   // Auf dem Touchscreen darf die Seite während des Ziehens nicht mitscrollen
-  document.addEventListener('touchmove', (ev) => { if (d && d.active) ev.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', (ev) => { if (d && d.active && ev.touches.length < 2) ev.preventDefault(); }, { passive: false });
   document.addEventListener('contextmenu', (ev) => { if (d && (d.active || d.touch)) ev.preventDefault(); });
   const end = (ev) => {
     if (!d || (ev && ev.pointerId !== undefined && ev.pointerId !== d.pid)) return;
