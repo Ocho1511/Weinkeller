@@ -481,6 +481,8 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 #f-loc-regal, #f-loc-ebene, #f-loc-platz { padding-left: 8px; padding-right: 8px; text-overflow: ellipsis; }
 #f-loc-platz { flex: 1.25; }
 #f-loc-regal::placeholder, #f-loc-ebene::placeholder, #f-loc-platz::placeholder { font-size: 13px; }
+/* schmale Geraete: die drei Felder bekommen die ganze Zeile, die beiden Knoepfe rutschen in eine zweite Zeile */
+@media (max-width: 380px) { .loc-row { flex-wrap: wrap; } #f-loc-regal, #f-loc-ebene { flex: 1 1 28%; min-width: 70px; } #f-loc-platz { flex: 1 1 34%; min-width: 80px; } }
 .star-select { display: flex; gap: 6px; margin-top: 2px; }
 .star-btn {
   font-size: 22px;
@@ -1438,7 +1440,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-22</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-23</span></div>
       </div>
     </details>
   </div>
@@ -1857,7 +1859,7 @@ input[type="file"] { display: none; }
     </div>
     <div class="form-group">
       <label data-i18n="l_location">Lagerplatz (Regal · Ebene · Platz von links)</label>
-      <div class="input-with-scan">
+      <div class="input-with-scan loc-row">
         <input id="f-loc-regal" placeholder="Regal" data-i18n-ph="ph_regal" type="text">
         <input id="f-loc-ebene" placeholder="Ebene" data-i18n-ph="ph_ebene" type="text">
         <input id="f-loc-platz" placeholder="Platz v.l." data-i18n-ph="ph_platz" type="text">
