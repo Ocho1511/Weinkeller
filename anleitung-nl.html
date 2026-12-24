@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← Naar de kelder</a> &nbsp;·&nbsp; </span><a href="support.html">← Terug naar support</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html" selected>Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Gebruikershandleiding – Weinkeller</h1>
-<p><small>Bijgewerkt: 29 november 2026 · App-versie 2.0</small></p>
+<p><small>Bijgewerkt: 24 december 2026 · App-versie 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Drinkvenster:</strong> Zodra je de jaargang invult, zet de app “Drinken vanaf” op <strong>jaargang + 1</strong>. “Drinken tot” hangt af van wijntype en druif (een rode wijn houdt langer dan een rosé). Je kunt beide op elk moment aanpassen.</li>
 <li><strong>Voorraad, Min en Max:</strong> Als je een minimum invult, waarschuwt de app je zodra de voorraad daaronder zakt en biedt ze aan de wijn op de verlanglijst te zetten (<a href="#cellar">hoofdstuk 3</a>).</li>
 <li><strong>Eigen foto:</strong> Met “Foto maken / kiezen” voeg je een foto aan de wijn toe. De AI vindt de fles op de foto (dit kost één AI-aanroep); daarna knipt de app de fles uit de achtergrond, verwijdert wat ernaast staat, richt de fles recht en plaatst die gecentreerd op een rustige lichte achtergrond met een zachte schaduw. Het uitknippen zelf gebeurt op je apparaat met een klein ingebouwd model. Wordt er geen fles gevonden of lukt iets niet, dan wordt de foto alleen bijgesneden rond de fles of blijft die ongewijzigd, en de app meldt dat. Heeft de wijn al een foto, dan vraagt de app of de nieuwe die moet vervangen. De foto blijft op dit apparaat en zit in de JSON-back-up. Als cloudopslag aanstaat, kies je per foto of die “In de cloud” (op alle apparaten) of “Alleen op deze telefoon” wordt opgeslagen.</li>
+<li><strong>Alcoholgehalte:</strong> optioneel, in % vol. (bijv. 13,5; komma of punt). Het staat op de wijnkaart en in de lijst. Waarden onder 0,5 of boven 99 neemt de app niet over.</li>
 </ul>
 <h3>b) Etiket scannen (AI)</h3>
 <p>Tik op <em>Etiket scannen (AI)</em> en fotografeer het flesetiket. De AI leest naam, jaargang, type, regio, land en druif uit en schat het drinkvenster en de serveertemperatuur in. Controleer de waarden en sla op. Vóór het eerste gebruik vraagt de app om je toestemming (<a href="#privacy">hoofdstuk 13</a>). De foto van de etiketscan wordt ook bewaard als eigen foto van de wijn: de fles wordt in dezelfde AI-aanroep gevonden (zonder extra kosten), uitgeknipt, rechtgezet en gecentreerd. Heeft de wijn al een foto, dan vraagt de app of die vervangen moet worden.</p>
-<p><strong>Ontbreekt er nog iets?</strong> Ontbreken na het scannen jaargang, druif, regio of land (de jaargang staat vaak alleen op de achterkant), dan verschijnt er een hint met <em>Achterkant scannen</em>. Fotografeer de achterkant van het etiket: de AI leest beide zijden samen en vult alleen <strong>lege</strong> velden in; wat de scan of jij al hebt ingevuld, blijft ongewijzigd. Komt er een nieuwe jaargang bij, dan berekent de app ook het drinkvenster opnieuw. Met <em>Niet nodig</em> verberg je de hint. Scan je de achterkant meteen daarna (binnen 9 minuten), dan telt die in de iPhone-app mee als dezelfde scan en kost hij geen extra AI-tegoed. Beide foto's worden daarvoor naar de AI gestuurd, net als bij de eerste scan.</p>
+<p>Staat het <strong>alcoholgehalte</strong> op het etiket, dan leest de AI dat ook. Ze raadt het nooit: staat het er niet op, dan blijft het veld leeg.</p>
+<p><strong>Ontbreekt er nog iets?</strong> Ontbreken na het scannen jaargang, druif, regio of land (de jaargang staat vaak alleen op de achterkant), dan verschijnt er een hint met <em>Achterkant scannen</em>. Fotografeer de achterkant van het etiket: de AI leest beide zijden samen en vult alleen <strong>lege</strong> velden in; wat de scan of jij al hebt ingevuld, blijft ongewijzigd. Komt er een nieuwe jaargang bij, dan berekent de app ook het drinkvenster opnieuw. Met <em>Niet nodig</em> verberg je de hint. Scan je de achterkant meteen daarna (binnen 9 minuten), dan telt die in de iPhone-app mee als dezelfde scan en kost hij geen extra AI-tegoed. Beide foto's worden daarvoor naar de AI gestuurd, net als bij de eerste scan. Dat geldt ook als de voorkant net je laatste AI-tegoed heeft gebruikt.</p>
+<p><strong>Prijs en gegevens na het scannen:</strong> Is de jaargang herkend, dan start de app automatisch het zoeken naar prijs en verdere gegevens (dezelfde zoekopdracht als <em>Wijn opzoeken (AI)</em>, zie d). Dat is een tweede AI-aanroep en gebruikt extra AI-tegoed. Waarden die van het etiket zijn gelezen, blijven ongewijzigd; het zoeken vult alleen lege velden aan. Het start niet als er al een prijs is ingevuld, als er geen AI-toestemming is, als het tegoed op is of als je een bestaande wijn bewerkt. Ontbreekt de jaargang, dan start het pas na het scannen van de achterkant.</p>
 <h3>c) Barcode scannen</h3>
 <p>Tik op <em>Barcode scannen</em> en houd de barcode van de fles binnen het kader. De app zoekt het nummer op in een gratis productdatabase (gratis, geen AI-tegoed) en vult, als ze iets vindt, <strong>naam, producent en wijntype</strong> in. De jaargang haalt ze uit de naam of vraagt ze je.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. De kelder</h2>
 
+<h3>De hoofdpagina</h3>
+<p>De hoofdpagina is verdeeld in groepen:</p>
+<ul>
+<li><strong>Acties:</strong> drie knoppen – <em>Wat past er vandaag?</em>, <em>Check in winkel</em> en <em>Wijnproeverijen</em>.</li>
+<li><strong>Wijntype:</strong> de filters op wijntype (zie hieronder).</li>
+<li><strong>Sortering:</strong> het keuzeveld en de knop <em>Lijst</em> staan op één regel. Daarnaast verschijnt <em>Bijbestellen</em> (met het aantal wijnen dat je moet bijkopen) zodra je bij een wijn een minimum/maximum hebt ingevuld.</li>
+</ul>
 <h3>Zoeken, filteren, sorteren</h3>
 <ul>
 <li><strong>Zoeken</strong> bovenaan: vindt wijnen op naam, regio, land en druif.</li>
@@ -104,6 +114,7 @@
 <h3>De wijnkaart</h3>
 <p>De kaart toont naam, jaargang, druif, beoordeling (sterren), regio en land (tik om een kaart of de wijnregio’s van het land te openen), het aantal flessen, de <strong>serveertemperatuur</strong> (🌡), de <strong>opslagplekken</strong> (tik om naar het rek te springen) en een <strong>rijpheidsbalk</strong> in de kleuren Jong, Optimaal, Piek, Overschreden. Het druivensymbool opent Wikipedia voor de druif.</p>
 <p>Onderaan de kaart: <em>Bewerken</em>, <em>Drinken</em> en 🗑 (wijn verwijderen).</p>
+<p><strong>Flesafbeelding:</strong> Tik op de afbeelding van de fles (kaart of lijst) om hem op volledige grootte te zien. Heb je een eigen foto toegevoegd, dan toont de app die, anders de afbeelding van internet (alleen in de webversie). Tik op de grote afbeelding om hem te sluiten.</p>
 <h3>Voorraad, Min/Max en de boodschappenlijst</h3>
 <p>Als je voor een wijn een minimum (en eventueel een maximum) invult, toont de kaart “Voorraad · Min · Max” en waarschuwt met ⚠ als je eronder zit. De knop <em>Bijbestellen</em> opent de <strong>boodschappenlijst</strong>: die toont alle wijnen onder hun minimum (het streefaantal is het maximum, anders het minimum). Je kunt de lijst delen of kopiëren, of de wijnen op de verlanglijst zetten.</p>
 <h3>Gerechtsuggesties (AI)</h3>
@@ -121,7 +132,7 @@
 <p>Met <em>Op de verlanglijst</em> of <em>Kopen &amp; opslaan</em> neem je de fles direct over. Het formulier is al ingevuld; bij een wijn die je al hebt, met druif en regio, en het oogstjaar laten we aan jou over. Het barcodenummer wordt bij de wijn opgeslagen, zodat de app hem de volgende keer meteen herkent.</p>
 <p>Goed om te weten: een barcode geeft geen oogstjaar aan. Kent de app het nummer niet van jou, dan vraagt ze de barcodedatabase om de naam en vergelijkt die met je wijnen (dan over alle oogstjaren, en de app meldt dat erbij). Dit kost geen AI-tegoed en vereist internet; zonder verbinding controleert de app alleen wat op het apparaat staat. Niet elke wijn staat in de database. Dan meldt de app dat de barcode onbekend is (“Voor deze barcode is geen wijn bekend”), en je kunt hem toch noteren of toevoegen.</p>
 <p><strong>Barcode onbekend?</strong> Tik op <em>Aan een bestaande wijn koppelen</em>, kies de wijn uit je kelder, je verlanglijst of je geschiedenis, en de barcode wordt bij die wijn opgeslagen. Bij de volgende scan herkent de app de fles meteen. Heeft de wijn al een andere barcode, dan vraagt de app of die vervangen moet worden.</p>
-<h3>Wijnproeverijen</h3>
+<h3 id="tasting">Wijnproeverijen</h3>
 <p>Met <em>🥂 Wijnproeverijen</em> in de kelder (naast <em>Wat past er vandaag?</em>) plan en organiseer je een proeverij-avond:</p>
 <ul>
 <li><strong>Plannen:</strong> titel, datum, plaats en thema; kies wijnen uit je kelder (of voeg handmatig een wijn toe), bepaal de volgorde met ▲ ▼ en het aantal flessen per wijn.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> een afdrukbaar proefformulier (wijnen op volgorde, vakjes voor sterren, regels voor notities) en het resultaat als PDF.</li>
 <li><strong>Afronden:</strong> kies welke wijnen echt zijn gedronken; die flessen worden uit je voorraad gehaald en aan de historie toegevoegd (gelegenheid “Wijnproeverij”, gasten, gemiddelde beoordeling).</li>
 </ul>
+
+<h3>Wijnen uit de kelder kiezen</h3>
+<p>Na <em>+ Wijn uit de kelder</em> kies je <strong>meerdere wijnen tegelijk</strong>:</p>
+<ul>
+<li><strong>Lijst:</strong> Tik op de wijnen; ze krijgen een vinkje. Met het zoekveld (naam, jaargang, druif, regio, land) en de filters op <em>Wijntype</em> en rijpheidsstatus beperk je de lijst. Elke regel toont de opslagplek en de vrije flessen. De knop onderaan telt mee (“Toevoegen: 3”) en is zonder keuze geblokkeerd. Wijnen die je al hebt gekozen, verschijnen niet opnieuw.</li>
+<li><strong>Kies uit de rekken:</strong> De app schakelt naar de rekken. Tik daar op de fles die je wilt: precies die fles gaat naar de proeverij en haar plek is daarna leeg. Tik je op een andere plek van dezelfde wijn, dan gaat het aantal omhoog. <em>Klaar · n</em> brengt je terug naar de proeverij.</li>
+<li><strong>Kies op drinkrijpheid:</strong> De app schakelt naar de drinkrijpheid. Eén tik op een wijn neemt één fles mee naar de proeverij, een tweede tik haalt haar er weer uit. Schakel je naar een ander onderdeel, dan eindigt de keuze; de gekozen wijnen blijven in de proeverij.</li>
+</ul>
+<h3>De opslagplek “Wijnproeverij”</h3>
+<p>Voor elke wijn in een nog niet afgeronde proeverij boekt de app flessen naar de virtuele opslagplek <em>Wijnproeverij</em> – zoveel als je als aantal (Flessen) instelt, hooguit de voorraad. Eerst neemt ze flessen zonder rekplek, daarna flessen uit het rek; hun plek komt vrij. De voorraad verandert niet. Als opslagplek staat er dan “… · Wijnproeverij” en de wijnkaart toont <em>Wijnproeverij</em>; een tik opent de proeverij. Bij <em>Rekken</em> somt een eigen onderdeel <em>Wijnproeverij</em> de geboekte flessen op.</p>
+<p><strong>Automatisch teruggeboekt:</strong> Haal je een wijn uit de proeverij, verlaag je het aantal of wis je de proeverij, dan gaan de flessen terug naar hun oude plek. Bij het <em>afronden</em> worden de flessen die je als gedronken aftrekt uit de voorraad gehaald en met de opslagplek “Wijnproeverij” in de historie geschreven; alle andere gaan terug. Is een oude plek inmiddels bezet, dan blijft de fles zonder plek (“niet opgeborgen”) en meldt de app: “Terug in het rek: n · geen vrije plek: m”.</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Een wijn drinken</h2>
@@ -242,6 +264,7 @@
 <tr><td>Naar klembord</td><td>Een tekstlijst kopiëren</td></tr>
 <tr><td>JSON / CSV / Excel importeren</td><td>Een back-up herstellen of een tabel inlezen</td></tr>
 </tbody></table>
+<p>De laatste kolom van de tabel is <em>Alcohol (% vol.)</em>. Bij het importeren (CSV en Excel) wordt de kolom weer ingelezen; oudere bestanden zonder deze kolom kunnen nog steeds worden geïmporteerd.</p>
 <div class="tip"><strong>Maak regelmatig een JSON-back-up.</strong> De JSON-import vervangt de kelder door de back-up (de app vraagt eerst om bevestiging). Op een nieuw apparaat herstelt dit alles. Of gebruik cloudsynchronisatie (<a href="#sync">hoofdstuk 12</a>).</div>
 <p>In de iPhone-app kan de back-up automatisch draaien: <em>Opties › Gegevensback-up</em> (<a href="#setup">hoofdstuk 11</a>).</p>
 <h3>Ongedaan maken</h3>
@@ -314,6 +337,7 @@
 <li><strong>Barcodes scannen</strong> stuurt alleen het nummer naar een gratis productdatabase en kost geen AI-tegoed.</li>
 <li><strong>Kosten (iPhone-app):</strong> 50 AI-aanroepen per installatie zijn bij de aanschafprijs inbegrepen; meer kun je kopen als optionele eenmalige aankoop (geen abonnement, het tegoed verloopt niet). Al het andere in de app kost niets extra. Als het tegoed op is, blijft alles behalve de AI-functies gewoon werken.</li>
 <li><strong>Gegevens:</strong> Alles blijft op je apparaat zolang je de cloud niet inschakelt. Geen advertenties, geen tracking, geen gebruikersaccount. Details in het <a href="datenschutz.html">privacybeleid</a> (in het Duits).</li>
+<li><strong>Etiket scannen en het zoeken erna:</strong> Een etiketscan vergt één AI-aanroep. Start daarna automatisch het zoeken naar prijs en gegevens, dan komt er een tweede aanroep bij. De achterkant bij dezelfde scan wordt niet apart berekend als de app dat in de melding aangeeft (“Dit kost geen extra AI-tegoed”) – ook niet bij een leeg tegoed.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← Do pivnice</a> &nbsp;·&nbsp; </span><a href="support.html">← Späť na podporu</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html" selected>Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Používateľská príručka – Weinkeller</h1>
-<p><small>Aktualizované: 29. novembra 2026 · Verzia aplikácie 2.0</small></p>
+<p><small>Aktualizované: 24. decembra 2026 · Verzia aplikácie 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Okno pitia:</strong> Hneď ako zadáte ročník, aplikácia nastaví „Piť od“ na <strong>ročník + 1</strong>. „Piť do“ závisí od typu vína a odrody (červené vydrží dlhšie ako rosé). Oboje môžete kedykoľvek zmeniť.</li>
 <li><strong>Zásoba, Min a Max:</strong> Ak zadáte minimum, aplikácia vás upozorní, keď zásoba klesne pod neho, a ponúkne, že víno zapíše na zoznam želaní (<a href="#cellar">kapitola 3</a>).</li>
 <li><strong>Vlastná fotka:</strong> „Odfotiť / vybrať foto“ pripojí k vínu fotografiu. AI nájde fľašu na fotke (spotrebuje to jedno volanie AI); potom aplikácia fľašu vystrihne z pozadia, odstráni veci, ktoré stoja vedľa nej, narovná ju a umiestni na stred na pokojné svetlé pozadie s jemným tieňom. Samotné vystrihnutie prebieha vo vašom zariadení pomocou malého zabudovaného modelu. Ak sa žiadna fľaša nenájde alebo niečo nefunguje, fotka sa len orežie okolo fľaše alebo zostane nezmenená a aplikácia vám to oznámi. Ak už víno má fotku, aplikácia sa opýta, či ju má nová nahradiť. Fotka zostane v tomto zariadení a je súčasťou zálohy JSON. Pri zapnutom cloudovom úložisku si pre každú fotku vyberiete, či sa uloží „V cloude“ (na všetkých zariadeniach) alebo „Iba v tomto telefóne“.</li>
+<li><strong>Obsah alkoholu:</strong> voliteľný, v % obj. (napr. 13,5; čiarka alebo bodka). Zobrazuje sa na karte vína a v zozname. Hodnoty pod 0,5 alebo nad 99 aplikácia neprijme.</li>
 </ul>
 <h3>b) Naskenovať etiketu (AI)</h3>
 <p>Ťuknite na <em>Naskenovať etiketu (AI)</em> a odfoťte etiketu fľaše. AI prečíta názov, ročník, typ, región, krajinu a odrodu a odhadne okno pitia a teplotu podávania. Hodnoty skontrolujte a uložte. Pred prvým použitím vás aplikácia požiada o súhlas (<a href="#privacy">kapitola 13</a>). Fotka zo skenovania etikety sa zároveň uloží ako vlastná fotka vína: fľaša sa nájde v tom istom volaní AI (bez ďalších nákladov), vystrihne sa z pozadia, narovná a umiestni na stred. Ak už víno má fotku, aplikácia sa opýta, či ju má nahradiť.</p>
-<p><strong>Ešte niečo chýba?</strong> Ak po skenovaní chýba ročník, odroda, región alebo krajina (ročník býva často len na zadnej strane), zobrazí sa nápoveda s tlačidlom <em>Naskenovať zadnú stranu</em>. Odfoť zadnú stranu etikety: AI prečíta obe strany spoločne a doplní len <strong>prázdne</strong> polia; čo už zadal sken alebo ty, zostane bez zmeny. Ak pribudne nový ročník, aplikácia prepočíta aj okno pitia. Tlačidlo <em>Netreba</em> nápovedu skryje. Ak zadnú stranu naskenuješ hneď potom (do 9 minút), v aplikácii pre iPhone sa počíta k tomu istému skenu a nespotrebuje ďalší AI kredit. Obe fotky sa na to odosielajú AI, rovnako ako pri prvom skene.</p>
+<p>Ak je <strong>obsah alkoholu</strong> vytlačený na etikete, AI ho prečíta tiež. Nikdy ho neodhaduje: ak nie je vytlačený, pole zostane prázdne.</p>
+<p><strong>Ešte niečo chýba?</strong> Ak po skenovaní chýba ročník, odroda, región alebo krajina (ročník býva často len na zadnej strane), zobrazí sa nápoveda s tlačidlom <em>Naskenovať zadnú stranu</em>. Odfoť zadnú stranu etikety: AI prečíta obe strany spoločne a doplní len <strong>prázdne</strong> polia; čo už zadal sken alebo ty, zostane bez zmeny. Ak pribudne nový ročník, aplikácia prepočíta aj okno pitia. Tlačidlo <em>Netreba</em> nápovedu skryje. Ak zadnú stranu naskenuješ hneď potom (do 9 minút), v aplikácii pre iPhone sa počíta k tomu istému skenu a nespotrebuje ďalší AI kredit. Obe fotky sa na to odosielajú AI, rovnako ako pri prvom skene. Platí to aj vtedy, keď predná strana práve spotrebovala váš posledný AI kredit.</p>
+<p><strong>Cena a informácie po skenovaní:</strong> Keď sa rozpozná ročník, aplikácia automaticky spustí vyhľadanie ceny a ďalších údajov (rovnaké vyhľadávanie ako <em>Vyhľadať víno (AI)</em>, pozri d). Je to druhé volanie AI a spotrebuje ďalší AI kredit. Hodnoty prečítané z etikety sa nemenia; vyhľadávanie dopĺňa len prázdne polia. Nespustí sa, ak je už zadaná cena, chýba súhlas s AI, kredit je vyčerpaný alebo upravujete existujúce víno. Ak chýba ročník, spustí sa až po naskenovaní zadnej strany.</p>
 <h3>c) Naskenovať čiarový kód</h3>
 <p>Ťuknite na <em>Naskenovať čiarový kód</em> a umiestnite čiarový kód fľaše do rámika. Aplikácia číslo vyhľadá v bezplatnej databáze produktov (zadarmo, bez AI kreditu) a ak ho nájde, doplní <strong>názov, výrobcu a typ vína</strong>. Ročník doplní z názvu, alebo sa naň opýta.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. Pivnica</h2>
 
+<h3>Hlavná stránka</h3>
+<p>Hlavná stránka je rozdelená do skupín:</p>
+<ul>
+<li><strong>Akcie:</strong> tri tlačidlá – <em>Čo sa hodí dnes?</em>, <em>Skontrolovať v obchode</em> a <em>Degustácie</em>.</li>
+<li><strong>Typ vína:</strong> filtre podľa typu vína (pozri nižšie).</li>
+<li><strong>Zoradenie:</strong> pole výberu a tlačidlo <em>Zoznam</em> sú v jednom riadku. Vedľa sa objaví <em>Dokúpiť</em> (s počtom vín na dokúpenie), len čo pri niektorom víne zadáte minimum/maximum.</li>
+</ul>
 <h3>Hľadanie, filtrovanie, zoradenie</h3>
 <ul>
 <li><strong>Hľadanie</strong> hore: nájde vína podľa názvu, regiónu, krajiny a odrody.</li>
@@ -104,6 +114,7 @@
 <h3>Karta vína</h3>
 <p>Karta zobrazuje názov, ročník, odrodu, hodnotenie (hviezdičky), región a krajinu (ťuknutím otvoríte mapu alebo vinárske oblasti danej krajiny), počet fliaš, <strong>teplotu podávania</strong> (🌡), <strong>miesta uloženia</strong> (ťuknutím preskočíte do regálu) a <strong>pruh zrelosti</strong> vo farbách Mladé, Optimálne, Vrchol, Prekročené. Symbol odrody otvorí stránku odrody na Wikipédii.</p>
 <p>Dole na karte: <em>Upraviť</em>, <em>Vypiť</em> a 🗑 (zmazať víno).</p>
+<p><strong>Obrázok fľaše:</strong> Ťuknutím na obrázok fľaše (karta alebo zoznam) ho zobrazíte v plnej veľkosti. Ak ste pripojili vlastnú fotografiu, aplikácia zobrazí ju, inak obrázok z internetu (len vo webovej verzii). Ťuknutím na veľký obrázok ho zatvoríte.</p>
 <h3>Zásoba, Min/Max a nákupný zoznam</h3>
 <p>Ak pri víne zadáte minimum (a voliteľne maximum), karta zobrazí „Zásoba · Min · Max“ a upozorní symbolom ⚠, keď ste pod ním. Tlačidlo <em>Dokúpiť</em> otvorí <strong>nákupný zoznam</strong>: vypíše všetky vína pod minimom (cieľom je maximum, inak minimum). Zoznam môžete zdieľať alebo skopírovať, prípadne vína zapísať na zoznam želaní.</p>
 <h3>Tipy na jedlá (AI)</h3>
@@ -121,7 +132,7 @@
 <p>Tlačidlom <em>Na zoznam želaní</em> alebo <em>Kúpiť &amp; uložiť</em> fľašu rovno prevezmete. Formulár je už vyplnený; pri víne, ktoré už máte, s odrodou a oblasťou, a ročník nechávame na vás. Číslo čiarového kódu sa uloží spolu s vínom, aby ho aplikácia nabudúce hneď spoznala.</p>
 <p>Dobré vedieť: čiarový kód ročník neuvádza. Ak aplikácia číslo od vás nepozná, opýta sa databázy čiarových kódov na názov a porovná ho s vašimi vínami (potom naprieč všetkými ročníkmi, čo vám aplikácia oznámi). Nestojí to žiadny kredit AI a vyžaduje to internet; bez pripojenia aplikácia skontroluje len to, čo je uložené v zariadení. Nie každé víno je v databáze. Potom aplikácia ohlási „K tomuto čiarovému kódu nie je známe žiadne víno“ a vy si ho môžete napriek tomu poznačiť alebo uložiť.</p>
 <p><strong>Neznámy čiarový kód?</strong> Ťuknite na <em>Priradiť k existujúcemu vínu</em>, vyberte víno zo svojej pivnice, zo zoznamu želaní alebo z histórie a čiarový kód sa uloží pri tomto víne. Pri ďalšom skenovaní aplikácia fľašu hneď spozná. Ak má víno už iný čiarový kód, aplikácia sa opýta, či ho má nahradiť.</p>
-<h3>Degustácie vína</h3>
+<h3 id="tasting">Degustácie vína</h3>
 <p>Pomocou <em>🥂 Degustácie</em> v pivnici (vedľa <em>Čo sa hodí dnes?</em>) naplánujete a uskutočníte degustačný večer:</p>
 <ul>
 <li><strong>Plánovanie:</strong> názov, dátum, miesto a téma; vyberte vína zo svojej pivnice (alebo pridajte víno ručne), poradie určte pomocou ▲ ▼ a nastavte počet fliaš na každé víno.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> tlačiteľný degustačný list (vína v poradí, políčka na hviezdičky, riadky na poznámky) a výsledok ako PDF.</li>
 <li><strong>Ukončenie:</strong> vyberte, ktoré vína sa naozaj vypili; tieto fľaše sa odpíšu zo zásob a zapíšu do Histórie (príležitosť „Degustácia“, hostia, priemerné hodnotenie).</li>
 </ul>
+
+<h3>Výber vín z pivnice</h3>
+<p>Po <em>+ Víno z pivnice</em> vyberáte <strong>viac vín naraz</strong>:</p>
+<ul>
+<li><strong>Zoznam:</strong> Ťukajte na vína; dostanú začiarknutie. Vyhľadávaním (názov, ročník, odroda, oblasť, krajina) a filtrami podľa <em>Typ vína</em> a stavu zrelosti zoznam zúžite. Každý riadok ukazuje miesto uloženia a voľné fľaše. Tlačidlo dole počíta s vami („Pridať: 3“) a bez výberu je zamknuté. Už vybrané vína sa znova neobjavia.</li>
+<li><strong>Vybrať z regálov:</strong> Aplikácia prejde do regálov. Ťuknite tam na fľašu, ktorú chcete: presne táto fľaša sa dostane do degustácie a jej miesto zostane prázdne. Ak ťuknete na ďalšie miesto toho istého vína, množstvo sa zvýši. <em>Hotovo · n</em> vás vráti k degustácii.</li>
+<li><strong>Vybrať podľa zrelosti:</strong> Aplikácia prejde do zobrazenia zrelosti. Ťuknutie na víno vezme jednu fľašu do degustácie, druhé ťuknutie ju zase vyberie. Ak prepnete do inej časti, výber sa skončí; vybrané vína zostanú v degustácii.</li>
+</ul>
+<h3>Miesto uloženia „Degustácia vína“</h3>
+<p>Pri každom víne v neukončenej degustácii aplikácia zaúčtuje fľaše na virtuálne miesto uloženia <em>Degustácia vína</em> – toľko, koľko nastavíte ako množstvo (Fľaše), najviac zásobu. Najprv vezme fľaše bez miesta v regáli, potom fľaše z regálu; ich miesta sa uvoľnia. Zásoba sa nemení. Ako miesto uloženia sa potom zobrazí „… · Degustácia vína“ a karta vína ukazuje <em>Degustácia vína</em>; ťuknutím sa degustácia otvorí. V <em>Regály</em> zaúčtované fľaše vypisuje samostatná sekcia <em>Degustácia vína</em>.</p>
+<p><strong>Automatické vrátenie:</strong> Keď víno z degustácie odstránite, znížite množstvo alebo degustáciu zmažete, fľaše sa vrátia na pôvodné miesto. Pri <em>ukončení</em> degustácie sa fľaše, ktoré odpočítate ako vypité, odoberú zo zásoby a zapíšu do histórie s miestom „Degustácia vína“; ostatné sa vrátia. Ak je pôvodné miesto medzitým obsadené, fľaša zostane bez miesta („neuložená“) a aplikácia oznámi: „Späť v regáli: n · bez voľného miesta: m“.</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Vypitie vína</h2>
@@ -242,6 +264,7 @@
 <tr><td>Do schránky</td><td>Skopírovať textový zoznam</td></tr>
 <tr><td>Importovať JSON / CSV / Excel</td><td>Obnoviť zálohu alebo načítať tabuľku</td></tr>
 </tbody></table>
+<p>Posledný stĺpec tabuľky je <em>Alkohol (% obj.)</em>. Pri importe (CSV a Excel) sa stĺpec znova načíta; staršie súbory bez tohto stĺpca možno importovať aj naďalej.</p>
 <div class="tip"><strong>Zálohu JSON robte pravidelne.</strong> Import JSON nahradí pivnicu zálohou (aplikácia sa predtým opýta). Na novom zariadení tým obnovíte všetko. Prípadne použite synchronizáciu cez cloud (<a href="#sync">kapitola 12</a>).</div>
 <p>V aplikácii pre iPhone môže záloha prebiehať automaticky: <em>Nastavenia › Zálohovanie dát</em> (<a href="#setup">kapitola 11</a>).</p>
 <h3>Späť</h3>
@@ -314,6 +337,7 @@
 <li><strong>Skenovanie čiarového kódu</strong> odosiela len číslo do bezplatnej databázy produktov a nestojí žiadny AI kredit.</li>
 <li><strong>Náklady (aplikácia pre iPhone):</strong> 50 volaní AI na inštaláciu je zahrnutých v cene nákupu; ďalšie sa dajú dokúpiť ako voliteľný jednorazový nákup (žiadne predplatné, kredity nevypršia). Všetko ostatné v aplikácii je bez príplatku. Keď sa kredity vyčerpajú, všetko okrem funkcií AI funguje ďalej.</li>
 <li><strong>Dáta:</strong> Všetko zostáva vo vašom zariadení, kým nezapnete cloud. Žiadne reklamy, žiadne sledovanie, žiadny používateľský účet. Podrobnosti v <a href="datenschutz.html">zásadách ochrany osobných údajov</a> (po nemecky).</li>
+<li><strong>Skenovanie etikety a nadväzujúce vyhľadávanie:</strong> Skenovanie etikety vyžaduje jedno volanie AI. Ak sa potom automaticky spustí vyhľadanie ceny a údajov, pribudne druhé. Zadná strana toho istého skenu sa neúčtuje osobitne, keď to aplikácia uvádza v upozornení („Nespotrebuje to ďalší AI kredit“) – ani pri prázdnom kredite.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

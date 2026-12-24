@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← Para a adega</a> &nbsp;·&nbsp; </span><a href="support.html">← Voltar ao suporte</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html" selected>Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Guia do utilizador – Weinkeller</h1>
-<p><small>Atualizado: 29 de novembro de 2026 · Versão da app 2.0</small></p>
+<p><small>Atualizado: 24 de dezembro de 2026 · Versão da app 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Janela de consumo:</strong> Assim que introduz o ano, a app define “Beber a partir de” como <strong>ano + 1</strong>. “Beber até” depende do tipo de vinho e da casta (um tinto aguenta mais tempo do que um rosé). Pode alterar ambos a qualquer momento.</li>
 <li><strong>Stock, Mín e Máx:</strong> Se indicar um mínimo, a app avisa-o quando o stock desce abaixo dele e propõe colocar o vinho na lista de desejos (<a href="#cellar">secção 3</a>).</li>
 <li><strong>Foto própria:</strong> “Tirar / escolher foto” anexa uma foto ao vinho. A IA encontra a garrafa na foto (isto usa uma chamada de IA); depois, a app recorta a garrafa do fundo, remove o que está ao lado dela, endireita-a e coloca-a ao centro sobre um fundo claro e tranquilo, com uma sombra suave. O recorte em si é feito no seu dispositivo, com um pequeno modelo integrado. Se não for encontrada nenhuma garrafa ou algo não funcionar, a foto é apenas cortada em torno da garrafa ou fica como está, e a app avisa-o. Se o vinho já tiver uma foto, a app pergunta se a nova a deve substituir. A foto fica neste dispositivo e é incluída na cópia JSON. Com o armazenamento na nuvem ativado, pode escolher, foto a foto, se é guardada “Na nuvem” (em todos os dispositivos) ou “Apenas neste telemóvel”.</li>
+<li><strong>Teor alcoólico:</strong> opcional, em % vol. (p. ex. 13,5; vírgula ou ponto). Aparece no cartão do vinho e na lista. A app não aceita valores abaixo de 0,5 ou acima de 99.</li>
 </ul>
 <h3>b) Digitalizar rótulo (IA)</h3>
 <p>Toque em <em>Digitalizar rótulo (IA)</em> e fotografe o rótulo da garrafa. A IA lê o nome, o ano, o tipo, a região, o país e a casta, e estima a janela de consumo e a temperatura de serviço. Verifique os valores e guarde. Antes da primeira utilização, a app pede o seu consentimento (<a href="#privacy">secção 13</a>). A foto da digitalização do rótulo também é guardada como foto própria do vinho: a garrafa é encontrada na mesma chamada de IA (sem custo adicional), recortada do fundo, endireitada e centrada. Se o vinho já tiver uma foto, a app pergunta se deve substituí-la.</p>
-<p><strong>Ainda falta alguma coisa?</strong> Se, depois da digitalização, faltarem a colheita, a casta, a região ou o país (a colheita costuma estar só no verso), aparece um aviso com <em>Digitalizar o verso</em>. Fotografa o verso do rótulo: a IA lê os dois lados em conjunto e preenche apenas os campos <strong>vazios</strong>; o que a digitalização ou tu já introduziste fica como está. Se entrar uma nova colheita, a app recalcula também a janela de consumo. Com <em>Não é preciso</em> escondes o aviso. Se digitalizares o verso logo a seguir (em 9 minutos), na app para iPhone conta como parte da mesma digitalização e não gasta mais um crédito de IA. Para isso, as duas fotografias são enviadas à IA, tal como na primeira digitalização.</p>
+<p>Se o <strong>teor alcoólico</strong> estiver impresso no rótulo, a IA também o lê. Nunca o estima: se não estiver impresso, o campo fica vazio.</p>
+<p><strong>Ainda falta alguma coisa?</strong> Se, depois da digitalização, faltarem a colheita, a casta, a região ou o país (a colheita costuma estar só no verso), aparece um aviso com <em>Digitalizar o verso</em>. Fotografa o verso do rótulo: a IA lê os dois lados em conjunto e preenche apenas os campos <strong>vazios</strong>; o que a digitalização ou tu já introduziste fica como está. Se entrar uma nova colheita, a app recalcula também a janela de consumo. Com <em>Não é preciso</em> escondes o aviso. Se digitalizares o verso logo a seguir (em 9 minutos), na app para iPhone conta como parte da mesma digitalização e não gasta mais um crédito de IA. Para isso, as duas fotografias são enviadas à IA, tal como na primeira digitalização. Isto vale também quando a frente acabou de gastar o teu último crédito de IA.</p>
+<p><strong>Preço e informações depois da digitalização:</strong> Quando a colheita é reconhecida, a app inicia automaticamente a pesquisa do preço e de outros dados (a mesma pesquisa que <em>Pesquisar vinho (IA)</em>, ver d). É uma segunda chamada à IA e gasta crédito de IA adicional. Os valores lidos do rótulo não mudam; a pesquisa só preenche campos vazios. Não arranca se já houver um preço, se faltar o consentimento para a IA, se o crédito tiver acabado ou se estiveres a editar um vinho existente. Se faltar a colheita, só arranca depois de digitalizares o verso.</p>
 <h3>c) Ler código de barras</h3>
 <p>Toque em <em>Ler código de barras</em> e coloque o código de barras da garrafa na moldura. A app procura o número numa base de dados de produtos gratuita (sem custos e sem crédito de IA) e, se o encontrar, preenche <strong>nome, produtor e tipo de vinho</strong>. Completa o ano a partir do nome ou pergunta-lho.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. A adega</h2>
 
+<h3>A página principal</h3>
+<p>A página principal está dividida em grupos:</p>
+<ul>
+<li><strong>Ações:</strong> três botões – <em>O que combina hoje?</em>, <em>Ver na loja</em> e <em>Provas</em>.</li>
+<li><strong>Tipo de vinho:</strong> os filtros por tipo de vinho (ver abaixo).</li>
+<li><strong>Ordenação:</strong> o campo de seleção e o botão <em>Lista</em> ficam na mesma linha. Ao lado aparece <em>Repor</em> (com o número de vinhos a voltar a comprar) assim que tiveres indicado um mínimo/máximo num vinho.</li>
+</ul>
 <h3>Pesquisar, filtrar, ordenar</h3>
 <ul>
 <li><strong>Pesquisa</strong> no topo: encontra vinhos por nome, região, país e casta.</li>
@@ -104,6 +114,7 @@
 <h3>O cartão do vinho</h3>
 <p>O cartão mostra nome, ano, casta, avaliação (estrelas), região e país (toque para abrir um mapa ou as regiões vinícolas do país), o número de garrafas, a <strong>temperatura de serviço</strong> (🌡), os <strong>lugares</strong> (toque para ir à prateleira) e uma <strong>barra de maturação</strong> com as cores Jovem, Ótimo, Auge, Ultrapassado. O símbolo da casta abre a Wikipedia sobre essa casta.</p>
 <p>Na parte inferior do cartão: <em>Editar</em>, <em>Beber</em> e 🗑 (eliminar vinho).</p>
+<p><strong>Imagem da garrafa:</strong> Toca na imagem da garrafa (cartão ou lista) para a ver em tamanho completo. Se tiveres anexado uma foto própria, a app mostra essa; caso contrário, a imagem da internet (só na versão web). Toca na imagem grande para a fechar.</p>
 <h3>Stock, Mín/Máx e a lista de compras</h3>
 <p>Se indicar um mínimo (e, opcionalmente, um máximo) para um vinho, o cartão mostra “Stock · Mín · Máx” e avisa com ⚠ quando está abaixo. O botão <em>Repor</em> abre a <strong>lista de compras</strong>: inclui todos os vinhos abaixo do mínimo (o objetivo é o máximo; se não existir, o mínimo). Pode partilhar ou copiar a lista, ou colocar os vinhos na lista de desejos.</p>
 <h3>Sugestões de pratos (IA)</h3>
@@ -121,7 +132,7 @@
 <p>Com <em>Para a lista de desejos</em> ou <em>Comprar &amp; guardar</em> passa a garrafa diretamente para a app. O formulário já vem preenchido; num vinho que já tem, com casta e região, e o ano da colheita fica para si. O número do código de barras é guardado com o vinho, para que a app o reconheça logo da próxima vez.</p>
 <p>Bom saber: um código de barras não indica o ano da colheita. Se a app não conhecer o número através de si, pergunta o nome à base de dados de códigos de barras e compara-o com os seus vinhos (então em todas as colheitas, e a app avisa-o disso). Isto não gasta crédito de IA e precisa de internet; sem ligação, a app só verifica o que está no dispositivo. Nem todos os vinhos constam da base de dados. Nesse caso, a app diz que o código de barras não é conhecido (“Não se conhece nenhum vinho para este código de barras”), e pode na mesma apontá-lo ou adicioná-lo.</p>
 <p><strong>Código de barras desconhecido?</strong> Toque em <em>Associar a um vinho existente</em>, escolha o vinho da sua adega, da sua lista de desejos ou do seu histórico, e o código de barras fica guardado nesse vinho. Da próxima vez que o ler, a app reconhece logo a garrafa. Se o vinho já tiver outro código de barras, a app pergunta se o quer substituir.</p>
-<h3>Provas de vinhos</h3>
+<h3 id="tasting">Provas de vinhos</h3>
 <p>Com <em>🥂 Provas</em> na adega (ao lado de <em>O que combina hoje?</em>) planeia e realiza uma noite de provas:</p>
 <ul>
 <li><strong>Planear:</strong> título, data, local e tema; escolha vinhos da sua adega (ou acrescente um vinho manualmente), defina a ordem com ▲ ▼ e o número de garrafas por vinho.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> uma folha de prova imprimível (vinhos por ordem, caixas para as estrelas, linhas para as notas) e o resultado em PDF.</li>
 <li><strong>Concluir:</strong> escolha que vinhos foram realmente bebidos; essas garrafas saem das existências e são registadas no Histórico (ocasião “Prova”, convidados, avaliação média).</li>
 </ul>
+
+<h3>Escolher vinhos da adega</h3>
+<p>Depois de <em>+ Vinho da adega</em>, escolhes <strong>vários vinhos de uma vez</strong>:</p>
+<ul>
+<li><strong>Lista:</strong> Toca nos vinhos; ficam com um visto. Com a pesquisa (nome, colheita, casta, região, país) e os filtros por <em>Tipo de vinho</em> e estado de maturação reduzes a lista. Cada linha mostra o local de armazenamento e as garrafas livres. O botão em baixo conta contigo («Adicionar 3») e está bloqueado sem seleção. Os vinhos já escolhidos não voltam a aparecer.</li>
+<li><strong>Escolher nas prateleiras:</strong> A app muda para as prateleiras. Toca aí na garrafa que queres: exatamente essa garrafa vai para a prova e o seu lugar fica vazio. Se tocares noutro lugar do mesmo vinho, a quantidade aumenta. <em>Concluído · n</em> leva-te de volta à prova.</li>
+<li><strong>Escolher por maturidade:</strong> A app muda para a vista da maturação. Um toque num vinho leva uma garrafa para a prova, um segundo toque tira-a de novo. Se mudares de área, a seleção termina; os vinhos escolhidos ficam na prova.</li>
+</ul>
+<h3>O local de armazenamento «Prova de vinhos»</h3>
+<p>Por cada vinho de uma prova ainda não concluída, a app regista garrafas no local de armazenamento virtual <em>Prova de vinhos</em> – tantas quantas definires como quantidade (Garrafas), no máximo o stock. Primeiro tira garrafas sem lugar na prateleira, depois garrafas da prateleira; o lugar delas fica livre. O stock não muda. Como local aparece então «… · Prova de vinhos» e o cartão do vinho mostra <em>Prova de vinhos</em>; um toque abre a prova. Em <em>Prateleiras</em>, uma secção própria <em>Prova de vinhos</em> lista as garrafas registadas.</p>
+<p><strong>Devolução automática:</strong> Se tirares um vinho da prova, reduzires a quantidade ou apagares a prova, as garrafas voltam ao lugar antigo. Ao <em>concluir</em> a prova, as garrafas que abates como bebidas saem do stock e passam para o histórico com o local «Prova de vinhos»; as restantes voltam. Se um lugar antigo entretanto estiver ocupado, a garrafa fica sem lugar («não arrumada») e a app avisa: «De volta à prateleira: n · sem lugar livre: m».</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Beber um vinho</h2>
@@ -242,6 +264,7 @@
 <tr><td>Para a área de transferência</td><td>Copiar uma lista em texto</td></tr>
 <tr><td>Importar JSON / CSV / Excel</td><td>Restaurar uma cópia ou ler uma tabela</td></tr>
 </tbody></table>
+<p>A última coluna da tabela é <em>Álcool (% vol.)</em>. Na importação (CSV e Excel), a coluna é lida de novo; ficheiros mais antigos sem esta coluna continuam a poder ser importados.</p>
 <div class="tip"><strong>Faça regularmente uma cópia JSON.</strong> A importação JSON substitui a adega pela cópia (a app pergunta antes). Num dispositivo novo, isto restaura tudo. Em alternativa, use a sincronização na nuvem (<a href="#sync">secção 12</a>).</div>
 <p>Na app para iPhone, a cópia de segurança pode correr automaticamente: <em>Definições › Cópia de segurança dos dados</em> (<a href="#setup">secção 11</a>).</p>
 <h3>Anular</h3>
@@ -314,6 +337,7 @@
 <li><strong>A leitura do código de barras</strong> envia apenas o número para uma base de dados de produtos gratuita e não gasta crédito de IA.</li>
 <li><strong>Custos (app para iPhone):</strong> 50 chamadas de IA por instalação estão incluídas no preço de compra; podem comprar-se mais através de uma compra única opcional (sem subscrição, os créditos não expiram). Tudo o resto na app não tem custos adicionais. Quando os créditos acabam, tudo continua a funcionar exceto as funções de IA.</li>
 <li><strong>Dados:</strong> Tudo fica no seu dispositivo enquanto não ativar a nuvem. Sem publicidade, sem rastreamento, sem conta de utilizador. Detalhes na <a href="datenschutz.html">política de privacidade</a> (em alemão).</li>
+<li><strong>Digitalização do rótulo e pesquisa seguinte:</strong> Uma digitalização de rótulo precisa de uma chamada à IA. Se depois arrancar automaticamente a pesquisa de preço e informações, soma-se uma segunda chamada. O verso da mesma digitalização não é cobrado à parte quando a app o indica no aviso («Não gasta mais um crédito de IA») – nem sequer com o crédito esgotado.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

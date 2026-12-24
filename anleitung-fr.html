@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← Vers la cave</a> &nbsp;·&nbsp; </span><a href="support.html">← Retour à l'assistance</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html" selected>Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Guide d'utilisation – Weinkeller</h1>
-<p><small>Mis à jour : 29 novembre 2026 · Version de l'app 2.0</small></p>
+<p><small>Mis à jour : 24 décembre 2026 · Version de l'app 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Fenêtre de dégustation :</strong> Dès que vous saisissez le millésime, l'app règle « Boire dès » sur <strong>millésime + 1</strong>. « Boire jusqu'à » dépend du type de vin et du cépage (un rouge se garde plus longtemps qu'un rosé). Vous pouvez modifier les deux à tout moment.</li>
 <li><strong>Stock, Min et Max :</strong> Si vous indiquez un minimum, l'app vous avertit quand le stock passe en dessous et propose de mettre le vin sur la liste de souhaits (<a href="#cellar">section 3</a>).</li>
 <li><strong>Photo personnelle :</strong> « Prendre / choisir une photo » joint une photo au vin. L'IA repère la bouteille sur la photo (cela utilise un appel à l'IA) ; ensuite, l'app détoure la bouteille, supprime ce qui se trouve à côté, la redresse et la place au centre d'un fond clair et sobre avec une ombre douce. Le détourage lui-même s'effectue sur votre appareil avec un petit modèle intégré. Si aucune bouteille n'est trouvée ou si quelque chose ne fonctionne pas, la photo est seulement recadrée autour de la bouteille ou reste telle quelle, et l'app vous le signale. Si le vin a déjà une photo, l'app demande si la nouvelle doit la remplacer. La photo reste sur cet appareil et est incluse dans la sauvegarde JSON. Lorsque le stockage cloud est activé, vous choisissez pour chaque photo si elle est enregistrée « Dans le cloud (sur tous les appareils) » ou « Uniquement sur ce téléphone ».</li>
+<li><strong>Teneur en alcool :</strong> facultative, en % vol. (par ex. 13,5 ; virgule ou point). Elle apparaît sur la fiche du vin et dans la liste. L'app n'accepte pas les valeurs inférieures à 0,5 ou supérieures à 99.</li>
 </ul>
 <h3>b) Scanner l'étiquette (IA)</h3>
 <p>Touchez <em>Scanner l'étiquette (IA)</em> et photographiez l'étiquette de la bouteille. L'IA lit le nom, le millésime, le type, la région, le pays et le cépage, et estime la fenêtre de dégustation et la température de service. Vérifiez les valeurs et enregistrez. Avant la première utilisation, l'app demande votre consentement (<a href="#privacy">section 13</a>). La photo du scan de l'étiquette est aussi conservée comme photo personnelle du vin : la bouteille est repérée dans le même appel à l'IA (sans surcoût), détourée, redressée et centrée. Si le vin a déjà une photo, l'app demande si elle doit être remplacée.</p>
-<p><strong>Il manque encore quelque chose ?</strong> Si le millésime, le cépage, la région ou le pays manquent après le scan (le millésime figure souvent uniquement au dos), un message avec <em>Scanner le dos</em> apparaît. Photographiez le dos de l'étiquette : l'IA analyse les deux faces ensemble et ne remplit que les champs <strong>vides</strong> ; ce que le scan ou vous avez déjà saisi reste inchangé. Si un nouveau millésime s'ajoute, l'application recalcule aussi la fenêtre de dégustation. <em>Pas nécessaire</em> masque le message. Si vous scannez le dos juste après (dans les 9 minutes), il compte dans l'application iPhone comme faisant partie du même scan et ne consomme pas de crédit IA supplémentaire. Les deux photos sont envoyées à l'IA pour cela, comme lors du premier scan.</p>
+<p>Si la <strong>teneur en alcool</strong> est imprimée sur l'étiquette, l'IA la lit aussi. Elle ne la devine jamais : si elle n'est pas imprimée, le champ reste vide.</p>
+<p><strong>Il manque encore quelque chose ?</strong> Si le millésime, le cépage, la région ou le pays manquent après le scan (le millésime figure souvent uniquement au dos), un message avec <em>Scanner le dos</em> apparaît. Photographiez le dos de l'étiquette : l'IA analyse les deux faces ensemble et ne remplit que les champs <strong>vides</strong> ; ce que le scan ou vous avez déjà saisi reste inchangé. Si un nouveau millésime s'ajoute, l'application recalcule aussi la fenêtre de dégustation. <em>Pas nécessaire</em> masque le message. Si vous scannez le dos juste après (dans les 9 minutes), il compte dans l'application iPhone comme faisant partie du même scan et ne consomme pas de crédit IA supplémentaire. Les deux photos sont envoyées à l'IA pour cela, comme lors du premier scan. C'est aussi le cas lorsque la face avant vient d'utiliser votre dernier crédit IA.</p>
+<p><strong>Prix et informations après le scan :</strong> Une fois le millésime reconnu, l'app lance automatiquement la recherche du prix et d'autres informations (la même recherche que <em>Rechercher le vin (IA)</em>, voir d). C'est un deuxième appel à l'IA, qui consomme du crédit IA supplémentaire. Les valeurs lues sur l'étiquette ne changent pas ; la recherche ne remplit que les champs vides. Elle ne démarre pas si un prix est déjà saisi, s'il n'y a pas de consentement pour l'IA, si le crédit est épuisé ou si vous modifiez un vin existant. Si le millésime manque, elle ne démarre qu'après le scan du dos.</p>
 <h3>c) Scanner le code-barres</h3>
 <p>Touchez <em>Scanner le code-barres</em> et placez le code-barres de la bouteille dans le cadre. L'app recherche le numéro dans une base de données de produits gratuite (sans frais, sans crédit IA) et, s'il est trouvé, remplit le <strong>nom, le producteur et le type de vin</strong>. Elle complète le millésime à partir du nom ou vous le demande.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. La cave</h2>
 
+<h3>La page principale</h3>
+<p>La page principale est organisée en groupes :</p>
+<ul>
+<li><strong>Actions :</strong> trois boutons – <em>Que boire ce soir ?</em>, <em>Vérifier en magasin</em> et <em>Dégustations</em>.</li>
+<li><strong>Type de vin :</strong> les filtres par type de vin (voir ci-dessous).</li>
+<li><strong>Tri :</strong> le champ de sélection et le bouton <em>Liste</em> sont sur la même ligne. À côté apparaît <em>À racheter</em> (avec le nombre de vins à racheter) dès que vous avez saisi un minimum/maximum pour un vin.</li>
+</ul>
 <h3>Rechercher, filtrer, trier</h3>
 <ul>
 <li><strong>Recherche</strong> en haut : trouve les vins par nom, région, pays et cépage.</li>
@@ -104,6 +114,7 @@
 <h3>La carte du vin</h3>
 <p>La carte affiche le nom, le millésime, le cépage, la note (étoiles), la région et le pays (touchez pour ouvrir une carte ou les régions viticoles du pays), le nombre de bouteilles, la <strong>température de service</strong> (🌡), les <strong>emplacements</strong> (touchez pour aller au casier) et une <strong>barre de maturité</strong> aux couleurs Jeune, Optimal, Apogée, Dépassé. Le symbole du cépage ouvre Wikipedia pour ce cépage.</p>
 <p>En bas de la carte : <em>Modifier</em>, <em>Boire</em> et 🗑 (supprimer le vin).</p>
+<p><strong>Image de la bouteille :</strong> Touchez l'image de la bouteille (fiche ou liste) pour la voir en taille réelle. Si vous avez joint votre propre photo, l'app affiche celle-ci, sinon l'image du web (version web uniquement). Touchez la grande image pour la refermer.</p>
 <h3>Stock, Min/Max et la liste de courses</h3>
 <p>Si vous indiquez un minimum (et éventuellement un maximum) pour un vin, la carte affiche « Stock · Min · Max » et vous avertit par ⚠ quand vous êtes en dessous. Le bouton <em>À racheter</em> ouvre la <strong>liste de courses</strong> : elle recense tous les vins sous leur minimum (la cible est le maximum, sinon le minimum). Vous pouvez partager ou copier la liste, ou mettre les vins sur la liste de souhaits.</p>
 <h3>Suggestions de plats (IA)</h3>
@@ -121,7 +132,7 @@
 <p>Avec <em>Ajouter à la liste de souhaits</em> ou <em>Acheter &amp; ranger</em>, vous reprenez la bouteille directement. Le formulaire est déjà prérempli ; pour un vin que vous avez déjà, avec le cépage et la région, et le millésime reste à saisir. Le numéro du code-barres est enregistré avec le vin pour que l'appli le reconnaisse tout de suite la prochaine fois.</p>
 <p>Bon à savoir : un code-barres n'indique pas le millésime. Si l'appli ne connaît pas le numéro grâce à vous, elle interroge la base de données de codes-barres pour obtenir le nom et le compare avec vos vins (alors tous millésimes confondus, et l'appli vous le signale). Cela ne coûte aucun crédit d'IA et demande une connexion Internet ; sans connexion, l'appli ne vérifie que ce qui est enregistré sur l'appareil. Tous les vins ne figurent pas dans la base de données. L'appli indique alors « Aucun vin connu pour ce code-barres », et vous pouvez quand même le noter ou l'ajouter.</p>
 <p><strong>Code-barres inconnu ?</strong> Appuyez sur <em>Associer à un vin existant</em>, choisissez le vin dans votre cave, votre liste de souhaits ou votre historique, et le code-barres est enregistré avec ce vin. Au prochain scan, l'appli reconnaît tout de suite la bouteille. Si le vin a déjà un autre code-barres, l'appli demande si elle doit le remplacer.</p>
-<h3>Dégustations</h3>
+<h3 id="tasting">Dégustations</h3>
 <p>Avec <em>🥂 Dégustations</em> dans la cave (à côté de <em>Que boire ce soir ?</em>), vous planifiez et organisez une soirée dégustation :</p>
 <ul>
 <li><strong>Planifier :</strong> titre, date, lieu et thème ; choisissez des vins dans votre cave (ou ajoutez un vin à la main), définissez l'ordre avec ▲ ▼ et le nombre de bouteilles par vin.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF :</strong> une fiche de dégustation imprimable (vins dans l'ordre, cases pour les étoiles, lignes pour les remarques) et le résultat en PDF.</li>
 <li><strong>Clôturer :</strong> choisissez quels vins ont vraiment été bus ; ces bouteilles sont retirées de votre stock et ajoutées à l'historique (occasion « Dégustation », invités, note moyenne).</li>
 </ul>
+
+<h3>Choisir des vins de la cave</h3>
+<p>Après <em>+ Vin de la cave</em>, vous choisissez <strong>plusieurs vins à la fois</strong> :</p>
+<ul>
+<li><strong>Liste :</strong> Touchez les vins ; ils reçoivent une coche. Avec la recherche (nom, millésime, cépage, région, pays) et les filtres par <em>Type de vin</em> et état de maturité, vous réduisez la liste. Chaque ligne indique l'emplacement et les bouteilles libres. Le bouton en bas compte avec vous (« Ajouter 3 ») et reste bloqué sans sélection. Les vins déjà choisis n'apparaissent plus.</li>
+<li><strong>Choisir dans les étagères :</strong> L'app passe aux casiers. Touchez-y la bouteille voulue : c'est exactement cette bouteille qui part dans la dégustation, et son emplacement devient vide. Si vous touchez un autre emplacement du même vin, la quantité augmente. <em>Terminé · n</em> vous ramène à la dégustation.</li>
+<li><strong>Choisir selon la maturité :</strong> L'app passe à la vue de maturité. Un appui sur un vin prend une bouteille pour la dégustation, un second appui la retire. Si vous changez de zone, la sélection se termine ; les vins choisis restent dans la dégustation.</li>
+</ul>
+<h3>L'emplacement « Dégustation »</h3>
+<p>Pour chaque vin d'une dégustation non clôturée, l'app réserve des bouteilles sur l'emplacement virtuel <em>Dégustation</em> – autant que la quantité (Bouteilles) que vous réglez, au maximum le stock. Elle prend d'abord des bouteilles sans place dans les casiers, puis des bouteilles des casiers ; leur emplacement se libère. Le stock ne change pas. L'emplacement affiché est alors « … · Dégustation », et la fiche du vin montre <em>Dégustation</em> ; un appui ouvre la dégustation. Dans <em>Casiers</em>, une section <em>Dégustation</em> dédiée liste les bouteilles réservées.</p>
+<p><strong>Retour automatique :</strong> Si vous retirez un vin de la dégustation, réduisez la quantité ou supprimez la dégustation, les bouteilles retournent à leur ancienne place. En <em>clôturant</em>, les bouteilles que vous déduisez comme bues sont retirées du stock et inscrites à l'historique avec l'emplacement « Dégustation » ; les autres retournent. Si une ancienne place est entre-temps occupée, la bouteille reste sans place (« non rangée ») et l'app indique : « Remises dans l'étagère : n · sans place libre : m ».</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Boire un vin</h2>
@@ -242,6 +264,7 @@
 <tr><td>Dans le presse-papiers</td><td>Copier une liste en texte</td></tr>
 <tr><td>Importer JSON / CSV / Excel</td><td>Restaurer une sauvegarde ou importer un tableau</td></tr>
 </tbody></table>
+<p>La dernière colonne du tableau est <em>Alcool (% vol.)</em>. À l'import (CSV et Excel), la colonne est relue ; les anciens fichiers sans cette colonne peuvent toujours être importés.</p>
 <div class="tip"><strong>Faites régulièrement une sauvegarde JSON.</strong> L'import JSON remplace la cave par la sauvegarde (l'app demande d'abord). Sur un nouvel appareil, cela restaure tout. Vous pouvez aussi utiliser la synchronisation cloud (<a href="#sync">section 12</a>).</div>
 <p>Dans l’app iPhone, la sauvegarde peut s’exécuter automatiquement : <em>Réglages › Sauvegarde des données</em> (<a href="#setup">section 11</a>).</p>
 <h3>Annuler</h3>
@@ -314,6 +337,7 @@
 <li><strong>Le scan de code-barres</strong> envoie seulement le numéro à une base de données de produits gratuite et ne coûte aucun crédit IA.</li>
 <li><strong>Coûts (app iPhone) :</strong> 50 appels d'IA par installation sont inclus dans le prix d'achat ; il est possible d'en acheter d'autres via un achat unique facultatif (sans abonnement, les crédits n'expirent pas). Tout le reste de l'app est gratuit. Quand les crédits sont épuisés, tout continue de fonctionner sauf les fonctions d'IA.</li>
 <li><strong>Données :</strong> Tout reste sur votre appareil tant que vous n'activez pas le cloud. Pas de publicité, pas de suivi, pas de compte utilisateur. Détails dans la <a href="datenschutz.html">politique de confidentialité</a> (en allemand).</li>
+<li><strong>Scan d'étiquette et recherche qui suit :</strong> Un scan d'étiquette nécessite un appel à l'IA. Si la recherche du prix et des informations démarre ensuite automatiquement, un deuxième appel s'ajoute. Le dos du même scan n'est pas facturé en plus lorsque l'app l'indique dans l'avis (« Cela ne consomme pas de crédit IA supplémentaire ») – même avec un crédit épuisé.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← A la bodega</a> &nbsp;·&nbsp; </span><a href="support.html">← Volver al soporte</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html" selected>Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Guía de usuario – Weinkeller</h1>
-<p><small>Actualizado: 29 de noviembre de 2026 · Versión de la app 2.0</small></p>
+<p><small>Actualizado: 24 de diciembre de 2026 · Versión de la app 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Ventana de consumo:</strong> En cuanto introduces la añada, la app pone “Beber desde” en <strong>añada + 1</strong>. “Beber hasta” depende del tipo de vino y de la uva (un tinto aguanta más que un rosado). Puedes cambiar ambos en cualquier momento.</li>
 <li><strong>Existencias, Mín y Máx:</strong> Si indicas un mínimo, la app te avisa cuando las existencias bajan de él y te ofrece añadir el vino a la lista de deseos (<a href="#cellar">apartado 3</a>).</li>
 <li><strong>Foto propia:</strong> “Hacer / elegir foto” adjunta una foto al vino. La IA encuentra la botella en la foto (esto usa una llamada a la IA); después, la app recorta la botella del fondo, elimina lo que hay a su lado, la endereza y la coloca centrada sobre un fondo claro y sereno con una sombra suave. El recorte en sí se hace en tu dispositivo con un pequeño modelo integrado. Si no se encuentra ninguna botella o algo no funciona, la foto solo se recorta alrededor de la botella o se queda como está, y la app te lo indica. Si el vino ya tiene una foto, la app pregunta si la nueva debe sustituirla. La foto se queda en este dispositivo y se incluye en la copia JSON. Con el almacenamiento en la nube activado, eliges para cada foto si se guarda “En la nube (en todos los dispositivos)” o “Solo en este móvil”.</li>
+<li><strong>Graduación alcohólica:</strong> opcional, en % vol. (p. ej., 13,5; con coma o punto). Aparece en la ficha del vino y en la lista. La app no acepta valores inferiores a 0,5 ni superiores a 99.</li>
 </ul>
 <h3>b) Escanear etiqueta (IA)</h3>
 <p>Toca <em>Escanear etiqueta (IA)</em> y fotografía la etiqueta de la botella. La IA lee nombre, añada, tipo, región, país y uva, y estima la ventana de consumo y la temperatura de servicio. Revisa los valores y guarda. Antes del primer uso, la app te pide tu consentimiento (<a href="#privacy">apartado 13</a>). La foto del escaneo de la etiqueta se guarda también como foto propia del vino: la botella se encuentra en la misma llamada a la IA (sin coste adicional), se recorta del fondo, se endereza y se centra. Si el vino ya tiene una foto, la app pregunta si debe sustituirla.</p>
-<p><strong>¿Aún falta algo?</strong> Si tras el escaneo faltan la añada, la uva, la región o el país (la añada suele estar solo en la contraetiqueta), aparece un aviso con <em>Escanear contraetiqueta</em>. Fotografía el reverso de la etiqueta: la IA analiza ambas caras juntas y rellena solo los campos <strong>vacíos</strong>; lo que ya haya puesto el escaneo o lo que hayas escrito tú no cambia. Si llega una añada nueva, la app recalcula también la ventana de consumo. Con <em>No hace falta</em> ocultas el aviso. Si escaneas el reverso enseguida (en un máximo de 9 minutos), en la app para iPhone cuenta como parte del mismo escaneo y no gasta más crédito de IA. Para ello se envían ambas fotos a la IA, igual que en el primer escaneo.</p>
+<p>Si la <strong>graduación alcohólica</strong> está impresa en la etiqueta, la IA también la lee. Nunca la estima: si no está impresa, el campo queda vacío.</p>
+<p><strong>¿Aún falta algo?</strong> Si tras el escaneo faltan la añada, la uva, la región o el país (la añada suele estar solo en la contraetiqueta), aparece un aviso con <em>Escanear contraetiqueta</em>. Fotografía el reverso de la etiqueta: la IA analiza ambas caras juntas y rellena solo los campos <strong>vacíos</strong>; lo que ya haya puesto el escaneo o lo que hayas escrito tú no cambia. Si llega una añada nueva, la app recalcula también la ventana de consumo. Con <em>No hace falta</em> ocultas el aviso. Si escaneas el reverso enseguida (en un máximo de 9 minutos), en la app para iPhone cuenta como parte del mismo escaneo y no gasta más crédito de IA. Para ello se envían ambas fotos a la IA, igual que en el primer escaneo. Esto también vale cuando la etiqueta frontal acaba de gastar tu último crédito de IA.</p>
+<p><strong>Precio e información tras el escaneo:</strong> Cuando se reconoce la añada, la app inicia automáticamente la búsqueda del precio y otros datos (la misma búsqueda que <em>Buscar vino (IA)</em>, véase d). Es una segunda llamada a la IA y gasta crédito de IA adicional. Los valores leídos de la etiqueta no cambian; la búsqueda solo rellena campos vacíos. No se inicia si ya hay un precio, si no has dado tu consentimiento para la IA, si el crédito se ha agotado o si estás editando un vino existente. Si falta la añada, se inicia solo después de escanear la contraetiqueta.</p>
 <h3>c) Escanear código de barras</h3>
 <p>Toca <em>Escanear código de barras</em> y coloca el código de barras de la botella dentro del marco. La app busca el número en una base de datos de productos gratuita (sin coste y sin crédito de IA) y, si lo encuentra, rellena <strong>nombre, productor y tipo de vino</strong>. Completa la añada a partir del nombre o te la pregunta.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. La bodega</h2>
 
+<h3>La página principal</h3>
+<p>La página principal está organizada en grupos:</p>
+<ul>
+<li><strong>Acciones:</strong> tres botones: <em>¿Qué va bien hoy?</em>, <em>Comprobar en tienda</em> y <em>Catas</em>.</li>
+<li><strong>Tipo de vino:</strong> los filtros por tipo de vino (véase abajo).</li>
+<li><strong>Orden:</strong> el campo de selección y el botón <em>Lista</em> están en la misma fila. Al lado aparece <em>Reponer</em> (con el número de vinos que hay que volver a comprar) en cuanto has indicado un mínimo/máximo en algún vino.</li>
+</ul>
 <h3>Buscar, filtrar, ordenar</h3>
 <ul>
 <li><strong>Búsqueda</strong> en la parte superior: encuentra vinos por nombre, región, país y uva.</li>
@@ -104,6 +114,7 @@
 <h3>La ficha del vino</h3>
 <p>La ficha muestra nombre, añada, uva, valoración (estrellas), región y país (toca para abrir un mapa o las regiones vinícolas del país), el número de botellas, la <strong>temperatura de servicio</strong> (🌡), los <strong>huecos</strong> (toca para ir al estante) y una <strong>barra de madurez</strong> con los colores Joven, Óptimo, Pico, Pasado. El símbolo de la uva abre Wikipedia con la información de esa uva.</p>
 <p>En la parte inferior de la ficha: <em>Editar</em>, <em>Beber</em> y 🗑 (eliminar vino).</p>
+<p><strong>Imagen de la botella:</strong> Toca la imagen de la botella (ficha o lista) para verla a tamaño completo. Si has adjuntado una foto propia, la app muestra esa; si no, la imagen de internet (solo en la versión web). Toca la imagen grande para cerrarla.</p>
 <h3>Existencias, Mín/Máx y la lista de la compra</h3>
 <p>Si indicas un mínimo (y, opcionalmente, un máximo) para un vino, la ficha muestra “Existencias · Mín · Máx” y te avisa con ⚠ cuando estás por debajo. El botón <em>Reponer</em> abre la <strong>lista de la compra</strong>: incluye todos los vinos por debajo de su mínimo (el objetivo es el máximo; si no hay, el mínimo). Puedes compartir o copiar la lista, o añadir los vinos a la lista de deseos.</p>
 <h3>Sugerencias de platos (IA)</h3>
@@ -121,7 +132,7 @@
 <p>Con <em>A la lista de deseos</em> o <em>Comprar y guardar</em> te quedas con la botella directamente. El formulario ya viene rellenado; en un vino que ya tienes, con uva y región, y el año de la cosecha lo introduces tú. El número del código de barras se guarda con el vino para que la app lo reconozca enseguida la próxima vez.</p>
 <p>Conviene saber: un código de barras no indica la añada. Si la app no conoce el número por ti, consulta el nombre en la base de datos de códigos de barras y lo compara con tus vinos (entonces entre todas las añadas, y la app te lo indica). Esto no gasta crédito de IA y necesita internet; sin conexión, la app solo comprueba lo que hay en el dispositivo. No todos los vinos están en la base de datos. Entonces la app avisa de que no se conoce ningún vino para este código de barras, y aun así puedes anotarlo o añadirlo.</p>
 <p><strong>¿Código de barras desconocido?</strong> Toca <em>Asignar a un vino existente</em>, elige el vino de tu bodega, de tu lista de deseos o de tu historial, y el código de barras se guarda con ese vino. La próxima vez que lo escanees, la app reconocerá la botella enseguida. Si el vino ya tiene otro código de barras, la app te pregunta si quieres sustituirlo.</p>
-<h3>Catas de vino</h3>
+<h3 id="tasting">Catas de vino</h3>
 <p>Con <em>🥂 Catas</em> en la bodega (junto a <em>¿Qué va bien hoy?</em>) planificas y organizas una velada de cata:</p>
 <ul>
 <li><strong>Planificar:</strong> título, fecha, lugar y tema; elige vinos de tu bodega (o añade un vino a mano), fija el orden con ▲ ▼ y ajusta el número de botellas de cada vino.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> una hoja de cata imprimible (vinos en orden, casillas para las estrellas, líneas para las notas) y el resultado en PDF.</li>
 <li><strong>Finalizar:</strong> elige qué vinos se bebieron de verdad; esas botellas se descuentan de tu stock y se añaden al historial (ocasión “Cata”, invitados, valoración media).</li>
 </ul>
+
+<h3>Elegir vinos de la bodega</h3>
+<p>Tras <em>+ Vino de la bodega</em> eliges <strong>varios vinos a la vez</strong>:</p>
+<ul>
+<li><strong>Lista:</strong> Toca los vinos; se marcan con una señal. Con la búsqueda (nombre, añada, uva, región, país) y los filtros por <em>Tipo de vino</em> y estado de madurez acotas la lista. Cada fila muestra el lugar de almacenamiento y las botellas libres. El botón de abajo cuenta contigo («Añadir 3») y está desactivado sin selección. Los vinos ya elegidos no vuelven a aparecer.</li>
+<li><strong>Elegir de los estantes:</strong> La app pasa a los estantes. Toca allí la botella que quieres: justo esa botella entra en la cata y su hueco queda vacío. Si tocas otro hueco del mismo vino, aumenta la cantidad. <em>Listo · n</em> te devuelve a la cata.</li>
+<li><strong>Elegir por madurez:</strong> La app pasa a la vista de madurez. Un toque en un vino mete una botella en la cata; un segundo toque la saca de nuevo. Si cambias de apartado, termina la selección; los vinos elegidos se quedan en la cata.</li>
+</ul>
+<h3>El lugar de almacenamiento «Cata de vino»</h3>
+<p>Por cada vino de una cata aún no finalizada, la app reserva botellas en el lugar de almacenamiento virtual <em>Cata de vino</em>: tantas como indiques en la cantidad (Botellas), como máximo las existencias. Primero toma botellas sin hueco en el estante y después botellas del estante; su hueco queda libre. Las existencias no cambian. Como ubicación aparece «… · Cata de vino» y la ficha del vino muestra <em>Cata de vino</em>; al tocarlo se abre la cata. En <em>Estantes</em>, una sección propia <em>Cata de vino</em> enumera las botellas reservadas.</p>
+<p><strong>Devolución automática:</strong> Si quitas un vino de la cata, reduces la cantidad o borras la cata, las botellas vuelven a su antiguo sitio. Al <em>finalizar</em>, las botellas que descuentas como bebidas salen de las existencias y pasan al historial con el lugar «Cata de vino»; las demás vuelven. Si un sitio antiguo se ha ocupado entretanto, la botella se queda sin sitio («sin colocar») y la app avisa: «De vuelta en el estante: n · sin hueco libre: m».</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Beber un vino</h2>
@@ -242,6 +264,7 @@
 <tr><td>Al portapapeles</td><td>Copiar una lista de texto</td></tr>
 <tr><td>Importar JSON / CSV / Excel</td><td>Restaurar una copia o leer una tabla</td></tr>
 </tbody></table>
+<p>La tabla tiene como última columna <em>Alcohol (% vol.)</em>. Al importar (CSV y Excel) se vuelve a leer esa columna; los archivos antiguos sin ella se pueden seguir importando.</p>
 <div class="tip"><strong>Haz una copia JSON con regularidad.</strong> La importación de JSON sustituye la bodega por la copia (la app pregunta antes). En un dispositivo nuevo, esto lo restaura todo. Como alternativa, usa la sincronización en la nube (<a href="#sync">apartado 12</a>).</div>
 <p>En la app para iPhone la copia puede hacerse automáticamente: <em>Ajustes › Copia de seguridad de datos</em> (<a href="#setup">sección 11</a>).</p>
 <h3>Deshacer</h3>
@@ -314,6 +337,7 @@
 <li><strong>El escaneo de códigos de barras</strong> solo envía el número a una base de datos de productos gratuita y no consume crédito de IA.</li>
 <li><strong>Costes (app para iPhone):</strong> 50 llamadas a la IA por instalación están incluidas en el precio de compra; se pueden comprar más como compra única opcional (sin suscripción, los créditos no caducan). Todo lo demás de la app no cuesta nada extra. Cuando se agotan los créditos, todo sigue funcionando salvo las funciones de IA.</li>
 <li><strong>Datos:</strong> Todo se queda en tu dispositivo mientras no actives la nube. Sin anuncios, sin seguimiento, sin cuenta de usuario. Detalles en la <a href="datenschutz.html">política de privacidad</a> (en alemán).</li>
+<li><strong>Escaneo de etiqueta y búsqueda posterior:</strong> Un escaneo de etiqueta necesita una llamada a la IA. Si después se inicia automáticamente la búsqueda de precio y datos, se añade una segunda llamada. La contraetiqueta del mismo escaneo no se cobra aparte cuando la app lo indica en el aviso («No gasta otro crédito de IA»), ni siquiera con el crédito agotado.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

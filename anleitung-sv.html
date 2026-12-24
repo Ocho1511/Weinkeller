@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← Till källaren</a> &nbsp;·&nbsp; </span><a href="support.html">← Tillbaka till supporten</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html" selected>Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Användarguide – Weinkeller</h1>
-<p><small>Uppdaterad: 29 november 2026 · Appversion 2.0</small></p>
+<p><small>Uppdaterad: 24 december 2026 · Appversion 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Dryckesfönster:</strong> Så snart du anger årgången sätter appen ”Drick från” till <strong>årgång + 1</strong>. ”Drick till” beror på vintyp och druva (ett rödvin håller längre än ett rosé). Du kan ändra båda när som helst.</li>
 <li><strong>Lager, Min och Max:</strong> Anger du ett minimum varnar appen när lagret understiger det och erbjuder att lägga vinet på önskelistan (<a href="#cellar">avsnitt 3</a>).</li>
 <li><strong>Eget foto:</strong> ”Ta / välj foto” bifogar ett foto till vinet. AI:n hittar flaskan på fotot (det använder ett AI-anrop); därefter frilägger appen flaskan från bakgrunden, tar bort det som står bredvid den, rätar upp den och placerar den centrerat på en lugn ljus bakgrund med mjuk skugga. Själva frilägget görs på din enhet med en liten inbyggd modell. Hittas ingen flaska eller fungerar något inte beskärs fotot bara kring flaskan eller förblir oförändrat, och appen berättar det för dig. Har vinet redan ett foto frågar appen om det nya ska ersätta det. Fotot stannar på den här enheten och ingår i JSON-säkerhetskopian. Med molnlagring påslagen väljer du per foto om det sparas ”I molnet” (på alla enheter) eller ”Bara på den här telefonen”.</li>
+<li><strong>Alkoholhalt:</strong> valfri, i % vol. (t.ex. 13,5; komma eller punkt). Den visas på vinkortet och i listan. Värden under 0,5 eller över 99 godtar appen inte.</li>
 </ul>
 <h3>b) Skanna etikett (AI)</h3>
 <p>Tryck på <em>Skanna etikett (AI)</em> och fotografera flaskans etikett. AI:n läser av namn, årgång, typ, region, land och druva och uppskattar dryckesfönster och serveringstemperatur. Kontrollera värdena och spara. Före första användningen ber appen om ditt samtycke (<a href="#privacy">avsnitt 13</a>). Fotot från etikettskanningen sparas samtidigt som vinets eget foto: flaskan hittas i samma AI-anrop (utan extra kostnad), frilägs från bakgrunden, rätas upp och centreras. Har vinet redan ett foto frågar appen om det ska ersättas.</p>
-<p><strong>Saknas något?</strong> Om årgång, druva, region eller land saknas efter skanningen (årgången står ofta bara på baksidan) visas en ruta med <em>Skanna baksidan</em>. Fotografera etikettens baksida: AI:n läser båda sidorna tillsammans och fyller bara i <strong>tomma</strong> fält; det som skanningen eller du redan har skrivit in ändras inte. Kommer en ny årgång till räknar appen även om dryckesfönstret. Med <em>Behövs inte</em> döljer du rutan. Skannar du baksidan direkt efteråt (inom 9 minuter) räknas den i iPhone-appen till samma skanning och kostar ingen ny AI-kredit. Båda bilderna skickas då till AI:n, precis som vid första skanningen.</p>
+<p>Står <strong>alkoholhalten</strong> på etiketten läser AI:n den också. Den gissar aldrig: är den inte tryckt förblir fältet tomt.</p>
+<p><strong>Saknas något?</strong> Om årgång, druva, region eller land saknas efter skanningen (årgången står ofta bara på baksidan) visas en ruta med <em>Skanna baksidan</em>. Fotografera etikettens baksida: AI:n läser båda sidorna tillsammans och fyller bara i <strong>tomma</strong> fält; det som skanningen eller du redan har skrivit in ändras inte. Kommer en ny årgång till räknar appen även om dryckesfönstret. Med <em>Behövs inte</em> döljer du rutan. Skannar du baksidan direkt efteråt (inom 9 minuter) räknas den i iPhone-appen till samma skanning och kostar ingen ny AI-kredit. Båda bilderna skickas då till AI:n, precis som vid första skanningen. Det gäller även när framsidan just har använt din sista AI-kredit.</p>
+<p><strong>Pris och uppgifter efter skanningen:</strong> När årgången har känts igen startar appen automatiskt sökningen efter pris och fler uppgifter (samma sökning som <em>Slå upp vin (AI)</em>, se d). Det är ett andra AI-anrop och det förbrukar extra AI-kredit. Värden som lästs från etiketten ändras inte; sökningen fyller bara tomma fält. Den startar inte om ett pris redan är ifyllt, om du inte har lämnat AI-samtycke, om krediten är slut eller om du redigerar ett befintligt vin. Saknas årgången startar den först efter att baksidan skannats.</p>
 <h3>c) Skanna streckkod</h3>
 <p>Tryck på <em>Skanna streckkod</em> och håll flaskans streckkod inom ramen. Appen slår upp numret i en gratis produktdatabas (kostnadsfritt, ingen AI-kredit) och fyller, om den hittas, i <strong>namn, producent och vintyp</strong>. Årgången kompletteras från namnet, annars frågar appen efter den.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. Källaren</h2>
 
+<h3>Startsidan</h3>
+<p>Startsidan är indelad i grupper:</p>
+<ul>
+<li><strong>Åtgärder:</strong> tre knappar – <em>Vad passar ikväll?</em>, <em>Kolla i butiken</em> och <em>Provningar</em>.</li>
+<li><strong>Vintyp:</strong> filtren efter vintyp (se nedan).</li>
+<li><strong>Sortering:</strong> urvalsfältet och knappen <em>Lista</em> står på samma rad. Bredvid dem visas <em>Köp igen</em> (med antalet viner som bör köpas om) så snart du har angett min/max för något vin.</li>
+</ul>
 <h3>Sök, filtrera, sortera</h3>
 <ul>
 <li><strong>Sök</strong> högst upp: hittar viner efter namn, region, land och druva.</li>
@@ -104,6 +114,7 @@
 <h3>Vinkortet</h3>
 <p>Kortet visar namn, årgång, druva, betyg (stjärnor), region och land (tryck för att öppna en karta eller landets vinregioner), antal flaskor, <strong>serveringstemperaturen</strong> (🌡), <strong>lagringsplatserna</strong> (tryck för att hoppa till hyllan) och ett <strong>mognadsfält</strong> i färgerna Ungt, Optimalt, Topp, Överskridet. Druvsymbolen öppnar Wikipedia för druvan.</p>
 <p>Längst ned på kortet: <em>Redigera</em>, <em>Drick</em> och 🗑 (ta bort vin).</p>
+<p><strong>Flaskbild:</strong> Tryck på bilden av flaskan (kort eller lista) för att se den i full storlek. Har du lagt till ett eget foto visar appen det, annars bilden från nätet (bara i webbversionen). Tryck på den stora bilden för att stänga den.</p>
 <h3>Lager, Min/Max och inköpslistan</h3>
 <p>Anger du ett minimum (och eventuellt ett maximum) för ett vin visar kortet ”Lager · Min · Max” och varnar med ⚠ när du ligger under. Knappen <em>Köp igen</em> öppnar <strong>inköpslistan</strong>: den listar alla viner under sitt minimum (målet är maximum, annars minimum). Du kan dela eller kopiera listan, eller lägga vinerna på önskelistan.</p>
 <h3>Måltidsförslag (AI)</h3>
@@ -121,7 +132,7 @@
 <p>Med <em>Till önskelistan</em> eller <em>Köp &amp; lagra</em> tar du över flaskan direkt. Formuläret är redan ifyllt; för ett vin du redan har med druva och region, och årgången lämnas åt dig att fylla i. Streckkodens nummer sparas med vinet så att appen känner igen det direkt nästa gång.</p>
 <p>Bra att veta: en streckkod anger ingen årgång. Känner appen inte igen numret från dig frågar den streckkodsdatabasen efter namnet och jämför det med dina viner (då över alla årgångar, och appen säger till om det). Det kostar ingen AI-kredit och kräver internet; utan uppkoppling kontrollerar appen bara det som finns på enheten. Inte alla viner finns i databasen. Då meddelar appen att inget vin är känt för den här streckkoden, och du kan ändå notera det eller lägga till det.</p>
 <p><strong>Okänd streckkod?</strong> Tryck på <em>Koppla till ett befintligt vin</em>, välj vinet från din vinkällare, din önskelista eller din historik, så sparas streckkoden på det vinet. Nästa gång du skannar den känner appen igen flaskan direkt. Om vinet redan har en annan streckkod frågar appen om den ska ersättas.</p>
-<h3>Vinprovningar</h3>
+<h3 id="tasting">Vinprovningar</h3>
 <p>Med <em>🥂 Provningar</em> i källaren (bredvid <em>Vad passar ikväll?</em>) planerar och håller du en provningskväll:</p>
 <ul>
 <li><strong>Planera:</strong> titel, datum, plats och tema; välj viner från din källare (eller lägg till ett vin manuellt), ställ in ordningen med ▲ ▼ och antal flaskor per vin.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> ett utskrivbart provningsblad (vinerna i ordning, rutor för stjärnor, linjer för anteckningar) och resultatet som PDF.</li>
 <li><strong>Avsluta:</strong> välj vilka viner som verkligen drickits; de flaskorna tas bort från lagret och läggs till i Historik (tillfälle ”Vinprovning”, gäster, medelbetyg).</li>
 </ul>
+
+<h3>Välja viner från källaren</h3>
+<p>Efter <em>+ Vin från källaren</em> väljer du <strong>flera viner på en gång</strong>:</p>
+<ul>
+<li><strong>Lista:</strong> Tryck på vinerna; de får en bock. Med sökningen (namn, årgång, druva, region, land) och filtren för <em>Vintyp</em> och dryckesmognad avgränsar du listan. Varje rad visar förvaringsplats och lediga flaskor. Knappen längst ned räknar med (”Lägg till 3”) och är låst utan urval. Redan valda viner visas inte igen.</li>
+<li><strong>Välj från hyllorna:</strong> Appen växlar till hyllorna. Tryck där på flaskan du vill ha: just den flaskan hamnar i provningen och dess plats blir tom. Trycker du på en annan plats med samma vin ökar antalet. <em>Klar · n</em> tar dig tillbaka till provningen.</li>
+<li><strong>Välj efter dryckesmognad:</strong> Appen växlar till dryckesmognad. Ett tryck på ett vin tar en flaska till provningen, ett andra tryck tar bort den igen. Byter du område avslutas urvalet; de valda vinerna ligger kvar i provningen.</li>
+</ul>
+<h3>Förvaringsplatsen ”Vinprovning”</h3>
+<p>För varje vin i en provning som inte är avslutad bokar appen flaskor till den virtuella förvaringsplatsen <em>Vinprovning</em> – så många som du anger som antal (Flaskor), högst lagersaldot. Först tas flaskor utan hyllplats, därefter flaskor ur hyllan; deras plats blir ledig. Lagersaldot ändras inte. Som förvaringsplats visas då ”… · Vinprovning” och vinkortet visar <em>Vinprovning</em>; ett tryck där öppnar provningen. Under <em>Hyllor</em> listar ett eget avsnitt <em>Vinprovning</em> de bokade flaskorna.</p>
+<p><strong>Bokas tillbaka automatiskt:</strong> Tar du bort ett vin ur provningen, minskar antalet eller raderar provningen går flaskorna tillbaka till sin gamla plats. När du <em>avslutar</em> provningen tas de flaskor du drar av som drucka bort ur lagret och skrivs in i historiken med förvaringsplatsen ”Vinprovning”; övriga går tillbaka. Är en gammal plats under tiden upptagen blir flaskan utan plats (”inte placerad”) och appen meddelar ”Tillbaka i hyllan: n · ingen ledig plats: m”.</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Dricka ett vin</h2>
@@ -242,6 +264,7 @@
 <tr><td>Till urklipp</td><td>Kopiera en textlista</td></tr>
 <tr><td>Importera JSON / CSV / Excel</td><td>Återställ en säkerhetskopia eller läs in en tabell</td></tr>
 </tbody></table>
+<p>Tabellen har <em>Alkoholhalt (% vol.)</em> som sista kolumn. Vid import (CSV och Excel) läses kolumnen in igen; äldre filer utan den här kolumnen kan fortfarande importeras.</p>
 <div class="tip"><strong>Gör en JSON-säkerhetskopia regelbundet.</strong> JSON-importen ersätter källaren med säkerhetskopian (appen frågar först). På en ny enhet återställer det allt. Alternativt kan du använda molnsynk (<a href="#sync">avsnitt 12</a>).</div>
 <p>I iPhone-appen kan säkerhetskopieringen köras automatiskt: <em>Setup › Datasäkerhetskopiering</em> (<a href="#setup">avsnitt 11</a>).</p>
 <h3>Ångra</h3>
@@ -314,6 +337,7 @@
 <li><strong>Streckkodsskanning</strong> skickar bara numret till en gratis produktdatabas och kostar ingen AI-kredit.</li>
 <li><strong>Kostnader (iPhone-appen):</strong> 50 AI-anrop per installation ingår i inköpspriset; fler kan köpas som ett frivilligt engångsköp (ingen prenumeration, krediterna löper inte ut). Allt annat i appen kostar inget extra. När krediterna är slut fungerar allt utom AI-funktionerna.</li>
 <li><strong>Data:</strong> Allt stannar på din enhet så länge du inte aktiverar molnet. Inga annonser, ingen spårning, inget användarkonto. Detaljer i <a href="datenschutz.html">integritetspolicyn</a> (på tyska).</li>
+<li><strong>Etikettskanning och uppföljande sökning:</strong> En etikettskanning kräver ett AI-anrop. Startar sedan sökningen efter pris och uppgifter automatiskt tillkommer ett andra anrop. Baksidan till samma skanning debiteras inte extra när appen anger det i meddelandet (”Det kostar ingen ny AI-kredit”) – inte ens när krediten är slut.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

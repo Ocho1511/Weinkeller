@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← 返回酒窖</a> &nbsp;·&nbsp; </span><a href="support.html">← 返回支持页面</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html" selected>简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>用户指南 – Weinkeller</h1>
-<p><small>更新日期：2026年11月29日 · 应用版本 2.0</small></p>
+<p><small>更新日期：2026年12月24日 · 应用版本 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>适饮期：</strong>一旦输入年份，应用就会把“适饮起”设为<strong>年份 + 1</strong>。“适饮至”则取决于葡萄酒类型和葡萄品种（红葡萄酒比桃红保存得更久）。这两项您随时都可以修改。</li>
 <li><strong>库存、最低和最高：</strong>如果您设置了最低库存，当库存低于该值时应用会提醒您，并提供将这款酒加入心愿单的选项（<a href="#cellar">第 3 节</a>）。</li>
 <li><strong>自己的照片：</strong>通过“拍照 / 选择照片”可以给葡萄酒附上一张照片。AI 会在照片中找到酒瓶（这会使用一次 AI 调用）；随后应用会把酒瓶从背景中抠出，去掉旁边的其他物体，把酒瓶摆正，并放在柔和明亮、带有淡淡阴影的背景正中。抠图本身由内置的小型模型在您的设备上完成。如果没有找到酒瓶或某一步出了问题，照片只会围绕酒瓶进行裁剪或保持原样，应用会告知您。如果这款葡萄酒已经有照片，应用会询问是否用新照片替换。照片保存在本设备上，并包含在 JSON 备份中。开启云端存储后，您可以为每张照片选择保存到“云端（所有设备）”还是“仅此手机”。</li>
+<li><strong>酒精度：</strong>可选，单位为 % vol.（例如 13.5，逗号或小数点均可）。它会显示在酒款卡片和列表中。低于 0.5 或高于 99 的数值应用不会接受。</li>
 </ul>
 <h3>b) 扫描酒标（AI）</h3>
 <p>点按<em>扫描酒标（AI）</em>并拍下酒瓶的酒标。AI 会识别名称、年份、类型、产区、国家和葡萄品种，并估算适饮期和适饮温度。请核对各项数值后保存。首次使用前，应用会征求您的同意（<a href="#privacy">第 13 节</a>）。 酒标扫描的照片也会同时保存为这款葡萄酒自己的照片：酒瓶在同一次 AI 调用中被找到（无需额外费用），然后被抠出、摆正并居中放置。如果这款葡萄酒已经有照片，应用会询问是否替换。</p>
-<p><strong>还缺少信息吗？</strong> 如果扫描后年份、葡萄品种、产区或国家仍为空（年份常常只印在背标上），会出现带有“<em>扫描背标</em>”的提示。请拍摄酒标背面：AI 会同时解读正反两面，只补全<strong>空白</strong>栏位；扫描或你已经填写的内容保持不变。若新增了年份，应用也会重新计算适饮期。点“<em>不需要</em>”可隐藏提示。如果紧接着（9 分钟内）扫描背标，在 iPhone 应用中它算作同一次扫描，不会再消耗 AI 额度。为此两张照片都会像第一次扫描一样发送给 AI。</p>
+<p>如果酒标上印有<strong>酒精度</strong>，AI 也会读取。它从不估算：没有印刷时，该栏保持为空。</p>
+<p><strong>还缺少信息吗？</strong> 如果扫描后年份、葡萄品种、产区或国家仍为空（年份常常只印在背标上），会出现带有“<em>扫描背标</em>”的提示。请拍摄酒标背面：AI 会同时解读正反两面，只补全<strong>空白</strong>栏位；扫描或你已经填写的内容保持不变。若新增了年份，应用也会重新计算适饮期。点“<em>不需要</em>”可隐藏提示。如果紧接着（9 分钟内）扫描背标，在 iPhone 应用中它算作同一次扫描，不会再消耗 AI 额度。为此两张照片都会像第一次扫描一样发送给 AI。即使正面刚好用掉了你最后一次 AI 额度也一样。</p>
+<p><strong>扫描后的价格和信息：</strong>识别出年份后，应用会自动开始查询价格及其他信息（与<em>查询葡萄酒（AI）</em>相同的查询，见 d）。这是第二次 AI 调用，会额外消耗 AI 额度。从酒标读取的值不会改变，查询只填充空白栏。如果已经填写了价格、没有 AI 使用同意、额度已用完，或你正在编辑已有的酒款，则不会开始。如果缺少年份，则要在扫描背标之后才开始。</p>
 <h3>c) 扫描条形码</h3>
 <p>点按<em>扫描条形码</em>，将酒瓶的条形码对准取景框。应用会在免费的商品数据库中查询该号码（不收费，也不消耗 AI 额度），如果找到，就会自动填入<strong>名称、生产商和葡萄酒类型</strong>。年份会从名称中补全，或者向您询问。</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. 酒窖</h2>
 
+<h3>主页</h3>
+<p>主页分为几个组：</p>
+<ul>
+<li><strong>操作：</strong>三个按钮——<em>今天配什么？</em>、<em>店内查询</em>和<em>品酒会</em>。</li>
+<li><strong>葡萄酒类型：</strong>按酒类型筛选（见下文）。</li>
+<li><strong>排序：</strong>选择框和<em>列表</em>按钮在同一行。只要你为某款酒填写了最低/最高库存，旁边就会出现<em>补货</em>（附需要补购的酒款数量）。</li>
+</ul>
 <h3>搜索、筛选、排序</h3>
 <ul>
 <li><strong>搜索</strong>（位于顶部）：可按名称、产区、国家和葡萄品种查找葡萄酒。</li>
@@ -104,6 +114,7 @@
 <h3>葡萄酒卡片</h3>
 <p>卡片会显示名称、年份、葡萄品种、评分（星级）、产区和国家（点按可打开地图或该国的葡萄酒产区）、瓶数、<strong>适饮温度</strong>（🌡）、<strong>存放位置</strong>（点按可跳转到酒架），以及一条<strong>适饮进度条</strong>，其颜色对应尚年轻、最佳、巅峰、已过期。点按葡萄图标会打开该葡萄品种的维基百科（Wikipedia）页面。</p>
 <p>卡片底部有：<em>编辑</em>、<em>饮用</em>和 🗑（删除葡萄酒）。</p>
+<p><strong>酒瓶图片：</strong>点按酒瓶图片（卡片或列表）即可查看大图。如果你附上了自己的照片，应用会显示它，否则显示网上的图片（仅限网页版）。再点按大图即可关闭。</p>
 <h3>库存、最低/最高与购物清单</h3>
 <p>如果您为某款葡萄酒设置了最低库存（也可以再设置最高库存），卡片会显示“库存 · 最低 · 最高”，库存低于最低值时会用 ⚠ 提醒。<em>补货</em>按钮会打开<strong>购物清单</strong>：其中列出所有低于最低库存的葡萄酒（目标数量为最高库存，没有设置时则为最低库存）。您可以分享或复制这份清单，也可以把这些酒加入心愿单。</p>
 <h3>菜肴推荐（AI）</h3>
@@ -121,7 +132,7 @@
 <p>通过<em>加入心愿单</em>或<em>购买并入窖</em>，您可以直接把这瓶酒记录下来。表单已经预先填好；如果是您已有的酒，会带上葡萄品种和产区，年份则留给您自己填写。条形码号码会随这款酒一起保存，下次应用就能立刻认出它。</p>
 <p>温馨提示：条形码里不包含年份。如果应用不认识您录入的号码，会向条形码数据库查询名称，并与您的葡萄酒进行比对（此时会涵盖所有年份，应用会提示您）。这不消耗 AI 额度，但需要联网；没有网络时，应用只会检查本设备上已有的内容。并非每款酒都收录在数据库中。这时应用会提示“该条形码没有对应的葡萄酒信息”，您仍然可以先记下来或直接入窖。</p>
 <p><strong>条形码未知？</strong>点按<em>关联到已有的葡萄酒</em>，从您的酒窖、心愿单或历史记录中选择这款酒，条形码就会随这款酒一起保存。下次扫描时，应用会立刻认出这瓶酒。如果这款酒已有另一个条形码，应用会询问是否替换。</p>
-<h3>品酒会</h3>
+<h3 id="tasting">品酒会</h3>
 <p>在酒窖中，通过<em>今天配什么？</em>旁边的<em>🥂 品酒会</em>，您可以策划并举办一场品酒会之夜：</p>
 <ul>
 <li><strong>策划：</strong>填写标题、日期、地点和主题；从酒窖中挑选葡萄酒（也可以手动添加一款酒），用 ▲ ▼ 调整顺序，并设置每款酒的瓶数。</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF：</strong>可打印的品鉴表（按顺序列出葡萄酒，带星星方框和备注横线），以及 PDF 格式的结果。</li>
 <li><strong>结束：</strong>选择哪些酒真正喝掉了；这些酒瓶会从库存中扣除，并记入历史（场合“品酒会”、客人、平均评分）。</li>
 </ul>
+
+<h3>从酒窖选择葡萄酒</h3>
+<p>点按<em>+ 从酒窖添加葡萄酒</em>后，可以<strong>一次选择多款酒</strong>：</p>
+<ul>
+<li><strong>列表：</strong>点按酒款，它们会被勾选。可用搜索（名称、年份、品种、产区、国家）以及按<em>葡萄酒类型</em>和适饮状态的筛选来缩小列表。每一行显示存放位置和空闲瓶数。底部按钮会同步计数（“添加 3 款”），未选择时无法点按。已选过的酒款不会再次出现。</li>
+<li><strong>从酒架中选择：</strong>应用会切换到酒架。在那里点按你想要的那瓶：正是这瓶酒进入品酒会，它所在的格子随即变空。再点按同一款酒的另一个格子，数量会增加。<em>完成 · n</em>会带你回到品酒会。</li>
+<li><strong>按适饮期选择：</strong>应用会切换到适饮期页面。点按一款酒会把一瓶放入品酒会，再点按一次则取出。切换到其他页面时选择结束，已选的酒款仍留在品酒会中。</li>
+</ul>
+<h3>存放位置“品酒会”</h3>
+<p>对于尚未结束的品酒会中的每款酒，应用会把酒瓶登记到虚拟存放位置<em>品酒会</em>——数量等于你设置的瓶数，最多为库存数。它先取没有酒架位置的酒瓶，再取酒架上的酒瓶，对应的格子随之空出。库存数不变。存放位置会显示“… · 品酒会”，酒款卡片上显示<em>品酒会</em>，点按即可打开该品酒会。在<em>酒架</em>页面，单独的<em>品酒会</em>栏目会列出已登记的酒瓶。</p>
+<p><strong>自动退回：</strong>将酒款从品酒会中移除、减少数量或删除品酒会时，酒瓶会回到原来的位置。<em>结束</em>品酒会时，你按已饮用扣除的酒瓶会从库存中移除，并以存放位置“品酒会”记入历史；其余的酒瓶则退回原位。如果原位置在此期间已被占用，该酒瓶就没有位置（“未入架”），应用会提示：“已放回酒架：n · 无空位：m”。</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. 饮用葡萄酒</h2>
@@ -242,6 +264,7 @@
 <tr><td>复制到剪贴板</td><td>复制文本清单</td></tr>
 <tr><td>导入 JSON / CSV / Excel</td><td>恢复备份或导入表格</td></tr>
 </tbody></table>
+<p>表格的最后一列是<em>酒精度 (% vol.)</em>。导入（CSV 和 Excel）时会重新读取这一列；没有这一列的旧文件仍可照常导入。</p>
 <div class="tip"><strong>请定期进行 JSON 备份。</strong>导入 JSON 会用备份内容替换酒窖（应用会先询问）。在新设备上，这样可以恢复全部内容。您也可以改用云端同步（<a href="#sync">第 12 节</a>）。</div>
 <p>在 iPhone 应用中，备份可以自动运行：<em>设置 › 数据备份</em>（<a href="#setup">第 11 节</a>）。</p>
 <h3>撤销</h3>
@@ -314,6 +337,7 @@
 <li><strong>条形码扫描</strong>只会把号码发送到免费的商品数据库，不消耗 AI 额度。</li>
 <li><strong>费用（iPhone 应用）：</strong>每次安装包含在购买价格内的 AI 调用次数为 50 次；更多次数可作为可选的一次性购买项目购买（无需订阅，额度不会过期）。应用中的其他一切都不额外收费。额度用完后，除 AI 功能外的所有功能仍可继续使用。</li>
 <li><strong>数据：</strong>只要您不启用云端，所有内容都保存在您的设备上。没有广告，没有跟踪，没有用户账号。详情见<a href="datenschutz.html">隐私政策</a>（德语）。</li>
+<li><strong>酒标扫描与随后的查询：</strong>一次酒标扫描需要一次 AI 调用。如果随后自动开始价格和信息查询，会再增加一次调用。同一次扫描的背标，只要应用在提示中说明（“不会额外消耗 AI 额度”），就不会另外计费，额度用完时同样如此。</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->

@@ -661,6 +661,15 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .tast-rate input { width: 100%; margin-top: 6px; }
 .tast-rate .star-select { margin-top: 6px; }
 .tast-pick-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+.tast-pick-row > div { flex: 1; min-width: 0; }
+.tast-pick-row.sel { border-color: var(--gold); background: rgba(185,151,47,.12); }
+.tast-chk { flex: 0 0 22px; width: 22px; height: 22px; border: 1.5px solid var(--border); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #1a1208; }
+.tast-pick-row.sel .tast-chk { border-color: var(--gold); background: var(--gold); }
+.tast-pick-src { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.tast-pick-src .btn-secondary { flex: 1 1 150px; width: auto; padding: 9px 12px; }
+.tast-banner small { display: block; font-weight: 500; font-size: 11px; opacity: .85; }
+.loc-chip.loc-tast { border-color: var(--gold); color: var(--gold); }
+.ripeness-card.tast-in { outline: 2px solid var(--gold); }
 .tast-progress { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
 .tast-res { margin-bottom: 8px; }
 .tast-res.best { border-color: var(--gold); }
@@ -2416,6 +2425,14 @@ function cleanDrunk(arr) {
     date: Number.isFinite(Date.parse(d.date)) ? new Date(Date.parse(d.date)).toISOString() : new Date().toISOString()
   }));
 }
+// Buchung auf den virtuellen Lagerplatz "Weinprobe": Regalfächer, aus denen Flaschen genommen wurden, und Flaschen ohne Fach
+function cleanTastBk(b) {
+  if (!b || typeof b !== 'object') return null;
+  const from = [];
+  (Array.isArray(b.from) ? b.from : []).slice(0, 24).forEach(x => { if (!x || typeof x !== 'object') return; const rack = cleanStr(x.rack, 40).trim(), e = parseInt(x.e), p = parseInt(x.p); if (ID_RE.test(rack) && e >= 1 && e <= 999 && p >= 1 && p <= 999) from.push({ rack, e, p }); });
+  const loose = Math.min(24 - from.length, cleanInt(b.loose, 0, 24) || 0);
+  return from.length + loose ? { from, loose } : null;
+}
 // Weinproben: Gäste (src 'local' | 'online' für spätere Online-Teilnahme), Weine mit Reihenfolge, Bewertungen je Gast und Wein
 function cleanTastings(arr) {
   if (!Array.isArray(arr)) return [];
@@ -2426,7 +2443,7 @@ function cleanTastings(arr) {
     const tw = (Array.isArray(x.wines) ? x.wines : []).slice(0, 60).filter(w => w && cleanStr(w.name, 200).trim()).map(w => ({
       id: cleanId(w.id, wUsed), wineId: ID_RE.test(String(w.wineId || '')) ? String(w.wineId) : null, name: cleanStr(w.name, 200).trim(),
       year: cleanInt(w.year, 1000, 2200), type: VALID_TYPES.includes(w.type) ? w.type : 'other',
-      grape: cleanStr(w.grape, 120), region: cleanStr(w.region, 120), country: cleanStr(w.country, 120), qty: cleanInt(w.qty, 1, 24) || 1
+      grape: cleanStr(w.grape, 120), region: cleanStr(w.region, 120), country: cleanStr(w.country, 120), qty: cleanInt(w.qty, 1, 24) || 1, bk: cleanTastBk(w.bk)
     }));
     const gIds = new Set(guests.map(g => g.id)), wIds = new Set(tw.map(w => w.id)), ratings = {};
     if (x.ratings && typeof x.ratings === 'object' && !Array.isArray(x.ratings)) Object.keys(x.ratings).forEach(gid => {
@@ -5006,6 +5023,16 @@ de: {
   tast_pick_title: "Wein aus dem Keller wählen",
   tast_pick_ph: "Suchen …",
   tast_pick_none: "Keine Weine gefunden.",
+  tast_pick_racks: "📍 Aus den Regalen wählen",
+  tast_pick_ripe: "⏱ Nach Trinkreife wählen",
+  tast_pick_add: "{n} übernehmen",
+  tast_pick_hint: "Tippe die Weine an, die zur Weinprobe sollen. Sie wechseln auf den Lagerplatz „{name}“.",
+  tast_pick_banner_racks: "Flasche im Regal antippen",
+  tast_pick_banner_ripe: "Wein antippen",
+  tast_pick_done: "Fertig · {n}",
+  loc_tasting_name: "Weinprobe",
+  tast_released: "Zurück im Regal: {n} · ohne freien Platz: {m}",
+  tast_booked_n: "In die Weinprobe gebucht: {n}",
   tast_rate_btn: "Bewertungen eintragen",
   tast_rate_title: "Bewertungen",
   tast_rate_for: "Bewertung von",
@@ -5648,6 +5675,16 @@ en: {
   tast_pick_title: "Choose a wine from the cellar",
   tast_pick_ph: "Search …",
   tast_pick_none: "No wines found.",
+  tast_pick_racks: "📍 Choose from the racks",
+  tast_pick_ripe: "⏱ Choose by drinking window",
+  tast_pick_add: "Add {n}",
+  tast_pick_hint: "Tap the wines you want for the tasting. They move to the storage place “{name}”.",
+  tast_pick_banner_racks: "Tap a bottle in the rack",
+  tast_pick_banner_ripe: "Tap a wine",
+  tast_pick_done: "Done · {n}",
+  loc_tasting_name: "Wine tasting",
+  tast_released: "Back on the rack: {n} · no free slot: {m}",
+  tast_booked_n: "Booked into the tasting: {n}",
   tast_rate_btn: "Enter ratings",
   tast_rate_title: "Ratings",
   tast_rate_for: "Rating by",
@@ -6290,6 +6327,16 @@ es: {
   tast_pick_title: "Elegir un vino de la bodega",
   tast_pick_ph: "Buscar …",
   tast_pick_none: "No se encontraron vinos.",
+  tast_pick_racks: "📍 Elegir de los estantes",
+  tast_pick_ripe: "⏱ Elegir por madurez",
+  tast_pick_add: "Añadir {n}",
+  tast_pick_hint: "Toca los vinos para la cata. Pasan al lugar de almacenamiento «{name}».",
+  tast_pick_banner_racks: "Toca una botella en el estante",
+  tast_pick_banner_ripe: "Toca un vino",
+  tast_pick_done: "Listo · {n}",
+  loc_tasting_name: "Cata de vino",
+  tast_released: "De vuelta en el estante: {n} · sin hueco libre: {m}",
+  tast_booked_n: "Reservados para la cata: {n}",
   tast_rate_btn: "Introducir valoraciones",
   tast_rate_title: "Valoraciones",
   tast_rate_for: "Valoración de",
@@ -6932,6 +6979,16 @@ sv: {
   tast_pick_title: "Välj ett vin från källaren",
   tast_pick_ph: "Sök …",
   tast_pick_none: "Inga viner hittades.",
+  tast_pick_racks: "📍 Välj från hyllorna",
+  tast_pick_ripe: "⏱ Välj efter dryckesmognad",
+  tast_pick_add: "Lägg till {n}",
+  tast_pick_hint: "Tryck på vinerna till provningen. De flyttas till lagerplatsen ”{name}”.",
+  tast_pick_banner_racks: "Tryck på en flaska i hyllan",
+  tast_pick_banner_ripe: "Tryck på ett vin",
+  tast_pick_done: "Klar · {n}",
+  loc_tasting_name: "Vinprovning",
+  tast_released: "Tillbaka i hyllan: {n} · ingen ledig plats: {m}",
+  tast_booked_n: "Bokade till provningen: {n}",
   tast_rate_btn: "Ange betyg",
   tast_rate_title: "Betyg",
   tast_rate_for: "Betyg från",
@@ -7574,6 +7631,16 @@ da: {
   tast_pick_title: "Vælg en vin fra kælderen",
   tast_pick_ph: "Søg …",
   tast_pick_none: "Ingen vine fundet.",
+  tast_pick_racks: "📍 Vælg fra reolerne",
+  tast_pick_ripe: "⏱ Vælg efter drikkemodenhed",
+  tast_pick_add: "Tilføj {n}",
+  tast_pick_hint: "Tryk på vinene til smagningen. De flyttes til lagerpladsen »{name}«.",
+  tast_pick_banner_racks: "Tryk på en flaske i reolen",
+  tast_pick_banner_ripe: "Tryk på en vin",
+  tast_pick_done: "Færdig · {n}",
+  loc_tasting_name: "Vinsmagning",
+  tast_released: "Tilbage i reolen: {n} · ingen ledig plads: {m}",
+  tast_booked_n: "Booket til smagningen: {n}",
   tast_rate_btn: "Indtast bedømmelser",
   tast_rate_title: "Bedømmelser",
   tast_rate_for: "Bedømmelse af",
@@ -8216,6 +8283,16 @@ fi: {
   tast_pick_title: "Valitse viini kellarista",
   tast_pick_ph: "Hae …",
   tast_pick_none: "Viinejä ei löytynyt.",
+  tast_pick_racks: "📍 Valitse hyllyistä",
+  tast_pick_ripe: "⏱ Valitse juomakypsyyden mukaan",
+  tast_pick_add: "Lisää {n}",
+  tast_pick_hint: "Napauta maisteluun tulevat viinit. Ne siirtyvät varastopaikkaan ”{name}”.",
+  tast_pick_banner_racks: "Napauta pulloa hyllyssä",
+  tast_pick_banner_ripe: "Napauta viiniä",
+  tast_pick_done: "Valmis · {n}",
+  loc_tasting_name: "Viinitasting",
+  tast_released: "Takaisin hyllyyn: {n} · ei vapaata paikkaa: {m}",
+  tast_booked_n: "Varattu maisteluun: {n}",
   tast_rate_btn: "Syötä arviot",
   tast_rate_title: "Arviot",
   tast_rate_for: "Arvion antaja",
@@ -8858,6 +8935,16 @@ ru: {
   tast_pick_title: "Выберите вино из погреба",
   tast_pick_ph: "Поиск …",
   tast_pick_none: "Вина не найдены.",
+  tast_pick_racks: "📍 Выбрать на стеллажах",
+  tast_pick_ripe: "⏱ Выбрать по зрелости",
+  tast_pick_add: "Добавить: {n}",
+  tast_pick_hint: "Коснитесь вин для дегустации. Они переместятся в место хранения «{name}».",
+  tast_pick_banner_racks: "Коснитесь бутылки на стеллаже",
+  tast_pick_banner_ripe: "Коснитесь вина",
+  tast_pick_done: "Готово · {n}",
+  loc_tasting_name: "Дегустация вина",
+  tast_released: "Возвращено на стеллаж: {n} · нет свободного места: {m}",
+  tast_booked_n: "Переведено в дегустацию: {n}",
   tast_rate_btn: "Внести оценки",
   tast_rate_title: "Оценки",
   tast_rate_for: "Оценка от",
@@ -9500,6 +9587,16 @@ it: {
   tast_pick_title: "Scegli un vino dalla cantina",
   tast_pick_ph: "Cerca …",
   tast_pick_none: "Nessun vino trovato.",
+  tast_pick_racks: "📍 Scegli dagli scaffali",
+  tast_pick_ripe: "⏱ Scegli per maturità",
+  tast_pick_add: "Aggiungi {n}",
+  tast_pick_hint: "Tocca i vini per la degustazione. Passano al posto di stoccaggio «{name}».",
+  tast_pick_banner_racks: "Tocca una bottiglia nello scaffale",
+  tast_pick_banner_ripe: "Tocca un vino",
+  tast_pick_done: "Fatto · {n}",
+  loc_tasting_name: "Degustazione di vino",
+  tast_released: "Tornate nello scaffale: {n} · senza posto libero: {m}",
+  tast_booked_n: "Prenotati per la degustazione: {n}",
   tast_rate_btn: "Inserisci valutazioni",
   tast_rate_title: "Valutazioni",
   tast_rate_for: "Valutazione di",
@@ -10142,6 +10239,16 @@ fr: {
   tast_pick_title: "Choisir un vin de la cave",
   tast_pick_ph: "Rechercher …",
   tast_pick_none: "Aucun vin trouvé.",
+  tast_pick_racks: "📍 Choisir dans les étagères",
+  tast_pick_ripe: "⏱ Choisir selon la maturité",
+  tast_pick_add: "Ajouter {n}",
+  tast_pick_hint: "Touchez les vins pour la dégustation. Ils passent à l’emplacement « {name} ».",
+  tast_pick_banner_racks: "Touchez une bouteille dans l’étagère",
+  tast_pick_banner_ripe: "Touchez un vin",
+  tast_pick_done: "Terminé · {n}",
+  loc_tasting_name: "Dégustation",
+  tast_released: "Remises dans l’étagère : {n} · sans place libre : {m}",
+  tast_booked_n: "Réservées pour la dégustation : {n}",
   tast_rate_btn: "Saisir les notes",
   tast_rate_title: "Notes",
   tast_rate_for: "Note de",
@@ -10784,6 +10891,16 @@ pl: {
   tast_pick_title: "Wybierz wino z piwnicy",
   tast_pick_ph: "Szukaj …",
   tast_pick_none: "Nie znaleziono win.",
+  tast_pick_racks: "📍 Wybierz z regałów",
+  tast_pick_ripe: "⏱ Wybierz według dojrzałości",
+  tast_pick_add: "Dodaj: {n}",
+  tast_pick_hint: "Dotknij win na degustację. Trafią do miejsca przechowywania „{name}”.",
+  tast_pick_banner_racks: "Dotknij butelki w regale",
+  tast_pick_banner_ripe: "Dotknij wina",
+  tast_pick_done: "Gotowe · {n}",
+  loc_tasting_name: "Degustacja",
+  tast_released: "Z powrotem w regale: {n} · brak wolnego miejsca: {m}",
+  tast_booked_n: "Zarezerwowano na degustację: {n}",
   tast_rate_btn: "Wpisz oceny",
   tast_rate_title: "Oceny",
   tast_rate_for: "Ocena od",
@@ -11426,6 +11543,16 @@ hu: {
   tast_pick_title: "Válassz bort a pincéből",
   tast_pick_ph: "Keresés …",
   tast_pick_none: "Nem található bor.",
+  tast_pick_racks: "📍 Választás a polcokról",
+  tast_pick_ripe: "⏱ Választás érettség szerint",
+  tast_pick_add: "Hozzáadás: {n}",
+  tast_pick_hint: "Koppints a kóstolóra szánt borokra. Átkerülnek a „{name}” tárolóhelyre.",
+  tast_pick_banner_racks: "Koppints egy palackra a polcon",
+  tast_pick_banner_ripe: "Koppints egy borra",
+  tast_pick_done: "Kész · {n}",
+  loc_tasting_name: "Borkóstoló",
+  tast_released: "Visszakerült a polcra: {n} · nincs szabad hely: {m}",
+  tast_booked_n: "Kóstolóra könyvelve: {n}",
   tast_rate_btn: "Értékelések rögzítése",
   tast_rate_title: "Értékelések",
   tast_rate_for: "Értékelte:",
@@ -12068,6 +12195,16 @@ cs: {
   tast_pick_title: "Vybrat víno ze sklepa",
   tast_pick_ph: "Hledat …",
   tast_pick_none: "Žádná vína nenalezena.",
+  tast_pick_racks: "📍 Vybrat z regálů",
+  tast_pick_ripe: "⏱ Vybrat podle zralosti",
+  tast_pick_add: "Přidat: {n}",
+  tast_pick_hint: "Klepněte na vína pro degustaci. Přesunou se na úložné místo „{name}“.",
+  tast_pick_banner_racks: "Klepněte na láhev v regálu",
+  tast_pick_banner_ripe: "Klepněte na víno",
+  tast_pick_done: "Hotovo · {n}",
+  loc_tasting_name: "Degustace",
+  tast_released: "Zpět v regálu: {n} · bez volného místa: {m}",
+  tast_booked_n: "Zaúčtováno do degustace: {n}",
   tast_rate_btn: "Zadat hodnocení",
   tast_rate_title: "Hodnocení",
   tast_rate_for: "Hodnotí",
@@ -12710,6 +12847,16 @@ sk: {
   tast_pick_title: "Vybrať víno z pivnice",
   tast_pick_ph: "Hľadať …",
   tast_pick_none: "Nenašli sa žiadne vína.",
+  tast_pick_racks: "📍 Vybrať z regálov",
+  tast_pick_ripe: "⏱ Vybrať podľa zrelosti",
+  tast_pick_add: "Pridať: {n}",
+  tast_pick_hint: "Ťuknite na vína pre degustáciu. Presunú sa na úložné miesto „{name}“.",
+  tast_pick_banner_racks: "Ťuknite na fľašu v regáli",
+  tast_pick_banner_ripe: "Ťuknite na víno",
+  tast_pick_done: "Hotovo · {n}",
+  loc_tasting_name: "Degustácia",
+  tast_released: "Späť v regáli: {n} · bez voľného miesta: {m}",
+  tast_booked_n: "Zaúčtované do degustácie: {n}",
   tast_rate_btn: "Zadať hodnotenia",
   tast_rate_title: "Hodnotenia",
   tast_rate_for: "Hodnotí",
@@ -13352,6 +13499,16 @@ ro: {
   tast_pick_title: "Alege un vin din pivniță",
   tast_pick_ph: "Caută …",
   tast_pick_none: "Nu s-a găsit niciun vin.",
+  tast_pick_racks: "📍 Alege din rafturi",
+  tast_pick_ripe: "⏱ Alege după maturitate",
+  tast_pick_add: "Adaugă {n}",
+  tast_pick_hint: "Atinge vinurile pentru degustare. Ele trec în locul de depozitare „{name}”.",
+  tast_pick_banner_racks: "Atinge o sticlă din raft",
+  tast_pick_banner_ripe: "Atinge un vin",
+  tast_pick_done: "Gata · {n}",
+  loc_tasting_name: "Degustare",
+  tast_released: "Înapoi în raft: {n} · fără loc liber: {m}",
+  tast_booked_n: "Rezervate pentru degustare: {n}",
   tast_rate_btn: "Introdu evaluările",
   tast_rate_title: "Evaluări",
   tast_rate_for: "Evaluare de la",
@@ -13994,6 +14151,16 @@ hr: {
   tast_pick_title: "Odaberi vino iz podruma",
   tast_pick_ph: "Traži …",
   tast_pick_none: "Nije pronađeno nijedno vino.",
+  tast_pick_racks: "📍 Odaberi iz regala",
+  tast_pick_ripe: "⏱ Odaberi prema zrelosti",
+  tast_pick_add: "Dodaj: {n}",
+  tast_pick_hint: "Dodirnite vina za degustaciju. Premještaju se na mjesto pohrane „{name}“.",
+  tast_pick_banner_racks: "Dodirnite bocu u regalu",
+  tast_pick_banner_ripe: "Dodirnite vino",
+  tast_pick_done: "Gotovo · {n}",
+  loc_tasting_name: "Degustacija vina",
+  tast_released: "Natrag u regalu: {n} · bez slobodnog mjesta: {m}",
+  tast_booked_n: "Rezervirano za degustaciju: {n}",
   tast_rate_btn: "Unesi ocjene",
   tast_rate_title: "Ocjene",
   tast_rate_for: "Ocjena od",
@@ -14636,6 +14803,16 @@ pt: {
   tast_pick_title: "Escolher um vinho da adega",
   tast_pick_ph: "Procurar …",
   tast_pick_none: "Nenhum vinho encontrado.",
+  tast_pick_racks: "📍 Escolher nas prateleiras",
+  tast_pick_ripe: "⏱ Escolher por maturidade",
+  tast_pick_add: "Adicionar {n}",
+  tast_pick_hint: "Toque nos vinhos para a prova. Passam para o local de armazenamento «{name}».",
+  tast_pick_banner_racks: "Toque numa garrafa na prateleira",
+  tast_pick_banner_ripe: "Toque num vinho",
+  tast_pick_done: "Concluído · {n}",
+  loc_tasting_name: "Prova de vinhos",
+  tast_released: "De volta à prateleira: {n} · sem lugar livre: {m}",
+  tast_booked_n: "Reservados para a prova: {n}",
   tast_rate_btn: "Registar avaliações",
   tast_rate_title: "Avaliações",
   tast_rate_for: "Avaliação de",
@@ -15278,6 +15455,16 @@ no: {
   tast_pick_title: "Velg en vin fra kjelleren",
   tast_pick_ph: "Søk …",
   tast_pick_none: "Ingen viner funnet.",
+  tast_pick_racks: "📍 Velg fra hyllene",
+  tast_pick_ripe: "⏱ Velg etter drikkemodenhet",
+  tast_pick_add: "Legg til {n}",
+  tast_pick_hint: "Trykk på vinene til smakingen. De flyttes til lagerplassen «{name}».",
+  tast_pick_banner_racks: "Trykk på en flaske i hyllen",
+  tast_pick_banner_ripe: "Trykk på en vin",
+  tast_pick_done: "Ferdig · {n}",
+  loc_tasting_name: "Vinsmaking",
+  tast_released: "Tilbake i hyllen: {n} · ingen ledig plass: {m}",
+  tast_booked_n: "Booket til smakingen: {n}",
   tast_rate_btn: "Legg inn vurderinger",
   tast_rate_title: "Vurderinger",
   tast_rate_for: "Vurdering av",
@@ -15920,6 +16107,16 @@ nl: {
   tast_pick_title: "Kies een wijn uit de kelder",
   tast_pick_ph: "Zoeken …",
   tast_pick_none: "Geen wijnen gevonden.",
+  tast_pick_racks: "📍 Kies uit de rekken",
+  tast_pick_ripe: "⏱ Kies op drinkrijpheid",
+  tast_pick_add: "Toevoegen: {n}",
+  tast_pick_hint: "Tik de wijnen voor de proeverij aan. Ze gaan naar de opslagplaats ‘{name}’.",
+  tast_pick_banner_racks: "Tik een fles in het rek aan",
+  tast_pick_banner_ripe: "Tik een wijn aan",
+  tast_pick_done: "Klaar · {n}",
+  loc_tasting_name: "Wijnproeverij",
+  tast_released: "Terug in het rek: {n} · geen vrije plek: {m}",
+  tast_booked_n: "Geboekt voor de proeverij: {n}",
   tast_rate_btn: "Beoordelingen invoeren",
   tast_rate_title: "Beoordelingen",
   tast_rate_for: "Beoordeling van",
@@ -16562,6 +16759,16 @@ el: {
   tast_pick_title: "Επιλογή κρασιού από το κελάρι",
   tast_pick_ph: "Αναζήτηση …",
   tast_pick_none: "Δεν βρέθηκαν κρασιά.",
+  tast_pick_racks: "📍 Επιλογή από τα ράφια",
+  tast_pick_ripe: "⏱ Επιλογή κατά ωριμότητα",
+  tast_pick_add: "Προσθήκη {n}",
+  tast_pick_hint: "Πατήστε τα κρασιά για τη γευσιγνωσία. Μεταφέρονται στη θέση αποθήκευσης «{name}».",
+  tast_pick_banner_racks: "Πατήστε ένα μπουκάλι στο ράφι",
+  tast_pick_banner_ripe: "Πατήστε ένα κρασί",
+  tast_pick_done: "Τέλος · {n}",
+  loc_tasting_name: "Γευσιγνωσία κρασιού",
+  tast_released: "Επιστροφή στο ράφι: {n} · χωρίς ελεύθερη θέση: {m}",
+  tast_booked_n: "Δεσμεύτηκαν για τη γευσιγνωσία: {n}",
   tast_rate_btn: "Καταχώριση βαθμολογιών",
   tast_rate_title: "Βαθμολογίες",
   tast_rate_for: "Βαθμολογία από",
@@ -17204,6 +17411,16 @@ uk: {
   tast_pick_title: "Оберіть вино з погреба",
   tast_pick_ph: "Пошук …",
   tast_pick_none: "Вин не знайдено.",
+  tast_pick_racks: "📍 Обрати зі стелажів",
+  tast_pick_ripe: "⏱ Обрати за зрілістю",
+  tast_pick_add: "Додати: {n}",
+  tast_pick_hint: "Торкніться вин для дегустації. Вони переходять у місце зберігання «{name}».",
+  tast_pick_banner_racks: "Торкніться пляшки на стелажі",
+  tast_pick_banner_ripe: "Торкніться вина",
+  tast_pick_done: "Готово · {n}",
+  loc_tasting_name: "Дегустація вин",
+  tast_released: "Повернуто на стелаж: {n} · немає вільного місця: {m}",
+  tast_booked_n: "Переведено в дегустацію: {n}",
   tast_rate_btn: "Внести оцінки",
   tast_rate_title: "Оцінки",
   tast_rate_for: "Оцінка від",
@@ -17846,6 +18063,16 @@ ja: {
   tast_pick_title: "セラーからワインを選ぶ",
   tast_pick_ph: "検索…",
   tast_pick_none: "ワインが見つかりません。",
+  tast_pick_racks: "📍 ラックから選ぶ",
+  tast_pick_ripe: "⏱ 飲み頃で選ぶ",
+  tast_pick_add: "{n}件を追加",
+  tast_pick_hint: "試飲会に使うワインをタップしてください。保管場所「{name}」に移ります。",
+  tast_pick_banner_racks: "ラックのボトルをタップ",
+  tast_pick_banner_ripe: "ワインをタップ",
+  tast_pick_done: "完了 · {n}",
+  loc_tasting_name: "試飲会",
+  tast_released: "ラックに戻した本数: {n} · 空きなし: {m}",
+  tast_booked_n: "試飲会に移した本数: {n}",
   tast_rate_btn: "評価を入力",
   tast_rate_title: "評価",
   tast_rate_for: "評価者",
@@ -18488,6 +18715,16 @@ ko: {
   tast_pick_title: "셀러에서 와인 선택",
   tast_pick_ph: "검색 …",
   tast_pick_none: "와인을 찾지 못했어요.",
+  tast_pick_racks: "📍 랙에서 선택",
+  tast_pick_ripe: "⏱ 음용 적기로 선택",
+  tast_pick_add: "{n}개 추가",
+  tast_pick_hint: "시음회에 쓸 와인을 탭하세요. 보관 위치 “{name}”(으)로 이동합니다.",
+  tast_pick_banner_racks: "랙의 병을 탭하세요",
+  tast_pick_banner_ripe: "와인을 탭하세요",
+  tast_pick_done: "완료 · {n}",
+  loc_tasting_name: "와인 시음회",
+  tast_released: "랙으로 복귀: {n} · 빈자리 없음: {m}",
+  tast_booked_n: "시음회로 이동: {n}",
   tast_rate_btn: "평점 입력",
   tast_rate_title: "평점",
   tast_rate_for: "평가자",
@@ -19130,6 +19367,16 @@ zh: {
   tast_pick_title: "从酒窖中选择葡萄酒",
   tast_pick_ph: "搜索 …",
   tast_pick_none: "未找到葡萄酒。",
+  tast_pick_racks: "📍 从酒架中选择",
+  tast_pick_ripe: "⏱ 按适饮期选择",
+  tast_pick_add: "添加 {n} 款",
+  tast_pick_hint: "点按要用于品酒会的葡萄酒，它们会转入存放位置“{name}”。",
+  tast_pick_banner_racks: "点按酒架上的酒瓶",
+  tast_pick_banner_ripe: "点按一款葡萄酒",
+  tast_pick_done: "完成 · {n}",
+  loc_tasting_name: "品酒会",
+  tast_released: "已放回酒架：{n} · 无空位：{m}",
+  tast_booked_n: "已转入品酒会：{n}",
   tast_rate_btn: "录入评分",
   tast_rate_title: "评分",
   tast_rate_for: "评分人",
@@ -19772,6 +20019,16 @@ hi: {
   tast_pick_title: "सेलर से वाइन चुनें",
   tast_pick_ph: "खोजें …",
   tast_pick_none: "कोई वाइन नहीं मिली।",
+  tast_pick_racks: "📍 रैक से चुनें",
+  tast_pick_ripe: "⏱ पीने की परिपक्वता से चुनें",
+  tast_pick_add: "{n} जोड़ें",
+  tast_pick_hint: "टेस्टिंग के लिए वाइन पर टैप करें। वे भंडारण स्थान “{name}” में चले जाएंगे।",
+  tast_pick_banner_racks: "रैक में बोतल पर टैप करें",
+  tast_pick_banner_ripe: "वाइन पर टैप करें",
+  tast_pick_done: "पूर्ण · {n}",
+  loc_tasting_name: "वाइन टेस्टिंग",
+  tast_released: "रैक में वापस: {n} · खाली जगह नहीं: {m}",
+  tast_booked_n: "टेस्टिंग में दर्ज: {n}",
   tast_rate_btn: "रेटिंग दर्ज करें",
   tast_rate_title: "रेटिंग",
   tast_rate_for: "रेटिंग देने वाले",
@@ -20514,7 +20771,8 @@ async function tonightAsk() {
 }
 // ── Weinproben (lokal; Online-Teilnahme ist im Datenmodell vorbereitet: guests[].src, tasting.online, tastMergeRatings) ──
 var tastView = { mode: 'list', id: null, guest: null, pickQ: '' }, tastSaveTimer = null;
-function saveTastings() { const s = JSON.stringify(tastings); undoNote('tastings', s); safeSet(TASTING_KEY, s); touchData(); }
+var tastBkCache = null, tastBkFor = null, tastPickMode = null;   // Buchungs-Zwischenspeicher; Auswahlmodus in Regalen/Trinkreife
+function saveTastings() { tastBkCache = null; const s = JSON.stringify(tastings); undoNote('tastings', s); safeSet(TASTING_KEY, s); touchData(); }
 function tastSaveSoon() { clearTimeout(tastSaveTimer); tastSaveTimer = setTimeout(saveTastings, 400); }
 function tastById(id) { return tastings.find(x => x.id === id); }
 function tastNewId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -20556,6 +20814,7 @@ function tastGo(mode) {
   const x = tastById(tastView.id);
   if (mode === 'rate' && x && !x.wines.length) { showToast(t('tast_need_wines')); return; }
   if (mode === 'rate' && x && !tastView.guest) tastView.guest = (x.guests[0] || {}).id || null;
+  if (mode === 'pick') { tastView.sel = new Set(); tastView.pickQ = ''; tastView.pickT = 'alle'; tastView.pickS = 'alle'; }
   tastView.mode = mode; renderTasting();
 }
 // Zurück: aus Unteransichten zur Planung; aus der Planung zur Liste (leere, nie ausgefüllte Entwürfe verschwinden dabei)
@@ -20583,11 +20842,75 @@ function tastGuestDel(gid) {
   if (tastView.guest === gid) tastView.guest = null;
   saveTastings(); renderTasting();
 }
-function tastAddWine(entry) { const x = tastById(tastView.id); if (!x || x.wines.length >= 60) return; x.wines.push(Object.assign({ id: tastNewId('w'), wineId: null, year: null, type: 'other', grape: '', region: '', country: '', qty: 1 }, entry)); saveTastings(); }
-function tastAddCellar(wineId) {
-  const w = wines.find(q => q.id === wineId); if (!w) return;
-  tastAddWine({ wineId: w.id, name: w.name, year: w.year || null, type: w.type || 'other', grape: w.grape || '', region: w.region || '', country: w.country || '', qty: 1 });
-  tastView.mode = 'edit'; renderTasting();
+function tastTarget() { return tastById(tastPickMode ? tastPickMode.tid : tastView.id); }
+function tastAddWine(entry) { const x = tastTarget(); if (!x || x.wines.length >= 60) return null; const e = Object.assign({ id: tastNewId('w'), wineId: null, year: null, type: 'other', grape: '', region: '', country: '', qty: 1, bk: null }, entry); x.wines.push(e); saveTastings(); return e; }
+// ── Virtueller Lagerplatz "Weinprobe": gebuchte Flaschen verlassen ihr Regalfach (das Fach wird frei) und gelten als "in der Weinprobe".
+// Der Eintrag merkt sich die Fächer (bk.from) und die Flaschen ohne Fach (bk.loose) für die Rückbuchung.
+function tastBkMap() {
+  if (tastBkCache && tastBkFor === tastings) return tastBkCache;
+  const m = new Map();
+  tastings.forEach(x => { if (x.status === 'done') return; (x.wines || []).forEach(e => { if (e.wineId && e.bk) m.set(e.wineId, (m.get(e.wineId) || 0) + e.bk.from.length + e.bk.loose); }); });
+  tastBkCache = m; tastBkFor = tastings;
+  return m;
+}
+function tastBooked(w) { return Math.min(tastBkMap().get(w.id) || 0, w.count || 1); }
+function tastOfWine(w) { return tastings.find(x => x.status !== 'done' && (x.wines || []).some(e => e.wineId === w.id && e.bk)) || null; }
+// Flaschen n eines Weins buchen (bevorzugt die angegebenen Fächer, dann Flaschen ohne Fach, dann die zuletzt eingelagerten); liefert die gebuchte Zahl
+function tastBook(e, w, n, prefer) {
+  tastRelease(e, true);
+  const avail = Math.max(0, (w.count || 1) - tastBooked(w));
+  n = Math.min(Math.max(1, Math.min(24, n)), avail);
+  if (n < 1) { e.bk = null; tastBkCache = null; return 0; }
+  const list = validPlacements(w).slice(), from = [];
+  (prefer || []).forEach(s => { if (from.length >= n) return; const i = list.findIndex(x => x.rack === s.rack && x.e === s.e && x.p === s.p); if (i >= 0) from.push(list.splice(i, 1)[0]); });
+  const loose = Math.min(n - from.length, unplacedCount(w));
+  while (from.length + loose < n && list.length) from.push(list.pop());
+  e.bk = { from, loose }; tastBkCache = null;
+  setPlacements(w, list);
+  e.qty = Math.max(1, from.length + loose);
+  return from.length + loose;
+}
+// Buchung auflösen: Flaschen kommen auf ihre alten Fächer zurück, sofern frei; sonst landen sie unter "Nicht zugeordnet"
+function tastRelease(e, quiet) {
+  const bk = e && e.bk; if (!bk) return { back: 0, lost: 0 };
+  e.bk = null; tastBkCache = null;
+  const w = wines.find(q => q.id === e.wineId);
+  if (!w) return { back: 0, lost: 0 };
+  const list = validPlacements(w).slice(), added = new Map(); let back = 0, lost = 0;
+  bk.from.forEach(s => {
+    if (list.length >= (w.count || 1)) return;   // Flasche inzwischen getrunken
+    const r = rackById(s.rack), k = s.e + '|' + s.p;
+    const used = r && s.e <= r.rows && s.p <= rackCols(r, s.e) ? (slotMapFor(s.rack).get(k) || []).length + (added.get(s.rack + '|' + k) || 0) : Infinity;
+    if (!r || used >= rackCap(r, s.e)) { lost++; return; }
+    list.push({ rack: s.rack, e: s.e, p: s.p }); added.set(s.rack + '|' + k, (added.get(s.rack + '|' + k) || 0) + 1); back++;
+  });
+  if (back) { setPlacements(w, list); if (!quiet) save(); }
+  return { back, lost };
+}
+function tastReleaseAll(x) {
+  let back = 0, lost = 0;
+  x.wines.forEach(e => { const r = tastRelease(e, true); back += r.back; lost += r.lost; });
+  if (back) save();
+  return { back, lost };
+}
+function tastReleaseToast(r) { if (r && r.lost > 0) showToast(t('tast_released', { n: r.back, m: r.lost })); }
+function tastAddCellar(wineId, slot, quiet) {
+  const w = wines.find(q => q.id === wineId), x = tastTarget(); if (!w || !x) return false;
+  let e = x.wines.find(q => q.wineId === w.id), ok = false;
+  if (e) {
+    const prev = e.bk ? e.bk.from : [], prevN = e.bk ? prev.length + e.bk.loose : 0;
+    const got = tastBook(e, w, Math.min(24, (e.qty || 1) + 1), slot ? prev.concat([slot]) : prev);
+    ok = got > prevN;
+  } else {
+    if (x.wines.length >= 60) return false;
+    e = tastAddWine({ wineId: w.id, name: w.name, year: w.year || null, type: w.type || 'other', grape: w.grape || '', region: w.region || '', country: w.country || '', qty: 1 });
+    if (!e) return false;
+    if (!tastBook(e, w, 1, slot ? [slot] : [])) { x.wines = x.wines.filter(q => q !== e); saveTastings(); return false; }
+    ok = true;
+  }
+  save(); saveTastings();
+  if (!quiet && !tastPickMode) { tastView.mode = 'edit'; renderTasting(); }
+  return ok;
 }
 function tastAddHand() {
   const inp = document.getElementById('tast-hand-in'), name = cleanStr(inp && inp.value, 200).trim();
@@ -20595,16 +20918,24 @@ function tastAddHand() {
   tastAddWine({ name }); renderTasting();
   const again = document.getElementById('tast-hand-in'); if (again) again.focus();
 }
-function tastQty(wid, d) { const x = tastById(tastView.id); const w = x && x.wines.find(q => q.id === wid); if (!w) return; w.qty = Math.min(24, Math.max(1, (w.qty || 1) + d)); saveTastings(); renderTasting(); }
+function tastQty(wid, d) {
+  const x = tastById(tastView.id); const w = x && x.wines.find(q => q.id === wid); if (!w) return;
+  w.qty = Math.min(24, Math.max(1, (w.qty || 1) + d));
+  const wn = w.bk && wines.find(q => q.id === w.wineId);
+  if (wn) { tastBook(w, wn, w.qty, w.bk.from); save(); }   // gebuchte Flaschen folgen der Menge (mehr als vorhanden geht nicht)
+  saveTastings(); renderTasting();
+}
 function tastMove(wid, d) { const x = tastById(tastView.id); if (!x) return; const i = x.wines.findIndex(q => q.id === wid), j = i + d; if (i < 0 || j < 0 || j >= x.wines.length) return; const [w] = x.wines.splice(i, 1); x.wines.splice(j, 0, w); saveTastings(); renderTasting(); }
 function tastWineDel(wid) {
   const x = tastById(tastView.id); if (!x) return;
+  const ent = x.wines.find(w => w.id === wid); if (ent) tastReleaseToast(tastRelease(ent));
   x.wines = x.wines.filter(w => w.id !== wid);
   Object.keys(x.ratings).forEach(g => { delete x.ratings[g][wid]; });
   saveTastings(); renderTasting();
 }
 function tastDelete() {
   const x = tastById(tastView.id); if (!x || !confirm(t('tast_delete_confirm'))) return;
+  tastReleaseToast(tastReleaseAll(x));
   tastings = tastings.filter(q => q.id !== x.id); markGone('tastings', x.id); saveTastings();
   tastView = { mode: 'list', id: null, guest: null, pickQ: '' }; renderTasting();
 }
@@ -20630,13 +20961,81 @@ function tastProgressUpdate() {
   el.textContent = t('tast_progress', { n: x.wines.filter(w => tastRating(x, tastView.guest, w.id).s).length, m: x.wines.length });
 }
 function tastPickRender() {
-  const q = String(tastView.pickQ || '').toLowerCase(), x = tastById(tastView.id), box = document.getElementById('tast-pick-list'); if (!box || !x) return;
+  const q = String(tastView.pickQ || '').toLowerCase(), x = tastById(tastView.id), box = document.getElementById('tast-pick-list'), cbox = document.getElementById('tast-pick-chips'); if (!box || !x) return;
   const have = new Set(x.wines.map(w => w.wineId).filter(Boolean));
-  const list = wines.filter(w => !have.has(w.id) && (!q || (w.name + ' ' + (w.year || '') + ' ' + (w.grape || '') + ' ' + (w.region || '') + ' ' + (w.country || '')).toLowerCase().includes(q)))
-    .sort((a, b) => String(a.name).localeCompare(String(b.name), dateLocale())).slice(0, 80);
-  box.innerHTML = list.length ? list.map(w => '<div class="tast-pick-row" onclick="tastAddCellar(\'' + w.id + '\')"><div>' + esc(w.name) + (w.year ? ' · ' + w.year : '') + '<small>' + esc([w.grape, w.region].filter(Boolean).join(' · ')) + '</small></div><span>' + (w.count || 1) + '×</span></div>').join('') : '<div class="lvl-empty">' + esc(t('tast_pick_none')) + '</div>';
+  const pt = tastView.pickT || 'alle', ps = tastView.pickS || 'alle', sel = tastView.sel || (tastView.sel = new Set());
+  const base = wines.filter(w => !have.has(w.id) && (w.count || 1) - tastBooked(w) > 0);
+  const list = base.filter(w => (pt === 'alle' || w.type === pt) && (ps === 'alle' || ((w.drinkFrom || w.drinkTo) && ripeStatusKey(w) === ps)) &&
+      (!q || (w.name + ' ' + (w.year || '') + ' ' + (w.grape || '') + ' ' + (w.region || '') + ' ' + (w.country || '')).toLowerCase().includes(q)))
+    .sort((a, b) => ps !== 'alle' ? ripeOverdue(b) - ripeOverdue(a) : String(a.name).localeCompare(String(b.name), dateLocale())).slice(0, 150);
+  const stat = [['alle', t('t_all')], ['young', t('seg_young')], ['optimal', t('seg_optimal')], ['peak', t('seg_peak')], ['over', t('seg_over')]];
+  if (cbox) cbox.innerHTML = '<div class="tast-chips">' + TYPES.map(ty => '<button type="button" class="filter-chip' + (pt === ty ? ' active' : '') + '" onclick="tastPickSet(\'pickT\',\'' + ty + '\')">' + esc(TYPE_LABELS[ty]) + '</button>').join('') + '</div>' +
+    '<div class="tast-chips">' + stat.map(([k, l]) => '<button type="button" class="filter-chip' + (ps === k ? ' active' : '') + '" onclick="tastPickSet(\'pickS\',\'' + k + '\')">' + esc(l) + '</button>').join('') + '</div>';
+  box.innerHTML = list.length ? list.map(w => {
+    const ri = ripeInfo(w), on = sel.has(w.id), free = (w.count || 1) - tastBooked(w), loc = formatLocation(w);
+    return '<div class="tast-pick-row' + (on ? ' sel' : '') + '" onclick="tastPickToggle(\'' + w.id + '\')"><span class="tast-chk">' + (on ? '✓' : '') + '</span><div>' + (ri ? '<i class="rack-ripe-dot ripeness-' + RIPE_CLASS[ri.key] + '"></i> ' : '') + esc(w.name) + (w.year ? ' · ' + w.year : '') + '<small>' + esc([w.grape, w.region].filter(Boolean).join(' · ')) + '</small>' + (loc ? '<small>📍 ' + esc(loc) + '</small>' : '') + '</div><span>' + free + '×</span></div>';
+  }).join('') : '<div class="lvl-empty">' + esc(t('tast_pick_none')) + '</div>';
+  const go = document.getElementById('tast-pick-go');
+  if (go) { go.textContent = t('tast_pick_add', { n: sel.size }); go.disabled = !sel.size; go.style.opacity = sel.size ? '' : '.5'; }
 }
 function tastPickSearch(v) { tastView.pickQ = v; tastPickRender(); }
+function tastPickSet(key, v) { tastView[key] = v; tastPickRender(); }
+function tastPickToggle(id) { const s = tastView.sel || (tastView.sel = new Set()); if (s.has(id)) s.delete(id); else s.add(id); tastPickRender(); }
+function tastPickCommit() {
+  const sel = tastView.sel; if (!sel || !sel.size) return;
+  let n = 0; sel.forEach(id => { if (tastAddCellar(id, null, true)) n++; });
+  tastView.sel = new Set(); tastView.mode = 'edit'; renderTasting();
+  if (n) showToast(t('tast_booked_n', { n }));
+  try { rerenderActive(); } catch (e) {}
+}
+// Auswahl direkt in den Regalen bzw. der Trinkreife-Ansicht: Fenster zu, dort antippen, "Fertig" bringt zurück
+function tastPickExternal(src) {
+  const x = tastById(tastView.id); if (!x) return;
+  tastPickMode = { tid: x.id };
+  closeModal('tasting-modal');
+  const tab = src === 'racks' ? 'racks' : 'trinkreife';
+  showTab(tab, document.querySelector('.nav-btn[onclick*="showTab(\'' + tab + '\'"]'));
+  window.scrollTo({ top: 0 });
+}
+function tastPickBanner() {
+  if (!tastPickMode) return '';
+  const x = tastById(tastPickMode.tid); if (!x) { tastPickMode = null; return ''; }
+  const rk = document.getElementById('tab-racks'), tab = rk && rk.classList.contains('active') ? 'racks' : 'ripe';
+  return '<div class="rack-store-banner tast-banner"><span>🍷 ' + esc(tastTitleOf(x)) + '<small>' + esc(t('tast_pick_banner_' + tab)) + '</small></span><span class="rsb-btns"><button class="wine-btn primary" onclick="tastPickEnd()">' + esc(t('tast_pick_done', { n: x.wines.length })) + '</button></span></div>';
+}
+function tastPickEnd() {
+  const m = tastPickMode; tastPickMode = null; if (!m) return;
+  if (tastById(m.tid)) { tastView = { mode: 'edit', id: m.tid, guest: null, pickQ: '' }; renderTasting(); document.getElementById('tasting-modal').classList.add('show'); }
+  try { rerenderActive(); } catch (e) {}
+}
+function tastOpenById(id) {
+  if (!tastById(id)) return;
+  tastPickMode = null; tastOpen(id);
+  document.getElementById('tasting-modal').classList.add('show');
+}
+function tastPickRack(r, e, p, entries) {
+  const w = entries[0].w;
+  if (tastAddCellar(w.id, { rack: r.id, e, p })) showToast(w.name + ' → ' + t('loc_tasting_name'));
+  renderRacks();
+}
+function tastPickQty(w) { const x = tastPickMode && tastById(tastPickMode.tid), e = x && x.wines.find(q => q.wineId === w.id); return e ? (e.qty || 1) : 0; }
+function tastPickRipe(id) {
+  const x = tastTarget(), w = wines.find(q => q.id === id); if (!x || !w) return;
+  const e = x.wines.find(q => q.wineId === id);
+  if (e) {
+    tastReleaseToast(tastRelease(e));
+    x.wines = x.wines.filter(q => q !== e); Object.keys(x.ratings).forEach(g => { delete x.ratings[g][e.id]; });
+    saveTastings();
+  } else if (tastAddCellar(id)) showToast(w.name + ' → ' + t('loc_tasting_name'));
+  renderTrinkreife();
+}
+// Regal-Ansicht: Flaschen, die gerade in einer Weinprobe liegen (virtueller Lagerplatz)
+function tastRackSection() {
+  const rows = []; let total = 0;
+  tastings.forEach(x => { if (x.status === 'done') return; x.wines.forEach(e => { const n = e.bk ? e.bk.from.length + e.bk.loose : 0; if (n) { rows.push({ x, e, n }); total += n; } }); });
+  if (!rows.length) return '';
+  return '<div class="stats-title" style="margin:16px 0 10px">🍷 ' + esc(t('loc_tasting_name')) + ' (' + total + ')</div>' + rows.map(({ x, e, n }) => '<div class="tast-pick-row" onclick="tastOpenById(\'' + x.id + '\')"><div>' + esc(e.name) + (e.year ? ' · ' + e.year : '') + '<small>' + esc(tastTitleOf(x)) + ' · ' + esc(tastDateStr(x)) + '</small></div><span>' + n + '×</span></div>').join('');
+}
 // Abschluss: getrunkene Flaschen aus dem Bestand in die Historie
 function tastFinishDo() {
   const x = tastById(tastView.id); if (!x) return;
@@ -20644,13 +21043,14 @@ function tastFinishDo() {
   const names = x.guests.map(g => g.name).join(', ');
   x.wines.forEach(e => {
     const cb = document.getElementById('tf-' + e.id);
-    if (!cb || !cb.checked) return;
+    if (!cb || !cb.checked) { tastRelease(e, true); return; }   // nicht getrunken: Flaschen zurück ins Regal
+    e.bk = null; tastBkCache = null;
     const w = wines.find(q => q.id === e.wineId); if (!w) return;
     const st = tastStats(x, e);
     const rating = st.n ? Math.min(5, Math.max(1, Math.round(st.avg))) : (w.rating || 0);
     const take = Math.min(e.qty || 1, w.count || 1);
     for (let i = 0; i < take; i++) {
-      drunkWines.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 7), name: w.name, year: w.year || null, type: w.type || 'other', region: w.region || '', country: w.country || '', grape: w.grape || '', location: formatLocation(w), price: w.price || 0, rating, companions: names, meal: '', tnote: t('tast_hist_note', { t: tastTitleOf(x), a: st.n ? tastAvgStr(st.avg) : '–', n: st.n }), tphoto: null, tcloud: false, occasions: ['tasting'], date: iso });
+      drunkWines.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 7), name: w.name, year: w.year || null, type: w.type || 'other', region: w.region || '', country: w.country || '', grape: w.grape || '', location: t('loc_tasting_name'), price: w.price || 0, rating, companions: names, meal: '', tnote: t('tast_hist_note', { t: tastTitleOf(x), a: st.n ? tastAvgStr(st.avg) : '–', n: st.n }), tphoto: null, tcloud: false, occasions: ['tasting'], date: iso });
     }
     if ((w.count || 1) <= take) { wines = wines.filter(q => q.id !== w.id); markGone('wines', w.id); }
     else { w.count = (w.count || 1) - take; if ((w.placements || []).length > w.count) setPlacements(w, validPlacements(w)); }
@@ -20673,8 +21073,10 @@ function renderTasting() {
     f = btn('btn-secondary', "closeModal('tasting-modal')", 'qr_close') + btn('btn-primary', 'tastCreate()', 'tast_new');
   } else if (tastView.mode === 'pick') {
     head.textContent = t('tast_pick_title');
-    h = '<div class="form-group"><input id="tast-pick-q" type="text" autocomplete="off" placeholder="' + esc(t('tast_pick_ph')) + '" value="' + esc(tastView.pickQ || '') + '" oninput="tastPickSearch(this.value)"></div><div id="tast-pick-list"></div>';
-    f = btn('btn-secondary', 'tastBack()', 'tast_back');
+    h = '<div class="qr-hint" style="margin-bottom:8px">' + esc(t('tast_pick_hint', { name: t('loc_tasting_name') })) + '</div>' +
+      '<div class="tast-pick-src">' + (settings.racks.length ? btn('btn-secondary', "tastPickExternal('racks')", 'tast_pick_racks') : '') + btn('btn-secondary', "tastPickExternal('ripe')", 'tast_pick_ripe') + '</div>' +
+      '<div class="form-group"><input id="tast-pick-q" type="text" autocomplete="off" placeholder="' + esc(t('tast_pick_ph')) + '" value="' + esc(tastView.pickQ || '') + '" oninput="tastPickSearch(this.value)"></div><div id="tast-pick-chips"></div><div id="tast-pick-list"></div>';
+    f = btn('btn-secondary', 'tastBack()', 'tast_back') + '<button class="btn-primary" id="tast-pick-go" onclick="tastPickCommit()"></button>';
   } else if (tastView.mode === 'edit') {
     head.textContent = tastTitleOf(x);
     const fld = (key, label, ph, type) => '<div class="form-group"><label>' + esc(t(label)) + '</label><input type="' + (type || 'text') + '" maxlength="120" autocomplete="off" value="' + esc(x[key]) + '"' + (ph ? ' placeholder="' + esc(t(ph)) + '"' : '') + ' oninput="tastSet(\'' + key + '\', this.value)"></div>';
@@ -20871,6 +21273,7 @@ function setOwner(v) { settings.owner = (v||'').trim(); saveSettings(); touchDat
 // NAV
 // ═══════════════════════════════════════
 function showTab(name, btn) {
+  if (tastPickMode && name !== 'racks' && name !== 'trinkreife') tastPickMode = null;   // Auswahlmodus gilt nur in Regalen und Trinkreife
   if (name !== 'racks') rackStoreScan = false;
   if (name !== 'racks' && rackStoreFilter) {   // Einlagern-Vorgang gilt nur für den Besuch der Regalkarte, der ihn ausgelöst hat: Filter und vorgewählten Wein verwerfen
     if (rackSelectedWineId === rackStoreFilter) rackSelectedWineId = null;
@@ -20928,22 +21331,25 @@ function typeGrape(w) {
 }
 let TYPE_LABELS = buildTypeLabels();
 
-function formatLocation(w) {
+function formatLocation(w, noTasting) {
   const vp = validPlacements(w), open = unplacedCount(w);
   const suffix = vp.length && open > 0 ? ' · ' + t('loc_open', { n: open }) : '';
+  const tb = noTasting ? 0 : tastBooked(w), tl = tb ? t('loc_tasting_name') + (tb > 1 ? ' ×' + tb : '') : '';
   if (vp.length > 1) {
     const byRack = new Map();
     vp.forEach(x => {
       const name = rackById(x.rack).name, m = byRack.get(name) || new Map(), k = levelLabel(rackById(x.rack), x.e) + '/P' + x.p;
       m.set(k, (m.get(k) || 0) + 1); byRack.set(name, m);
     });
-    return [...byRack].map(([name, m]) => t('ph_regal') + ' ' + name + ': ' +[...m].map(([k, n]) => k + (n > 1 ? ' ×' + n : '')).join(', ')).join(' · ') + suffix;
+    const multi = [...byRack].map(([name, m]) => t('ph_regal') + ' ' + name + ': ' +[...m].map(([k, n]) => k + (n > 1 ? ' ×' + n : '')).join(', ')).join(' · ') + suffix;
+    return tl ? multi + ' · ' + tl : multi;
   }
   const parts = [];
   if (w.locRegal) parts.push(t('ph_regal') + ' ' + w.locRegal);
   if (w.locEbene) parts.push(t('ph_ebene') + ' ' + w.locEbene);
   if (w.locPlatz) parts.push(t('loc_slot') + ' ' + w.locPlatz);
-  return (parts.length ? parts.join(' · ') : (w.location || '')) + suffix;
+  const one = (parts.length ? parts.join(' · ') : (w.location || '')) + suffix;
+  return tl ? (one ? one + ' · ' : '') + tl : one;
 }
 
 // Klickbares Flaschenbild (Link öffnet das Foto); bricht sauber weg, wenn URL tot ist
@@ -21705,6 +22111,7 @@ async function handleScanBack(e) {
     const n = scanBackMerge(sf, info);
     scanBackHide();
     showToast(t(n ? 'scan_back_done' : 'scan_back_none'));
+    maybeAutoLookup();   // kam der Jahrgang erst von der Rückseite, folgt jetzt die Preissuche
   } catch {
     showToast(t('toast_scanfail'));   // der Hinweis bleibt stehen: ein zweiter Versuch ist möglich (das Folge-Token wird bei Fehlern zurückgegeben)
   } finally {
@@ -21760,6 +22167,7 @@ async function handleScan(e) {
     await scanPhotoFromLabel(big, info.bottle, bi.naturalWidth, bi.naturalHeight);
     if (tok === formToken) scanBackOffer(tok, base64, fuToken, info);
     showToast(info.drinkFrom || info.drinkTo ? t('toast_label_ripe') : t('toast_label'));
+    maybeAutoLookup();   // Preis, Bild und Rest gleich hinterher (wie beim Barcode); ohne Jahrgang wartet es auf die Rückseite
   } catch {
     showToast(t('toast_scanfail'));
   } finally {
@@ -22532,7 +22940,7 @@ function placedToast(r, e, p) {
 function validPlacements(w) {
   return (w.placements || []).filter(x => { const r = rackById(x.rack); return r && x.e <= r.rows && x.p <= rackCols(r, x.e); });
 }
-function unplacedCount(w) { return Math.max(0, (w.count || 1) - validPlacements(w).length); }
+function unplacedCount(w) { return Math.max(0, (w.count || 1) - validPlacements(w).length - tastBooked(w)); }
 // Belegung eines Regals: "Ebene|Platz" -> [{w, i}], ein Eintrag je Flasche
 function slotMapFor(rackId) {
   const m = new Map();
@@ -22595,6 +23003,7 @@ function slotClick(e, p) {
   if (!r) return;
   const entries = slotMapFor(r.id).get(e + '|' + p) || [];
   if (p > rackCols(r, e)) return;
+  if (tastPickMode) { if (entries.length) tastPickRack(r, e, p, entries); return; }   // Weinprobe wählen: Flasche antippen = in die Weinprobe buchen
   const free = rackCap(r, e) - entries.length;
   if (rackMove) {
     if (rackMove.rack === r.id && rackMove.e === e && rackMove.p === p) { cancelMove(); return; }
@@ -22758,7 +23167,7 @@ function renderRacks() {
   const swOpen = sw ? unplacedCount(sw) : 0, swName = sw ? sw.name + (sw.year ? ' ' + sw.year : '') : '';
   if (sw && swOpen < 1 && rackSelectedWineId === sw.id) rackSelectedWineId = null;
   else if (sw && swOpen > 0 && !rackSelectedWineId) rackSelectedWineId = sw.id;
-  let html = (sw ? `<div class="rack-store-banner"><span>${swOpen ? '📥 ' + esc(t('store_filter', { name: swName, n: swOpen })) : esc(t('store_done', { name: swName }))}</span><span class="rsb-btns">${swOpen ? `<button class="wine-btn" onclick="clearStoreFilter()">${t('store_filter_off')}</button>` : (rackStoreScan ? `<button class="wine-btn" onclick="startStoreFromScan()">${t('store_scan_btn')}</button>` : '')}<button class="wine-btn primary" onclick="backFromStore()">${t('store_back')}</button></span></div>` : '') + `<div class="rack-scanbar">${rackTile('store-scan-btn', 'startStoreFromScan()', t('store_scan_btn'))}${rackTile('', 'scanShelf()', t('shelf_scan'))}${rackTile('rack-clear-btn', 'clearRack(rackActive)', '🧹 ' + t('rack_clear_btn'))}</div><div class="rack-toolbar"><span class="rack-toolbar-lbl">${t('rack_blink_lbl')}</span>`
+  let html = tastPickBanner() + (sw ? `<div class="rack-store-banner"><span>${swOpen ? '📥 ' + esc(t('store_filter', { name: swName, n: swOpen })) : esc(t('store_done', { name: swName }))}</span><span class="rsb-btns">${swOpen ? `<button class="wine-btn" onclick="clearStoreFilter()">${t('store_filter_off')}</button>` : (rackStoreScan ? `<button class="wine-btn" onclick="startStoreFromScan()">${t('store_scan_btn')}</button>` : '')}<button class="wine-btn primary" onclick="backFromStore()">${t('store_back')}</button></span></div>` : '') + `<div class="rack-scanbar">${rackTile('store-scan-btn', 'startStoreFromScan()', t('store_scan_btn'))}${rackTile('', 'scanShelf()', t('shelf_scan'))}${rackTile('rack-clear-btn', 'clearRack(rackActive)', '🧹 ' + t('rack_clear_btn'))}</div><div class="rack-toolbar"><span class="rack-toolbar-lbl">${t('rack_blink_lbl')}</span>`
     + BLINKS.map(([key, label, st]) => `<button class="rack-toggle${blinkOn[key] ? ' active' : ''}" onclick="toggleRackBlink('${key}')" aria-pressed="${blinkOn[key]}"><span class="rt-dot"></span>${st ? `<i class="rack-ripe-dot ripeness-${RIPE_CLASS[st]}"></i>` : ''}${esc(label)}${blinkN[key] ? ' · ' + blinkN[key] : ''}</button>`).join('')
     + `</div>`
     + (blinkOn.Urgent ? `<div class="rack-blink-hint">${t('rack_blink_hint')}</div>` : '')
@@ -22872,6 +23281,7 @@ function renderRacks() {
   } else {
     html += `<div style="font-size:13px;color:var(--text-muted)">${t('racks_all_placed')}</div>`;
   }
+  html += tastRackSection();
   el.innerHTML = html;
 }
 // Lagerplätze eines Weins als antippbare Chips (Trinkreife-Ansicht): Klick springt ins Regal auf genau diesen Platz
@@ -22887,12 +23297,13 @@ function wineSlotChips(w) {
   const openChip = (n) => settings.racks.length
     ? `<button class="loc-chip loc-store" onclick="event.stopPropagation();storeWine('${w.id}')">📥 ${esc(t('loc_open', { n }))} · ${esc(t('store_now'))}</button>`
     : `<span class="loc-open">${esc(t('loc_open', { n }))}</span>`;
-  const open = unplacedCount(w);
+  const open = unplacedCount(w), tb = tastBooked(w), tx = tb ? tastOfWine(w) : null;
   if (vp.length && open > 0) h += openChip(open);
   if (!vp.length) {
-    const txt = formatLocation(w);
-    h = txt ? `<span class="loc-text">📍 ${esc(txt)}</span>` : openChip(w.count || 1);
+    const txt = formatLocation(w, true);
+    h = txt ? `<span class="loc-text">📍 ${esc(txt)}</span>` : ((open > 0 || !tb) ? openChip(open > 0 ? open : (w.count || 1)) : '');
   }
+  if (tb) h += `<button class="loc-chip loc-tast" onclick="event.stopPropagation();tastOpenById('${tx ? tx.id : ''}')">🍷 ${esc(t('loc_tasting_name'))}${tb > 1 ? ' ×' + tb : ''}</button>`;
   return `<div class="ripeness-loc">${h}</div>`;
 }
 // Wein direkt einlagern: Regal-Tab mit vorgewähltem Wein öffnen, dann freies Fach antippen
@@ -23703,14 +24114,14 @@ function renderTrinkreife() {
     .sort((a,b) => ripeOverdue(b) - ripeOverdue(a));
   const el = document.getElementById('trinkreife-list');
   if (!allRipe.length) {
-    el.innerHTML = `<div class="empty-state"><div class="icon">⏱</div><p>${t('ripe_empty')}</p></div>`;
+    el.innerHTML = tastPickBanner() + `<div class="empty-state"><div class="icon">⏱</div><p>${t('ripe_empty')}</p></div>`;
     return;
   }
   if (!withRipe.length) {
-    el.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>${t('ripe_nomatch')}</p></div>`;
+    el.innerHTML = tastPickBanner() + `<div class="empty-state"><div class="icon">🔍</div><p>${t('ripe_nomatch')}</p></div>`;
     return;
   }
-  el.innerHTML = withRipe.map(w => {
+  el.innerHTML = tastPickBanner() + withRipe.map(w => {
     const from = w.drinkFrom || now;
     const to = w.drinkTo || from + 5;
     const peak = Math.round(from + (to - from) * 0.6);
@@ -23733,8 +24144,8 @@ function renderTrinkreife() {
       pct = 100;
     }
     return `
-    <div class="ripeness-card" onclick="goToWine('${w.id}')" style="cursor:pointer">
-      <div class="ripeness-wine-name">${esc(w.name)}</div>
+    <div class="ripeness-card${tastPickQty(w) ? ' tast-in' : ''}" onclick="${tastPickMode ? "tastPickRipe('" + w.id + "')" : "goToWine('" + w.id + "')"}" style="cursor:pointer">
+      <div class="ripeness-wine-name">${esc(w.name)}${tastPickQty(w) ? ' 🍷×' + tastPickQty(w) : ''}</div>
       <div class="ripeness-meta">${w.year||''} ${w.type?' · '+esc(TYPE_LABELS[w.type]||w.type):''}</div>
       ${w.drinkFrom || w.drinkTo ? `<div class="ripeness-window">📅 ${[w.drinkFrom ? esc(t('l_from')) + ' ' + w.drinkFrom : '', w.drinkTo ? esc(t('l_to')) + ' ' + w.drinkTo : ''].filter(Boolean).join(' · ')}</div>` : ''}
       ${serveTempHtml(w, 'ripeness-temp')}

@@ -15,12 +15,12 @@
   .back{margin:0 0 6px} .toapp{display:none} @media (display-mode: standalone){.toapp{display:inline}}
   @media print{.lang,.back{display:none} body{max-width:none} h2{page-break-after:avoid}}
 </style></head><body>
-<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12-->
+<!--update-2026-11-27--><!--update-2026-11-28--><!--update3--><!--update4--><!--update5--><!--update6--><!--update7--><!--update8--><!--update9--><!--update10--><!--update11--><!--update12--><!--update13-->
 <p class="back"><span class="toapp"><a href="index.html">← A pincéhez</a> &nbsp;·&nbsp; </span><a href="support.html">← Vissza a támogatáshoz</a></p>
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('wk_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html" selected>Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Felhasználói útmutató – Weinkeller</h1>
-<p><small>Frissítve: 2026. november 29. · Az alkalmazás verziója: 2.0</small></p>
+<p><small>Frissítve: 2026. december 24. · Az alkalmazás verziója: 2.20</small></p>
 
 <div class="toc">
 
@@ -77,10 +77,13 @@
 <li><strong>Ivási időablak:</strong> Amint megadod az évjáratot, az alkalmazás az „Iható ettől” mezőt <strong>évjárat + 1</strong> értékre állítja. Az „Iható eddig” a bortípustól és a szőlőtől függ (a vörös tovább eláll, mint a rosé). Mindkettőt bármikor módosíthatod.</li>
 <li><strong>Készlet, Min és Max:</strong> Ha megadsz egy minimumot, az alkalmazás figyelmeztet, ha a készlet ez alá csökken, és felajánlja, hogy a bort felveszi a kívánságlistára (<a href="#cellar">3. fejezet</a>).</li>
 <li><strong>Saját fotó:</strong> A „Fotó készítése / kiválasztása” fotót csatol a borhoz. Az MI megkeresi a palackot a fotón (ez egy MI-hívásba kerül); ezután az alkalmazás kivágja a palackot a háttérből, eltávolítja, ami mellette áll, kiegyenesíti, és középre helyezi egy nyugodt, világos háttéren, lágy árnyékkal. Maga a kivágás a te eszközödön fut egy kis beépített modellel. Ha nem talál palackot, vagy valami nem sikerül, a fotót csak a palack köré vágja, vagy változatlanul hagyja, és az alkalmazás szól erről. Ha a bornak már van fotója, az alkalmazás megkérdezi, hogy az új helyettesítse-e. A fotó ezen az eszközön marad, és része a JSON biztonsági mentésnek. Bekapcsolt felhőtárhely esetén fotónként választhatod, hogy „A felhőben” (minden eszközön) vagy „Csak ezen a telefonon” legyen mentve.</li>
+<li><strong>Alkoholtartalom:</strong> nem kötelező, % vol.-ban (pl. 13,5; vessző vagy pont). Megjelenik a borkártyán és a listában. A 0,5 alatti vagy 99 feletti értékeket az alkalmazás nem fogadja el.</li>
 </ul>
 <h3>b) Címke beolvasása (MI)</h3>
 <p>Koppints a <em>Címke beolvasása (MI)</em> gombra, és fényképezd le a palack címkéjét. Az MI kiolvassa a nevet, az évjáratot, a típust, a régiót, az országot és a szőlőt, és megbecsüli az ivási időablakot és a felszolgálási hőmérsékletet. Ellenőrizd az értékeket, majd mentsd el. Az első használat előtt az alkalmazás megkérdezi a hozzájárulásodat (<a href="#privacy">13. fejezet</a>). A címkebeolvasás fotóját az alkalmazás egyúttal a bor saját fotójaként is megtartja: a palackot ugyanabban az MI-hívásban találja meg (extra költség nélkül), kivágja a háttérből, kiegyenesíti és középre helyezi. Ha a bornak már van fotója, az alkalmazás megkérdezi, hogy lecserélje-e.</p>
-<p><strong>Még hiányzik valami?</strong> Ha a beolvasás után hiányzik az évjárat, a szőlőfajta, a régió vagy az ország (az évjárat gyakran csak a hátoldalon áll), megjelenik egy tipp a(z) <em>Hátoldal beolvasása</em> gombbal. Fényképezd le a címke hátoldalát: az MI a két oldalt együtt értelmezi, és csak az <strong>üres</strong> mezőket tölti ki; amit a beolvasás vagy te már beírtál, változatlan marad. Ha új évjárat kerül be, az alkalmazás újraszámolja az ivóablakot is. A(z) <em>Nem szükséges</em> elrejti a tippet. Ha a hátoldalt azonnal utána olvasod be (9 percen belül), az iPhone-alkalmazásban ugyanahhoz a beolvasáshoz tartozik, és nem használ fel újabb MI-kreditet. Ehhez mindkét fénykép az MI-nek kerül elküldésre, akárcsak az első beolvasásnál.</p>
+<p>Ha az <strong>alkoholtartalom</strong> fel van tüntetve a címkén, az MI azt is beolvassa. Soha nem találgat: ha nincs rányomtatva, a mező üres marad.</p>
+<p><strong>Még hiányzik valami?</strong> Ha a beolvasás után hiányzik az évjárat, a szőlőfajta, a régió vagy az ország (az évjárat gyakran csak a hátoldalon áll), megjelenik egy tipp a(z) <em>Hátoldal beolvasása</em> gombbal. Fényképezd le a címke hátoldalát: az MI a két oldalt együtt értelmezi, és csak az <strong>üres</strong> mezőket tölti ki; amit a beolvasás vagy te már beírtál, változatlan marad. Ha új évjárat kerül be, az alkalmazás újraszámolja az ivóablakot is. A(z) <em>Nem szükséges</em> elrejti a tippet. Ha a hátoldalt azonnal utána olvasod be (9 percen belül), az iPhone-alkalmazásban ugyanahhoz a beolvasáshoz tartozik, és nem használ fel újabb MI-kreditet. Ehhez mindkét fénykép az MI-nek kerül elküldésre, akárcsak az első beolvasásnál. Ez akkor is igaz, ha az előlap éppen az utolsó MI-kreditedet használta fel.</p>
+<p><strong>Ár és adatok a beolvasás után:</strong> Ha az évjárat felismerhető, az alkalmazás automatikusan elindítja az ár és további adatok keresését (ugyanaz a keresés, mint a <em>Bor keresése (MI)</em>, lásd d). Ez egy második MI-hívás, és további MI-kreditet használ fel. A címkéről beolvasott értékek nem változnak; a keresés csak az üres mezőket tölti ki. Nem indul el, ha már van beírt ár, nincs MI-hozzájárulás, elfogyott a kredit, vagy meglévő bort szerkesztesz. Ha hiányzik az évjárat, csak a hátoldal beolvasása után indul.</p>
 <h3>c) Vonalkód beolvasása</h3>
 <p>Koppints a <em>Vonalkód beolvasása</em> gombra, és tartsd a palack vonalkódját a keretbe. Az alkalmazás egy ingyenes termékadatbázisban megkeresi a számot (ingyenes, MI-kredit nélkül), és ha megtalálja, kitölti a <strong>nevet, a termelőt és a bortípust</strong>. Az évjáratot a névből egészíti ki, vagy rákérdez.</p>
 <ul>
@@ -94,6 +97,13 @@
 <!-- ───────────────── 3 ───────────────── -->
 <h2 id="cellar">3. A pince</h2>
 
+<h3>A főoldal</h3>
+<p>A főoldal csoportokra van osztva:</p>
+<ul>
+<li><strong>Műveletek:</strong> három gomb – <em>Mi illik ma estére?</em>, <em>Ellenőrzés a boltban</em> és <em>Borkóstolók</em>.</li>
+<li><strong>Bortípus:</strong> a bortípus szerinti szűrők (lásd alább).</li>
+<li><strong>Rendezés:</strong> a választómező és a <em>Lista</em> gomb egy sorban áll. Mellettük megjelenik az <em>Utánrendelés</em> (a pótlandó borok számával), amint egy bornál megadtál minimumot/maximumot.</li>
+</ul>
 <h3>Keresés, szűrés, rendezés</h3>
 <ul>
 <li><strong>Keresés</strong> felül: név, régió, ország és szőlő alapján talál borokat.</li>
@@ -104,6 +114,7 @@
 <h3>A borkártya</h3>
 <p>A kártya megmutatja a nevet, az évjáratot, a szőlőt, az értékelést (csillagok), a régiót és az országot (koppintásra megnyílik egy térkép vagy az ország borvidékei), a palackok számát, a <strong>felszolgálási hőmérsékletet</strong> (🌡), a <strong>tárolóhelyeket</strong> (koppintásra a polcra ugrik) és egy <strong>érettségi sávot</strong> a Fiatal, Optimális, Csúcs, Túlhaladt színeivel. A szőlő szimbóluma megnyitja a szőlő Wikipedia-oldalát.</p>
 <p>A kártya alján: <em>Szerkesztés</em>, <em>Iszom</em> és 🗑 (bor törlése).</p>
+<p><strong>Palackkép:</strong> Koppints a palack képére (kártya vagy lista), hogy teljes méretben lásd. Ha saját fotót csatoltál, az alkalmazás azt mutatja, különben az internetről származó képet (csak a webes változatban). A nagy képre koppintva bezárhatod.</p>
 <h3>Készlet, Min/Max és a bevásárlólista</h3>
 <p>Ha megadsz egy bornak minimumot (és opcionálisan maximumot), a kártya a „Készlet · Min · Max” értékeket mutatja, és ⚠ jellel figyelmeztet, ha alatta vagy. Az <em>Utánrendelés</em> gomb megnyitja a <strong>bevásárlólistát</strong>: ez felsorolja az összes minimum alatti bort (a cél a maximum, ennek hiányában a minimum). A listát megoszthatod, kimásolhatod, vagy felveheted a borokat a kívánságlistára.</p>
 <h3>Ételjavaslatok (MI)</h3>
@@ -121,7 +132,7 @@
 <p>A <em>Kívánságlistára</em> vagy a <em>Megvétel &amp; betárolás</em> gombbal közvetlenül átveszed a palackot. Az űrlap már ki van töltve; egy olyan bornál, amilyen már megvan neked, a szőlőfajtával és a borvidékkel, az évjáratot pedig neked kell megadnod. A vonalkód száma a borral együtt mentődik, hogy az alkalmazás legközelebb azonnal felismerje.</p>
 <p>Jó tudni: a vonalkód nem árulja el az évjáratot. Ha az alkalmazás nem ismeri a számot tőled, a vonalkód-adatbázistól kérdezi le a nevet, és összeveti a boraiddal (ilyenkor minden évjáratra, és az alkalmazás szól erről). Ez nem fogyaszt MI-kreditet, és internetet igényel; kapcsolat nélkül az alkalmazás csak az eszközön tárolt adatokat ellenőrzi. Nem minden bor szerepel az adatbázisban. Ilyenkor az alkalmazás azt jelzi: „Ehhez a vonalkódhoz nem ismert bor”, de te ettől még feljegyezheted vagy betárolhatod.</p>
 <p><strong>Ismeretlen vonalkód?</strong> Koppints a <em>Hozzárendelés meglévő borhoz</em> lehetőségre, válaszd ki a bort a pincédből, a kívánságlistádról vagy az előzményeidből, és a vonalkód ehhez a borhoz mentődik. Legközelebb, amikor beolvasod, az alkalmazás azonnal felismeri a palackot. Ha a bornak már van másik vonalkódja, az alkalmazás megkérdezi, lecserélje-e.</p>
-<h3>Borkóstolók</h3>
+<h3 id="tasting">Borkóstolók</h3>
 <p>A pincében a <em>🥂 Borkóstolók</em> gombbal (a <em>Mi illik ma estére?</em> mellett) kóstolóestét tervezhetsz és bonyolíthatsz le:</p>
 <ul>
 <li><strong>Tervezés:</strong> cím, dátum, hely és téma; válassz borokat a pincédből (vagy adj hozzá egy bort kézzel), a sorrendet a ▲ ▼ gombokkal állítsd be, és add meg borononként a palackok számát.</li>
@@ -131,6 +142,17 @@
 <li><strong>PDF:</strong> nyomtatható kóstolólap (borok sorrendben, négyzetek a csillagoknak, vonalak a megjegyzéseknek) és az eredmény PDF-ben.</li>
 <li><strong>Lezárás:</strong> válaszd ki, mely borokat itták meg valóban; ezek a palackok kikerülnek a készletből, és bekerülnek a naplóba (alkalom „Borkóstoló”, vendégek, átlagos értékelés).</li>
 </ul>
+
+<h3>Borok kiválasztása a pincéből</h3>
+<p>A <em>+ Bor a pincéből</em> után <strong>egyszerre több bort</strong> választhatsz:</p>
+<ul>
+<li><strong>Lista:</strong> Koppints a borokra; pipát kapnak. A kereséssel (név, évjárat, szőlőfajta, régió, ország) és a <em>Bortípus</em>, valamint az érettségi állapot szerinti szűrőkkel szűkíted a listát. Minden sor mutatja a tárolási helyet és a szabad palackokat. Az alsó gomb együtt számol veled („Hozzáadás: 3”), és kijelölés nélkül le van tiltva. A már kiválasztott borok nem jelennek meg újra.</li>
+<li><strong>Választás a polcokról:</strong> Az alkalmazás átvált a polcokra. Koppints ott a kívánt palackra: pontosan az a palack kerül a kóstolóba, és a helye üres lesz. Ha ugyanannak a bornak egy másik helyére koppintasz, nő a mennyiség. A <em>Kész · n</em> visszavisz a kóstolóhoz.</li>
+<li><strong>Választás érettség szerint:</strong> Az alkalmazás átvált az érettség nézetére. Egy borra koppintva egy palack a kóstolóba kerül, még egy koppintás kiveszi. Ha másik területre váltasz, a kiválasztás véget ér; a kiválasztott borok a kóstolóban maradnak.</li>
+</ul>
+<h3>A „Borkóstoló” tárolási hely</h3>
+<p>A le nem zárt kóstoló minden borához az alkalmazás palackokat könyvel a virtuális <em>Borkóstoló</em> tárolási helyre – annyit, amennyit mennyiségként (Palackok) beállítasz, legfeljebb a készlet erejéig. Először a polchely nélküli palackokat veszi, utána a polcról valókat; ezek helye felszabadul. A készlet nem változik. Tárolási helyként ekkor „… · Borkóstoló” áll, a borkártya pedig a <em>Borkóstoló</em> feliratot mutatja; rákoppintva megnyílik a kóstoló. A <em>Polcok</em> nézetben külön <em>Borkóstoló</em> szakasz sorolja fel a lekönyvelt palackokat.</p>
+<p><strong>Automatikus visszakönyvelés:</strong> Ha kiveszel egy bort a kóstolóból, csökkented a mennyiséget vagy törlöd a kóstolót, a palackok visszakerülnek a régi helyükre. A kóstoló <em>lezárásakor</em> az elfogyasztottként levont palackok kikerülnek a készletből, és „Borkóstoló” tárolási hellyel bekerülnek a naplóba; a többi visszamegy. Ha egy régi hely időközben foglalttá vált, a palack hely nélkül marad („nincs eltéve”), és az alkalmazás ezt jelzi: „Visszakerült a polcra: n · nincs szabad hely: m”.</p>
 
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Bor elfogyasztása</h2>
@@ -242,6 +264,7 @@
 <tr><td>Vágólapra</td><td>Szöveges lista másolása</td></tr>
 <tr><td>JSON / CSV / Excel importálása</td><td>Biztonsági mentés visszaállítása vagy táblázat beolvasása</td></tr>
 </tbody></table>
+<p>A táblázat utolsó oszlopa az <em>Alkoholtartalom (% vol.)</em>. Importáláskor (CSV és Excel) az oszlop újra beolvasódik; az ezt az oszlopot nem tartalmazó régebbi fájlok továbbra is importálhatók.</p>
 <div class="tip"><strong>Rendszeresen készíts JSON biztonsági mentést.</strong> A JSON importálása a pincét a mentéssel váltja fel (az alkalmazás előbb rákérdez). Új eszközön ez mindent visszaállít. Használhatod helyette a felhőszinkront is (<a href="#sync">12. fejezet</a>).</div>
 <p>Az iPhone-alkalmazásban a mentés automatikusan is futhat: <em>Beállítások › Adatmentés</em> (<a href="#setup">11. fejezet</a>).</p>
 <h3>Visszavonás</h3>
@@ -314,6 +337,7 @@
 <li><strong>Vonalkód-beolvasás:</strong> csak a számot küldi el egy ingyenes termékadatbázisnak, és nem kerül MI-kreditbe.</li>
 <li><strong>Költségek (iPhone-alkalmazás):</strong> telepítésenként 50 MI-hívás benne van a vételárban; továbbiak opcionális, egyszeri vásárlással szerezhetők (nincs előfizetés, a kreditek nem járnak le). Az alkalmazásban minden más ingyenes. Ha a kreditek elfogytak, az MI-funkciókon kívül minden tovább működik.</li>
 <li><strong>Adatok:</strong> Minden az eszközödön marad, amíg nem kapcsolod be a felhőt. Nincs hirdetés, nincs követés, nincs felhasználói fiók. A részletek az <a href="datenschutz.html">adatvédelmi nyilatkozatban</a> (németül) találhatók.</li>
+<li><strong>Címkebeolvasás és az azt követő keresés:</strong> Egy címkebeolvasás egy MI-hívást igényel. Ha utána automatikusan elindul az ár és az adatok keresése, egy második hívás is hozzáadódik. Ugyanannak a beolvasásnak a hátoldalát nem számítja fel külön, ha az alkalmazás ezt a tájékoztatóban jelzi („Ez nem használ fel újabb MI-kreditet”) – üres kreditnél sem.</li>
 </ul>
 
 <!-- ───────────────── 14 ───────────────── -->
