@@ -1440,7 +1440,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-23</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-24</span></div>
       </div>
     </details>
   </div>
@@ -4019,7 +4019,8 @@ function imageToBase64(file, maxDim) {
 async function aiFetch(url, init) {
   init = init || {};
   init.headers = Object.assign({}, init.headers, { 'X-Install-Id': getInstallId() });
-  if (isNativeApp() && aiOutOfCredits) { showCreditsModal(); const e0 = new Error('no_credits'); e0.noCredits = true; throw e0; }
+  // die bezahlte Rückseite (Folge-Token) geht auch mit 0 Guthaben
+  if (isNativeApp() && aiOutOfCredits && !init.headers['X-Scan-Followup']) { showCreditsModal(); const e0 = new Error('no_credits'); e0.noCredits = true; throw e0; }
   if (!ensureAiConsent()) { const e2 = new Error('no_consent'); e2.noConsent = true; throw e2; }
   const resp = await fetch(url, init);
   const left = resp.headers.get('X-Credits-Left');
