@@ -213,6 +213,14 @@ input::placeholder, textarea::placeholder { color: #9a8893; opacity: 1; }
   border-color: #1c9a8d;
   color: #fff;
 }
+/* Keller-Hauptseite: Aktionen, Weintyp (Raster) und Sortierzeile getrennt statt eines gemischten Streifens */
+#filter-scroll { display: block; }
+.chip-title { font-size: 11px; font-weight: 700; color: var(--text-muted); margin: 12px 2px 6px; }
+.chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chip-grid .filter-chip { border-radius: 10px; padding: 8px 2px; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.chip-grid .filter-chip.action { border-color: var(--gold); }
+.sort-extra { display: flex; gap: 8px; flex-shrink: 0; }
+.sort-extra .filter-chip { border-radius: 10px; }
 /* ── WINE CARDS ── */
 .wine-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
 .wine-card {
@@ -802,9 +810,10 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-setup-del { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--red-alert); color: #fff; font-size: 13px; cursor: pointer; }
 .input-with-scan { display: flex; gap: 8px; }
 .input-with-scan input { flex: 1; min-width: 0; }
-.sort-row { padding: 0 16px 12px; }
+.sort-row { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .sort-select {
-  width: 100%;
+  flex: 1 1 200px;   /* reicht der Platz nicht (Liste + Nachbestellen), rutschen die Knöpfe darunter */
+  min-width: 0;
   padding: 7px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -1287,6 +1296,7 @@ input[type="file"] { display: none; }
       <option value="country" data-i18n="sort_country">↕ Land</option>
       <option value="ripeness" data-i18n="sort_ripeness">↕ Trinkreife (dringendste zuerst)</option>
     </select>
+    <div class="sort-extra" id="sort-extra"></div>
   </div>
   <div class="wine-list" id="wine-list"></div>
 </div>
@@ -1892,6 +1902,10 @@ input[type="file"] { display: none; }
         <label id="price-label">Preis (€)</label>
         <input id="f-price" placeholder="" type="number" step="0.01">
       </div>
+      <div class="form-group">
+        <label data-i18n="l_abv">Alkohol (% vol.)</label>
+        <input id="f-abv" placeholder="" type="number" min="0" max="99" step="0.1" inputmode="decimal">
+      </div>
     </div>
     <div class="form-group">
       <label data-i18n="l_image">Flaschenbild (URL aus dem Internet)</label>
@@ -2202,6 +2216,14 @@ function cleanTemps(w) {
   if (a != null && b != null && b < a) [a, b] = [b, a];
   return { tempFrom: a, tempTo: b };
 }
+// Alkoholgehalt in % vol. (0,5 bis 99), eine Nachkommastelle; versteht "13,5", "13.5 %" und "13,5% vol."; ohne gueltigen Wert null
+function cleanAbv(v) {
+  const m = String(v == null ? '' : v).replace(',', '.').match(/\d+(\.\d+)?/);
+  if (!m) return null;
+  const n = parseFloat(m[0]);
+  return Number.isFinite(n) && n >= 0.5 && n <= 99 ? Math.round(n * 10) / 10 : null;
+}
+const abvText = (w) => (w && w.abv != null && Number.isFinite(Number(w.abv)) ? Number(w.abv).toLocaleString(dateLocale(), { minimumFractionDigits: 0, maximumFractionDigits: 1 }) + ' % vol.' : '');
 // Anzeige und Eingabe in °C oder °F (Einstellung); gespeichert wird immer °C
 const tempUnit = () => (settings.tempUnit === 'F' ? 'F' : 'C');
 const tempToDisplay = (c) => (c == null || c === '' || !Number.isFinite(Number(c)) ? '' : (tempUnit() === 'F' ? Math.round(Number(c) * 9 / 5 + 32) : Math.round(Number(c) * 10) / 10));
@@ -2356,7 +2378,7 @@ function cleanWine(w, used) {
     location: cleanText(w.location, 200),
     drinkFrom: dw.from, drinkTo: dw.to,
     ...cleanTemps(w),
-    price: parsePrice(w.price), image: cleanImage(w.image), imageUser: !!w.imageUser,
+    price: parsePrice(w.price), abv: cleanAbv(w.abv), image: cleanImage(w.image), imageUser: !!w.imageUser,
     rating: Math.min(5, Math.max(0, parseInt(w.rating) || 0)) || null,
     note: cleanText(w.note, 5000),
     added: /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(String(w.added)) ? String(w.added) : new Date().toISOString()
@@ -3338,11 +3360,25 @@ function updateFormPhoto() {
   rm.style.display = u ? '' : 'none';
   const ww = document.getElementById('photo-where-wrap'); if (ww) ww.style.display = (u && photoCloudOn()) ? 'block' : 'none';
 }
+// Vollbild-Betrachter für Flaschenbilder (eigenes Foto oder Bild aus dem Netz). Kleine Bilder werden bis 3-fach (höchstens 60 % der Bildschirmhöhe) vergrößert; passt das Bild nicht, schließt sich der Betrachter wieder.
+function openImageViewer(src) {
+  if (!src) return false;
+  const img = document.getElementById('photo-view-img'), ov = document.getElementById('photo-overlay');
+  img.style.visibility = 'hidden'; img.style.width = ''; img.style.height = '';
+  img.onload = () => {
+    const nw = img.naturalWidth, nh = img.naturalHeight;
+    if (nw && nh) { const s = Math.min(3, innerWidth * 0.96 / nw, innerHeight * 0.6 / nh); if (s > 1) img.style.width = Math.round(nw * s) + 'px'; }
+    img.style.visibility = '';
+  };
+  img.onerror = () => { ov.classList.remove('show'); };
+  img.src = src;
+  ov.classList.add('show');
+  return false;
+}
 function showPhoto(id) {
   const u = photoCache.get(id);
   if (!u) return;
-  document.getElementById('photo-view-img').src = u;
-  document.getElementById('photo-overlay').classList.add('show');
+  openImageViewer(u);
 }
 async function restorePhotos(map, list) {
   if (!map || typeof map !== 'object' || !list) return;
@@ -5084,6 +5120,7 @@ de: {
   setup_tempunit: "Temperatureinheit",
   l_temp_from: "Trinktemperatur ab (°C)",
   l_temp_to: "bis (°C)",
+  l_abv: "Alkohol (% vol.)",
   enrich_img_fail: "Bei {n} Weinen war die Bildsuche gerade nicht erreichbar – deren Bilder blieben unverändert. Bitte später noch einmal starten.",
   rack_sort_az: "A–Z sortieren",
   rack_sorted_az: "Regale alphabetisch sortiert",
@@ -5725,6 +5762,7 @@ en: {
   setup_tempunit: "Temperature unit",
   l_temp_from: "Serving temperature from (°C)",
   l_temp_to: "to (°C)",
+  l_abv: "Alcohol (% vol.)",
   enrich_img_fail: "For {n} wines the picture search was temporarily unavailable – their pictures were left unchanged. Please run it again later.",
   rack_sort_az: "Sort A–Z",
   rack_sorted_az: "Racks sorted alphabetically",
@@ -6366,6 +6404,7 @@ es: {
   setup_tempunit: "Unidad de temperatura",
   l_temp_from: "Temperatura de servicio desde (°C)",
   l_temp_to: "hasta (°C)",
+  l_abv: "Alcohol (% vol.)",
   enrich_img_fail: "Para {n} vinos la búsqueda de imágenes no estaba disponible en ese momento: sus imágenes se mantuvieron sin cambios. Vuelve a iniciarlo más tarde.",
   rack_sort_az: "Ordenar A–Z",
   rack_sorted_az: "Estantes ordenados alfabéticamente",
@@ -7007,6 +7046,7 @@ sv: {
   setup_tempunit: "Temperaturenhet",
   l_temp_from: "Serveringstemperatur från (°C)",
   l_temp_to: "till (°C)",
+  l_abv: "Alkoholhalt (% vol.)",
   enrich_img_fail: "För {n} viner gick det inte att nå bildsökningen just nu – deras bilder lämnades oförändrade. Starta om igen senare.",
   rack_sort_az: "Sortera A–Ö",
   rack_sorted_az: "Hyllor sorterade alfabetiskt",
@@ -7648,6 +7688,7 @@ da: {
   setup_tempunit: "Temperaturenhed",
   l_temp_from: "Serveringstemperatur fra (°C)",
   l_temp_to: "til (°C)",
+  l_abv: "Alkohol (% vol.)",
   enrich_img_fail: "For {n} vine kunne billedsøgningen ikke nås lige nu – deres billeder blev ikke ændret. Start igen senere.",
   rack_sort_az: "Sortér A–Å",
   rack_sorted_az: "Reoler sorteret alfabetisk",
@@ -8289,6 +8330,7 @@ fi: {
   setup_tempunit: "Lämpötilayksikkö",
   l_temp_from: "Tarjoilulämpötila alkaen (°C)",
   l_temp_to: "asti (°C)",
+  l_abv: "Alkoholipitoisuus (til-%)",
   enrich_img_fail: "{n} viinin kohdalla kuvahaku ei ollut juuri nyt saatavilla – niiden kuvat jäivät ennalleen. Käynnistä uudelleen myöhemmin.",
   rack_sort_az: "Lajittele A–Ö",
   rack_sorted_az: "Hyllyt lajiteltu aakkosjärjestykseen",
@@ -8930,6 +8972,7 @@ ru: {
   setup_tempunit: "Единица температуры",
   l_temp_from: "Температура подачи от (°C)",
   l_temp_to: "до (°C)",
+  l_abv: "Крепость (% об.)",
   enrich_img_fail: "Для {n} вин поиск изображений был временно недоступен – их изображения остались без изменений. Запустите обновление ещё раз позже.",
   rack_sort_az: "Сортировать А–Я",
   rack_sorted_az: "Стеллажи отсортированы по алфавиту",
@@ -9571,6 +9614,7 @@ it: {
   setup_tempunit: "Unità di temperatura",
   l_temp_from: "Temperatura di servizio da (°C)",
   l_temp_to: "a (°C)",
+  l_abv: "Alcol (% vol.)",
   enrich_img_fail: "Per {n} vini la ricerca delle immagini non era raggiungibile al momento – le loro immagini sono rimaste invariate. Riavvia più tardi.",
   rack_sort_az: "Ordina A–Z",
   rack_sorted_az: "Scaffali ordinati alfabeticamente",
@@ -10212,6 +10256,7 @@ fr: {
   setup_tempunit: "Unité de température",
   l_temp_from: "Température de service de (°C)",
   l_temp_to: "à (°C)",
+  l_abv: "Alcool (% vol.)",
   enrich_img_fail: "Pour {n} vins, la recherche d'images était momentanément indisponible – leurs images sont restées inchangées. Veuillez relancer plus tard.",
   rack_sort_az: "Trier de A à Z",
   rack_sorted_az: "Casiers triés par ordre alphabétique",
@@ -10853,6 +10898,7 @@ pl: {
   setup_tempunit: "Jednostka temperatury",
   l_temp_from: "Temperatura podawania od (°C)",
   l_temp_to: "do (°C)",
+  l_abv: "Alkohol (% obj.)",
   enrich_img_fail: "Dla {n} win wyszukiwanie obrazów było chwilowo niedostępne – ich obrazy pozostały bez zmian. Uruchom ponownie później.",
   rack_sort_az: "Sortuj A–Z",
   rack_sorted_az: "Regały posortowane alfabetycznie",
@@ -11494,6 +11540,7 @@ hu: {
   setup_tempunit: "Hőmérséklet-mértékegység",
   l_temp_from: "Felszolgálási hőmérséklet, min. (°C)",
   l_temp_to: "max. (°C)",
+  l_abv: "Alkoholtartalom (% vol.)",
   enrich_img_fail: "{n} bor esetében a képkeresés éppen nem volt elérhető – ezek képei változatlanok maradtak. Kérjük, indítsd újra később.",
   rack_sort_az: "Rendezés A–Z",
   rack_sorted_az: "Állványok ábécé szerint rendezve",
@@ -12135,6 +12182,7 @@ cs: {
   setup_tempunit: "Jednotka teploty",
   l_temp_from: "Teplota podávání od (°C)",
   l_temp_to: "do (°C)",
+  l_abv: "Alkohol (% obj.)",
   enrich_img_fail: "U {n} vín nebylo vyhledávání obrázků právě dostupné – jejich obrázky zůstaly beze změny. Spusťte to prosím znovu později.",
   rack_sort_az: "Seřadit A–Z",
   rack_sorted_az: "Regály seřazeny abecedně",
@@ -12776,6 +12824,7 @@ sk: {
   setup_tempunit: "Jednotka teploty",
   l_temp_from: "Teplota podávania od (°C)",
   l_temp_to: "do (°C)",
+  l_abv: "Alkohol (% obj.)",
   enrich_img_fail: "Pri {n} vínach nebolo vyhľadávanie obrázkov práve dostupné – ich obrázky zostali nezmenené. Spustite to, prosím, znova neskôr.",
   rack_sort_az: "Zoradiť A–Z",
   rack_sorted_az: "Regály zoradené abecedne",
@@ -13417,6 +13466,7 @@ ro: {
   setup_tempunit: "Unitate de temperatură",
   l_temp_from: "Temperatura de servire de la (°C)",
   l_temp_to: "până la (°C)",
+  l_abv: "Alcool (% vol.)",
   enrich_img_fail: "Pentru {n} vinuri căutarea de imagini nu a fost disponibilă momentan – imaginile lor au rămas neschimbate. Te rugăm să pornești din nou mai târziu.",
   rack_sort_az: "Sortează A–Z",
   rack_sorted_az: "Rafturi sortate alfabetic",
@@ -14058,6 +14108,7 @@ hr: {
   setup_tempunit: "Jedinica temperature",
   l_temp_from: "Temperatura posluživanja od (°C)",
   l_temp_to: "do (°C)",
+  l_abv: "Alkohol (% vol.)",
   enrich_img_fail: "Za {n} vina pretraživanje slika trenutačno nije bilo dostupno – njihove slike ostale su nepromijenjene. Pokrenite ponovno kasnije.",
   rack_sort_az: "Sortiraj A–Ž",
   rack_sorted_az: "Regali sortirani abecedno",
@@ -14699,6 +14750,7 @@ pt: {
   setup_tempunit: "Unidade de temperatura",
   l_temp_from: "Temperatura de serviço de (°C)",
   l_temp_to: "até (°C)",
+  l_abv: "Álcool (% vol.)",
   enrich_img_fail: "Para {n} vinhos, a pesquisa de imagens estava temporariamente indisponível – as imagens deles permaneceram inalteradas. Inicie novamente mais tarde.",
   rack_sort_az: "Ordenar A–Z",
   rack_sorted_az: "Prateleiras ordenadas alfabeticamente",
@@ -15340,6 +15392,7 @@ no: {
   setup_tempunit: "Temperaturenhet",
   l_temp_from: "Serveringstemperatur fra (°C)",
   l_temp_to: "til (°C)",
+  l_abv: "Alkohol (% vol.)",
   enrich_img_fail: "For {n} viner var bildesøket midlertidig utilgjengelig – bildene deres ble værende uendret. Start på nytt senere.",
   rack_sort_az: "Sorter A–Å",
   rack_sorted_az: "Reoler sortert alfabetisk",
@@ -15981,6 +16034,7 @@ nl: {
   setup_tempunit: "Temperatuureenheid",
   l_temp_from: "Serveertemperatuur vanaf (°C)",
   l_temp_to: "tot (°C)",
+  l_abv: "Alcohol (% vol.)",
   enrich_img_fail: "Bij {n} wijnen was de afbeeldingszoekopdracht even niet bereikbaar – hun afbeeldingen zijn ongewijzigd gebleven. Start later opnieuw.",
   rack_sort_az: "Sorteer A–Z",
   rack_sorted_az: "Rekken alfabetisch gesorteerd",
@@ -16622,6 +16676,7 @@ el: {
   setup_tempunit: "Μονάδα θερμοκρασίας",
   l_temp_from: "Θερμοκρασία σερβιρίσματος από (°C)",
   l_temp_to: "έως (°C)",
+  l_abv: "Αλκοόλ (% vol.)",
   enrich_img_fail: "Για {n} κρασιά η αναζήτηση εικόνων δεν ήταν προσωρινά διαθέσιμη – οι εικόνες τους παρέμειναν αμετάβλητες. Ξεκινήστε ξανά αργότερα.",
   rack_sort_az: "Ταξινόμηση Α–Ω",
   rack_sorted_az: "Τα ράφια ταξινομήθηκαν αλφαβητικά",
@@ -17263,6 +17318,7 @@ uk: {
   setup_tempunit: "Одиниця температури",
   l_temp_from: "Температура подачі від (°C)",
   l_temp_to: "до (°C)",
+  l_abv: "Міцність (% об.)",
   enrich_img_fail: "Для {n} вин пошук зображень був тимчасово недоступний – їхні зображення залишилися без змін. Запустіть оновлення ще раз пізніше.",
   rack_sort_az: "Сортувати А–Я",
   rack_sorted_az: "Стелажі відсортовано за алфавітом",
@@ -17904,6 +17960,7 @@ ja: {
   setup_tempunit: "温度の単位",
   l_temp_from: "飲用温度 下限 (°C)",
   l_temp_to: "上限 (°C)",
+  l_abv: "アルコール度数 (%)",
   enrich_img_fail: "{n}本のワインでは画像検索が一時的に利用できなかったため、画像は変更されていません。後でもう一度実行してください。",
   rack_sort_az: "A–Zで並べ替え",
   rack_sorted_az: "ラックをアルファベット順に並べ替えました",
@@ -18545,6 +18602,7 @@ ko: {
   setup_tempunit: "온도 단위",
   l_temp_from: "음용 온도 최소 (°C)",
   l_temp_to: "최대 (°C)",
+  l_abv: "알코올 도수 (%)",
   enrich_img_fail: "와인 {n}개는 이미지 검색을 일시적으로 사용할 수 없어 기존 이미지가 그대로 유지되었습니다. 나중에 다시 실행해 주세요.",
   rack_sort_az: "A–Z 정렬",
   rack_sorted_az: "랙을 알파벳순으로 정렬했습니다",
@@ -19186,6 +19244,7 @@ zh: {
   setup_tempunit: "温度单位",
   l_temp_from: "适饮温度 最低 (°C)",
   l_temp_to: "最高 (°C)",
+  l_abv: "酒精度 (% vol.)",
   enrich_img_fail: "有 {n} 款葡萄酒的图片搜索暂时无法使用，其图片保持不变。请稍后再试。",
   rack_sort_az: "按 A–Z 排序",
   rack_sorted_az: "货架已按字母顺序排序",
@@ -19827,6 +19886,7 @@ hi: {
   setup_tempunit: "तापमान की इकाई",
   l_temp_from: "परोसने का तापमान न्यूनतम (°C)",
   l_temp_to: "अधिकतम (°C)",
+  l_abv: "अल्कोहल (% वॉल्यूम)",
   enrich_img_fail: "{n} वाइन के लिए चित्र खोज अभी उपलब्ध नहीं थी – उनके चित्र अपरिवर्तित रहे। कृपया बाद में दोबारा चलाएँ।",
   rack_sort_az: "A–Z क्रमबद्ध करें",
   rack_sorted_az: "रैक वर्णानुक्रम में क्रमबद्ध किए गए",
@@ -20905,7 +20965,7 @@ function wineImgHtml(w, cls) {
   if (w.photo && photoCache.has(w.photo)) return `<a class="${cls}" href="#" onclick="event.stopPropagation();showPhoto('${esc(w.photo)}');return false" title="${esc(t('img_open'))}"><img src="${photoCache.get(w.photo)}" alt="" loading="lazy"></a>`;
   if (!shownImage(w)) return winePlaceholderHtml(cls);
   const u = esc(shownImage(w));
-  return `<a class="${cls}" href="${u}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(t('img_open'))}"><img src="${u}" alt="" loading="lazy" onerror="wineImgFallback(this)"></a>`;
+  return `<a class="${cls}" href="${u}" rel="noopener" onclick="event.stopPropagation();return openImageViewer(this.getAttribute('href'))" title="${esc(t('img_open'))}"><img src="${u}" alt="" loading="lazy" onerror="wineImgFallback(this)"></a>`;
 }
 // Karten-Link zur Weinregion (öffnet Karten-Suche nach "Region, Land")
 function mapUrl(w) {
@@ -20971,15 +21031,23 @@ function renderKeller() {
   document.getElementById('keller-subtitle').textContent = `${wines.length} ${wines.length===1?t('keller_sub_one'):t('keller_sub_many')}`;
 
   // filter chips
-  document.getElementById('filter-scroll').innerHTML = TYPES.map(ty => `
-    <button class="filter-chip ${activeFilter===ty?'active':''}" onclick="setFilter('${ty}')">${TYPE_LABELS[ty]}</button>
-  `).join('') + `
-    <button class="filter-chip ${viewMode==='list'?'active':''}" onclick="toggleViewMode()">${t('list_chip')}</button>
-    ${shoppingChipHtml()}
-    <button class="filter-chip" onclick="openTonight()">${t('tonight_btn')}</button>
-    <button class="filter-chip" onclick="scStart()">🛒 ${t('sc_btn')}</button>
-    <button class="filter-chip" onclick="openTastings()">${t('tast_btn')}</button>
+  // In Gruppen: Aktionen, Weintyp; Listenansicht und Nachbestellen stehen neben der Sortierung
+  document.getElementById('filter-scroll').innerHTML = `
+    <div class="chip-grid">
+      <button class="filter-chip action" onclick="openTonight()">${t('tonight_btn')}</button>
+      <button class="filter-chip action" onclick="scStart()">🛒 ${t('sc_btn')}</button>
+      <button class="filter-chip action" onclick="openTastings()">${t('tast_btn')}</button>
+    </div>
+    <div class="chip-title">${t('l_type')}</div>
+    <div class="chip-grid">${TYPES.map(ty => `<button class="filter-chip ${activeFilter===ty?'active':''}" onclick="setFilter('${ty}')">${TYPE_LABELS[ty]}</button>`).join('')}</div>
   `;
+  document.getElementById('sort-extra').innerHTML = `<button class="filter-chip ${viewMode==='list'?'active':''}" onclick="toggleViewMode()">${t('list_chip')}</button>${shoppingChipHtml()}`;
+  // Lange Beschriftungen etwas kleiner setzen, damit nicht einzelne Zeichen umbrechen; reicht das nicht, darf umbrochen werden (zwei Zeilen)
+  document.querySelectorAll('#filter-scroll .chip-grid .filter-chip').forEach(b => {
+    b.style.whiteSpace = 'nowrap';
+    for (let s = 11; s >= 9 && b.scrollWidth > b.clientWidth; s -= 0.5) b.style.fontSize = s + 'px';
+    if (b.scrollWidth > b.clientWidth) { b.style.whiteSpace = ''; b.style.fontSize = ''; }
+  });
 
   // list
   let list = wines.filter(w => {
@@ -21029,7 +21097,7 @@ function renderKeller() {
         ${wineImgHtml(w,'wine-row-img')}
         <div class="wine-row-info">
           <div class="wine-row-name">${esc(w.name)}</div>
-          <div class="wine-row-sub">${w.year||'–'} · ${TYPE_LABELS[w.type]||TYPE_LABELS.other||''}${w.grape?' · '+esc(w.grape):''}${regionCountry?' · '+esc(regionCountry):''}${loc?' · 📍 '+esc(loc):''}</div>
+          <div class="wine-row-sub">${w.year||'–'} · ${TYPE_LABELS[w.type]||TYPE_LABELS.other||''}${w.grape?' · '+esc(w.grape):''}${w.abv!=null?' · '+abvText(w):''}${regionCountry?' · '+esc(regionCountry):''}${loc?' · 📍 '+esc(loc):''}</div>
         </div>
         <button class="wine-row-delete" onclick="deleteWine('${w.id}')" aria-label="${esc(t('rack_delete'))}" title="${esc(t('rack_delete'))}">🗑</button>
       </div>`;
@@ -21048,7 +21116,7 @@ function renderKeller() {
         ${wineImgHtml(w,'wine-card-img')}
         <div style="flex:1;min-width:0">
           <div class="wine-name">${esc(w.name)}</div>
-          <div class="wine-year">${w.year||''} ${w.grape?'· '+esc(w.grape):''}</div>
+          <div class="wine-year">${w.year||''} ${w.grape?'· '+esc(w.grape):''} ${w.abv!=null?'· '+abvText(w):''}</div>
         </div>
         ${typeGrape(w)}
       </div>
@@ -21349,6 +21417,7 @@ function editWine(id) {
   document.getElementById('f-temp-from').value = tempToDisplay(w.tempFrom);
   document.getElementById('f-temp-to').value = tempToDisplay(w.tempTo);
   document.getElementById('f-price').value = w.price||'';
+  document.getElementById('f-abv').value = w.abv != null ? w.abv : '';
   document.getElementById('f-image').value = urlImage(w) || '';
   document.getElementById('f-ean').value = w.ean || '';
   document.getElementById('f-photo').value = w.photo || '';
@@ -21387,7 +21456,7 @@ function openAddModal() {
   editId = null;
   autoDrink = { from: null, to: null };
   lastAutoLookupKey = '';
-  ['f-name','f-year','f-region','f-country','f-grape','f-loc-regal','f-loc-ebene','f-loc-platz','f-note','f-drink-from','f-drink-to','f-temp-from','f-temp-to','f-price','f-image','f-ean','f-photo'].forEach(id => document.getElementById(id).value = '');
+  ['f-name','f-year','f-region','f-country','f-grape','f-loc-regal','f-loc-ebene','f-loc-platz','f-note','f-drink-from','f-drink-to','f-temp-from','f-temp-to','f-price','f-abv','f-image','f-ean','f-photo'].forEach(id => document.getElementById(id).value = '');
   updateImagePreview();
   if (formPhotoPending) photoDel(formPhotoPending);
   document.getElementById('f-photo-where').value = 'cloud';
@@ -21481,6 +21550,7 @@ function saveWine() {
     drinkTo: parseInt(document.getElementById('f-drink-to').value)||null,
     tempFrom: tempKeep(document.getElementById('f-temp-from').value, editId ? (wines.find(w => w.id === editId) || {}).tempFrom : null), tempTo: tempKeep(document.getElementById('f-temp-to').value, editId ? (wines.find(w => w.id === editId) || {}).tempTo : null),
     price: parseFloat(document.getElementById('f-price').value)||null,
+    abv: document.getElementById('f-abv').value,
     image: imgVal,
     imageUser: imgUser,
     rating: currentStar||null,
@@ -21524,7 +21594,7 @@ function saveWine() {
     savedId = existing ? existing.id : wine.id;
     if (existing) {
       existing.count = (existing.count||1) + (wine.count||1);
-      ['region','country','grape','locRegal','locEbene','locPlatz','drinkFrom','drinkTo','tempFrom','tempTo','price','image','rating','note','ean','photo'].forEach(k => {
+      ['region','country','grape','locRegal','locEbene','locPlatz','drinkFrom','drinkTo','tempFrom','tempTo','price','abv','image','rating','note','ean','photo'].forEach(k => {
         if (!existing[k] && wine[k]) existing[k] = wine[k];
       });
       if (!Object.keys(existing.minMax || {}).length && Object.keys(wine.minMax || {}).length) existing.minMax = wine.minMax;
@@ -21550,9 +21620,9 @@ function saveWine() {
 // ═══════════════════════════════════════
 // KI SCAN
 // ═══════════════════════════════════════
-const SCAN_SYSTEM = 'Du bist ein Weinetikett- und Trinkreife-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Weingut + Weinname), year (Jahrgang als Zahl oder null), type (rot/weiß/rosé/sekt/other), region (Anbaugebiet oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (Rebsorte oder null), drinkFrom (Jahr als Zahl, ab dem der Wein grob geschätzt trinkreif ist, basierend auf Rebsorte/Region/Jahrgang, oder null), drinkTo (Jahr als Zahl, bis zu dem er grob geschätzt getrunken werden sollte, oder null), tempFrom und tempTo (empfohlene Trinktemperatur als untere und obere Grenze in °C, ganze Zahlen, z. B. 16 und 18, passend zu Weinart und Rebsorte, oder null). drinkFrom/drinkTo sind nur grobe Schätzungen, keine Angabe vom Etikett selbst. drinkFrom liegt nie vor dem Jahrgang (year), und drinkTo liegt immer nach drinkFrom. Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist oder keine sinnvolle Schätzung möglich ist, nutze null.';
-const SCAN_BACK_HINT = ' Dir liegen zwei Fotos desselben Weins vor: zuerst die Vorderseite, dann die Rückseite des Etiketts. Werte beide gemeinsam aus und übernimm Angaben von beiden Seiten; auf der Rückseite stehen oft Jahrgang, Rebsorte, Region und Herkunft. Widersprechen sich die Seiten, gilt die Angabe, die du sicherer lesen kannst.';
-const SCAN_BACK_FIELDS = ['f-name', 'f-year', 'f-type', 'f-region', 'f-country', 'f-grape', 'f-drink-from', 'f-drink-to', 'f-temp-from', 'f-temp-to'];
+const SCAN_SYSTEM = 'Du bist ein Weinetikett- und Trinkreife-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Weingut + Weinname), year (Jahrgang als Zahl oder null), type (rot/weiß/rosé/sekt/other), region (Anbaugebiet oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (Rebsorte oder null), drinkFrom (Jahr als Zahl, ab dem der Wein grob geschätzt trinkreif ist, basierend auf Rebsorte/Region/Jahrgang, oder null), drinkTo (Jahr als Zahl, bis zu dem er grob geschätzt getrunken werden sollte, oder null), tempFrom und tempTo (empfohlene Trinktemperatur als untere und obere Grenze in °C, ganze Zahlen, z. B. 16 und 18, passend zu Weinart und Rebsorte, oder null). drinkFrom/drinkTo sind nur grobe Schätzungen, keine Angabe vom Etikett selbst. drinkFrom liegt nie vor dem Jahrgang (year), und drinkTo liegt immer nach drinkFrom. abv (Alkoholgehalt in % vol. als Zahl mit Punkt, z. B. 13.5, nur wenn er auf dem Etikett abgedruckt ist, sonst null; niemals schätzen). Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist oder keine sinnvolle Schätzung möglich ist, nutze null.';
+const SCAN_BACK_HINT = ' Dir liegen zwei Fotos desselben Weins vor: zuerst die Vorderseite, dann die Rückseite des Etiketts. Werte beide gemeinsam aus und übernimm Angaben von beiden Seiten; auf der Rückseite stehen oft Jahrgang, Rebsorte, Region, Herkunft und Alkoholgehalt. Widersprechen sich die Seiten, gilt die Angabe, die du sicherer lesen kannst.';
+const SCAN_BACK_FIELDS = ['f-name', 'f-year', 'f-type', 'f-region', 'f-country', 'f-grape', 'f-drink-from', 'f-drink-to', 'f-temp-from', 'f-temp-to', 'f-abv'];
 let scanFront = null;   // Vorderseite des letzten Etikett-Scans (Foto, Folge-Token, Stand der Felder), solange die Rückseite noch angeboten wird
 function scanBackHide() {
   scanFront = null;
@@ -21562,7 +21632,7 @@ function scanBackHide() {
 function scanBackOffer(tok, base64, fuToken, info) {
   const g = id => document.getElementById(id);
   const snap = {}; SCAN_BACK_FIELDS.forEach(id => { snap[id] = g(id).value; });
-  const missing = !snap['f-year'] || !snap['f-grape'] || !snap['f-region'] || !snap['f-country'];
+  const missing = !snap['f-year'] || !snap['f-grape'] || !snap['f-region'] || !snap['f-country'] || !snap['f-abv'];
   if (!missing) { scanBackHide(); return; }
   scanFront = { tok, b64: base64, token: fuToken || '', t: Date.now(), info: info || {}, snap };
   const fr = g('scan-back-free'); if (fr) fr.style.display = fuToken ? 'block' : 'none';
@@ -21578,6 +21648,7 @@ function scanBackMerge(sf, info) {
   putText('f-region', info.region);
   putText('f-country', info.land);
   putText('f-grape', info.grape);
+  { const a = cleanAbv(info.abv); if (a != null && g('f-abv').value === '' && snap['f-abv'] === '') { g('f-abv').value = a; n++; } }
   let yearNew = false;
   { const y = parseInt(info.year); if (y >= 1900 && y <= 2100 && !g('f-year').value && snap['f-year'] === '') { g('f-year').value = y; n++; yearNew = true; } }
   if (!sf.info.type && untouched('f-type') && ['rot', 'weiß', 'rosé', 'sekt', 'other'].includes(info.type) && g('f-type').value !== info.type) { g('f-type').value = info.type; n++; }
@@ -21680,6 +21751,7 @@ async function handleScan(e) {
     if (info.region) document.getElementById('f-region').value = info.region;
     if (info.land) document.getElementById('f-country').value = info.land;
     if (info.grape) document.getElementById('f-grape').value = info.grape;
+    { const a = cleanAbv(info.abv); if (a != null) document.getElementById('f-abv').value = a; }
     { const yy = parseInt(document.getElementById('f-year').value); const df = ruleFrom(yy, info.drinkFrom); if (df) document.getElementById('f-drink-from').value = df; }
     if (info.drinkTo) document.getElementById('f-drink-to').value = info.drinkTo;
     fixFormDrinkWindow();
@@ -23842,9 +23914,9 @@ function wishToKeller(id) {
 // ═══════════════════════════════════════
 // EXPORT
 // ═══════════════════════════════════════
-const EXPORT_HEADERS = ['Name','Jahrgang','Typ','Region','Land','Rebsorte','Regal','Ebene','Platz','Flaschen','Bewertung','Preis','Trinken ab','Trinken bis','Notiz'];
+const EXPORT_HEADERS = ['Name','Jahrgang','Typ','Region','Land','Rebsorte','Regal','Ebene','Platz','Flaschen','Bewertung','Preis','Trinken ab','Trinken bis','Notiz','Alkohol (% vol.)'];
 function exportRows() {
-  return wines.map(w => [w.name,w.year||'',w.type,w.region||'',w.country||'',w.grape||'',w.locRegal||'',w.locEbene||'',w.locPlatz||'',w.count||1,w.rating||'',w.price||'',w.drinkFrom||'',w.drinkTo||'',w.note||'']);
+  return wines.map(w => [w.name,w.year||'',w.type,w.region||'',w.country||'',w.grape||'',w.locRegal||'',w.locEbene||'',w.locPlatz||'',w.count||1,w.rating||'',w.price||'',w.drinkFrom||'',w.drinkTo||'',w.note||'',w.abv != null ? w.abv : '']);
 }
 
 // Zellen, die mit = + - @ (oder Tab/Zeilenumbruch) beginnen, führt Excel beim Öffnen als Formel aus: ein Apostroph davor macht sie zu Text (beim Import wieder entfernt)
@@ -24163,7 +24235,7 @@ function importRowsIntoWines(rows) {
     region: col('region'), country: col('land'), grape: col('rebsorte'), location: col('lagerplatz'),
     locRegal: col('regal'), locEbene: col('ebene'), locPlatz: col('platz'), count: col('flaschen'),
     rating: col('bewertung'), price: col('preis'),
-    drinkFrom: col('trinken ab'), drinkTo: col('trinken bis'), note: col('notiz')
+    drinkFrom: col('trinken ab'), drinkTo: col('trinken bis'), note: col('notiz'), abv: col('alkohol (% vol.)')
   };
   if (idx.name === -1) throw new Error('keine Name-Spalte');
   const get = (cols, k) => idx[k] > -1 ? String(cols[idx[k]] ?? '').trim() : '';
@@ -24176,7 +24248,7 @@ function importRowsIntoWines(rows) {
       region: get(cols, 'region'), country: get(cols, 'country'), grape: get(cols, 'grape'), location: get(cols, 'location'),
       locRegal: get(cols, 'locRegal'), locEbene: get(cols, 'locEbene'), locPlatz: get(cols, 'locPlatz'),
       count: get(cols, 'count'), rating: get(cols, 'rating'), price: get(cols, 'price'),
-      drinkFrom: get(cols, 'drinkFrom'), drinkTo: get(cols, 'drinkTo'), note: get(cols, 'note')
+      drinkFrom: get(cols, 'drinkFrom'), drinkTo: get(cols, 'drinkTo'), note: get(cols, 'note'), abv: get(cols, 'abv')
     }, used);
     if (!w) return;
     wines.push(w);
