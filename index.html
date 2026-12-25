@@ -22300,6 +22300,9 @@ async function scanWeb(kind) {
   await loadScriptOnce('lib/html5-qrcode.min.js');
   const ov = document.getElementById('scan-overlay');
   document.getElementById('scan-hint').textContent = t(kind === 'qr' ? 'scan_hint_qr' : 'scan_hint_barcode');
+  // Reste eines früheren Scans (alte Videobilder, versteckter zweiter Leser) weg: sonst liest der neue Scan unter Umständen das alte Bild
+  document.getElementById('scan-reader').innerHTML = '';
+  document.querySelectorAll('#scan-fullres').forEach(x => x.remove());
   ov.classList.add('show');
   const F = Html5QrcodeSupportedFormats;
   const h = new Html5Qrcode('scan-reader', { formatsToSupport: kind === 'qr' ? [F.QR_CODE] : [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E], useBarCodeDetectorIfSupported: true, verbose: false });
@@ -22361,15 +22364,16 @@ async function scanFullRes(isDone, found) {
     const CUTS = [1, 0.7, 0.5, 0.35, 0.25];
     for (let n = 0, hit = false; !isDone(); hit || n++) {
       hit = false;   // nach einem Treffer beim selben Ausschnitt bleiben, so kommt die Bestätigung sofort
-      const v = document.querySelector('#scan-reader video');
-      if (v && v.videoWidth) {
+      // das Kamerabild, das gerade läuft: ein übrig gebliebenes Video eines früheren Scans (Tracks beendet, Bild eingefroren) zählt nicht
+      const v = [...document.querySelectorAll('#scan-reader video')].reverse().find(x => x.videoWidth > 0 && x.readyState >= 2 && !x.ended && (!x.srcObject || !x.srcObject.getVideoTracks || x.srcObject.getVideoTracks().some(tr => tr.readyState === 'live')));
+      if (v) {
         const w = Math.round(v.videoWidth * CUTS[n % CUTS.length]), h = Math.min(v.videoHeight, w);   // quadratisch, damit auch QR-Codes hineinpassen
         c.width = w; c.height = h;
         const g = c.getContext('2d', { willReadFrequently: true });
         g.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, w, h);
         if (Math.floor(n / CUTS.length) % 2) whitenSides(g, w, h);
         try {
-          const r = await dec.qrcode.decodeAsync(c);   // direkt auf dem Bild, ohne Umweg über eine Datei
+          const r = await Promise.race([dec.qrcode.decodeAsync(c), new Promise((_, no) => setTimeout(() => no(new Error('zeit')), 2500))]);   // direkt auf dem Bild, ohne Umweg über eine Datei; hängt ein Durchgang, geht es mit dem nächsten Bild weiter
           const text = String(r.text || r.decodedText || '');
           // Strichcodes brauchen eine gültige Prüfziffer; QR-Inhalte (nicht rein numerisch) gehen durch
           if (!isDone() && text && (!/^\d+$/.test(text) || validEan(text))) { hit = true; hits[text] = (hits[text] || 0) + 1; if (hits[text] >= 2) found(text); }
@@ -22397,7 +22401,9 @@ async function scanBarcodeForWine() {
   // QR-Code ohne Artikelnummer (z. B. Werbeseite des Weinguts): stattdessen das Etikett fotografieren
   if (!validEan(ean)) { showToast(t('barcode_invalid')); if (/^https?:/i.test(ean)) showBarcodeMiss(true); return; }
   const have = editId ? null : wines.find(w => normEan(w.ean) === ean);
-  if (have && confirm(t('barcode_known', { name: have.name + (have.year && !have.name.includes(String(have.year)) ? ' ' + have.year : '') }))) {
+  // Abbrechen heißt "keine weitere Flasche": dann den vorhandenen Wein zeigen, nicht in der Datenbank weitersuchen
+  if (have && !confirm(t('barcode_known', { name: have.name + (have.year && !have.name.includes(String(have.year)) ? ' ' + have.year : '') }))) { closeModal('add-modal'); editWine(have.id); return; }
+  if (have) {
     have.count = (have.count || 1) + 1;
     save(); closeModal('add-modal'); renderKeller();
     showToast(t('barcode_added', { n: have.count }));
