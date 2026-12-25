@@ -21429,7 +21429,7 @@ function renderKeller() {
     ? (rated.reduce((s,w)=>s+w.rating,0)/rated.length).toFixed(1)
     : '–';
   document.getElementById('keller-stats').innerHTML = `
-    <div class="stat-pill"><div class="val">${total}</div><div class="lbl">${t('pill_bottles')}</div></div>
+    <div class="stat-pill" style="cursor:pointer" role="button" tabindex="0" onclick="goToTab('racks')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToTab('racks')}"><div class="val">${total}</div><div class="lbl">${t('pill_bottles')}</div></div>
     <div class="stat-pill"><div class="val">${wines.length}</div><div class="lbl">${t('pill_wines')}</div></div>
     <div class="stat-pill"><div class="val">${val>0?fmtMoney(Math.round(val)):'–'}</div><div class="lbl">${t('pill_value')}</div></div>
     <div class="stat-pill"><div class="val">${avgRating}</div><div class="lbl">${t('pill_avg')}</div></div>
