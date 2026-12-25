@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Ajouter un vin</h2>
 
-<p>Touchez <kbd>+</kbd> dans la cave. Il y a plusieurs façons d'ajouter un vin, et elles peuvent se combiner.</p>
+<p>Touchez <kbd>+</kbd> dans la cave. L'application demande alors comment ajouter la bouteille : <em>Scanner l'étiquette (IA)</em>, <em>Scanner le code-barres / QR</em> ou <em>Saisir à la main</em>. Si « Scanner directement à l'ajout » est désactivé dans les Réglages, le formulaire s'ouvre directement. Ces façons peuvent se combiner.</p>
 <h3>a) À la main</h3>
 <p>Remplissez les champs : <strong>Nom / Domaine, Millésime, Bouteilles, Type de vin, Région, Pays, Cépage, Emplacement, Boire dès/jusqu'à, Température de service, Prix, Note, Remarque</strong>. Seul le nom est obligatoire. <em>Enregistrer</em> crée le vin.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Si la bouteille est déjà dans la cave, l'app demande « Ajouter une autre bouteille ? » – un moyen rapide d'incrémenter quand vous en rachetez.</li>
 <li>Si le code-barres n'est <strong>pas</strong> dans la base (fréquent pour les petits domaines), une indication avec le bouton <em>Scanner l'étiquette (IA)</em> apparaît. Le numéro est tout de même enregistré avec le vin, de sorte que la bouteille soit reconnue immédiatement la prochaine fois.</li>
 </ul>
+<p>L'EAN scanné s'affiche dans le formulaire. Vous pouvez aussi scanner des QR codes s'ils contiennent le numéro d'article (lien GS1). Un QR code qui mène seulement à un site web n'a pas de numéro : photographiez alors l'étiquette. Une bouteille que l'application connaît déjà (aussi depuis la liste de souhaits, ou déjà terminée) est reconnue sans la base de produits. Lors de la modification d'un vin, le scan lui attribue simplement le numéro.</p>
 <h3>d) Rechercher le vin (IA)</h3>
 <p><em>Rechercher le vin (IA)</em> laisse l'IA chercher sur le web la région, le pays, le cépage, la fenêtre de dégustation, la température de service, le prix moyen actuel et – dans la version web – une image de la bouteille. Les champs que vous avez déjà remplis ne sont pas écrasés. Cela se fait aussi automatiquement dès que le nom et le millésime sont saisis et qu'il n'y a pas encore de prix.</p>
 <div class="note">L'app pour iPhone ne charge pas d'images de bouteilles depuis internet (règle de l'App Store). Vous pouvez prendre vos propres photos à la place.</div>
@@ -139,7 +140,7 @@
 <li><strong>Invités :</strong> ajoutez chaque invité par son nom ; vous figurez vous-même dans la liste dès le départ.</li>
 <li><strong>Notes :</strong> choisissez un invité et attribuez à chaque vin de 1 à 5 étoiles et, si vous le souhaitez, une remarque – faites circuler le téléphone ou saisissez vous-même les notes. Un second appui sur la même étoile l'efface.</li>
 <li><strong>Résultat :</strong> classement selon la note moyenne avec le coup de cœur de la soirée et les remarques des invités.</li>
-<li><strong>PDF :</strong> une fiche de dégustation imprimable (vins dans l'ordre, cases pour les étoiles, lignes pour les remarques) et le résultat en PDF.</li>
+<li><strong>PDF :</strong> une fiche de dégustation imprimable (vins dans l'ordre, cases pour les étoiles, lignes pour les remarques) et le résultat en PDF avec la date et l'heure.</li>
 <li><strong>Clôturer :</strong> choisissez quels vins ont vraiment été bus ; ces bouteilles sont retirées de votre stock et ajoutées à l'historique (occasion « Dégustation », invités, note moyenne).</li>
 </ul>
 

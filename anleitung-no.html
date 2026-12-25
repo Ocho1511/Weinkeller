@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Legge til en vin</h2>
 
-<p>Trykk på <kbd>+</kbd> i kjelleren. Det finnes flere måter å legge til en vin på – de kan kombineres.</p>
+<p>Trykk på <kbd>+</kbd> i kjelleren. Appen spør da hvordan du vil legge til flasken: <em>Skann etikett (KI)</em>, <em>Skann strekkode / QR</em> eller <em>Fyll inn for hånd</em>. Er «Skann med en gang ved tillegg» slått av i Oppsett, åpnes skjemaet direkte. Måtene kan kombineres.</p>
 <h3>a) Manuelt</h3>
 <p>Fyll ut feltene: <strong>Navn / Vingård, Årgang, Flasker, Vintype, Region, Land, Drue, Lagringsplass, Drikk fra/til, Serveringstemperatur, Pris, Vurdering, Notat</strong>. Bare navnet er påkrevd. <em>Lagre</em> oppretter vinen.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Hvis flasken allerede står i kjelleren, spør appen ”Legge til en flaske til?” – en rask måte å telle opp på når du kjøper flere.</li>
 <li>Hvis strekkoden <strong>ikke</strong> finnes i databasen (vanlig hos mindre vingårder), vises et tips med knappen <em>Skann etikett (KI)</em>. Nummeret lagres likevel sammen med vinen, slik at flasken gjenkjennes umiddelbart neste gang.</li>
 </ul>
+<p>Den skannede EAN-en vises i skjemaet. Du kan også skanne QR-koder hvis de inneholder varenummeret (GS1-lenke). En QR-kode som bare fører til et nettsted, har ikke noe nummer – ta da bilde av etiketten. En flaske appen allerede kjenner (også fra ønskelisten, eller en som er drukket opp), gjenkjennes uten produktdatabasen. Når du redigerer en vin, knytter skanningen bare nummeret til den.</p>
 <h3>d) Slå opp vin (KI)</h3>
 <p>Med <em>Slå opp vin (KI)</em> lar du KI-en søke på nettet etter region, land, drue, drikkevindu, serveringstemperatur, gjeldende gjennomsnittspris og – i nettversjonen – et flaskebilde. Felt du allerede har fylt ut, blir ikke overskrevet. Dette skjer også automatisk så snart navn og årgang er skrevet inn og det ennå ikke finnes noen pris.</p>
 <div class="note">iPhone-appen laster ikke ned flaskebilder fra internett (App Store-regel). Du kan ta egne bilder i stedet.</div>
@@ -139,7 +140,7 @@
 <li><strong>Gjester:</strong> legg inn hver gjest med navn; du står selv i listen fra start.</li>
 <li><strong>Vurderinger:</strong> velg en gjest og gi hver vin 1 til 5 stjerner og eventuelt et notat – send telefonen rundt eller legg inn vurderingene selv. Et nytt trykk på samme stjerne fjerner den.</li>
 <li><strong>Resultat:</strong> rangering etter gjennomsnittlig vurdering med kveldens favorittvin og gjestenes notater.</li>
-<li><strong>PDF:</strong> et utskriftsvennlig smakingsark (viner i rekkefølge, bokser til stjerner, linjer til notater) og resultatet som PDF.</li>
+<li><strong>PDF:</strong> et utskriftsvennlig smakingsark (viner i rekkefølge, bokser til stjerner, linjer til notater) og resultatet som PDF med dato og klokkeslett.</li>
 <li><strong>Avslutte:</strong> velg hvilke viner som faktisk ble drukket; de flaskene fjernes fra beholdningen og legges til i historikken (anledning ”Vinsmaking”, gjester, gjennomsnittlig vurdering).</li>
 </ul>
 

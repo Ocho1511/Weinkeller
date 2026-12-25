@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Lägga till ett vin</h2>
 
-<p>Tryck på <kbd>+</kbd> i källaren. Det finns flera sätt att lägga till ett vin – de kan kombineras.</p>
+<p>Tryck på <kbd>+</kbd> i källaren. Appen frågar då hur du vill lägga till flaskan: <em>Skanna etikett (AI)</em>, <em>Skanna streckkod / QR</em> eller <em>Fyll i för hand</em>. Om ”Skanna direkt vid tillägg” är avstängt i Setup öppnas formuläret direkt. Sätten kan kombineras.</p>
 <h3>a) För hand</h3>
 <p>Fyll i fälten: <strong>Namn / Vingård, Årgång, Flaskor, Vintyp, Region, Land, Druva, Lagringsplats, Drick från/till, Serveringstemperatur, Pris, Betyg, Anteckning</strong>. Bara namnet är obligatoriskt. <em>Spara</em> skapar vinet.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Finns flaskan redan i källaren frågar appen ”Lägg till en flaska till?” – ett snabbt sätt att räkna upp när du köper fler.</li>
 <li>Finns streckkoden <strong>inte</strong> i databasen (vanligt hos mindre vingårdar) visas ett tips med knappen <em>Skanna etikett (AI)</em>. Numret sparas ändå med vinet så att flaskan känns igen direkt nästa gång.</li>
 </ul>
+<p>Den skannade EAN-koden visas i formuläret. Du kan även skanna QR-koder om de innehåller artikelnumret (GS1-länk). En QR-kod som bara leder till en webbplats har inget nummer – fotografera då etiketten. En flaska som appen redan känner till (även från önskelistan, eller en som redan är urdrucken) känns igen utan produktdatabasen. När du redigerar ett vin kopplar skanningen bara numret till det.</p>
 <h3>d) Slå upp vin (AI)</h3>
 <p>Med <em>Slå upp vin (AI)</em> låter du AI:n söka på webben efter region, land, druva, dryckesfönster, serveringstemperatur, aktuellt genomsnittspris och – i webbversionen – en flaskbild. Fält du redan fyllt i skrivs inte över. Detta sker också automatiskt så snart namn och årgång är angivna och det ännu inte finns något pris.</p>
 <div class="note">iPhone-appen laddar inte flaskbilder från internet (App Store-regel). Du kan ta egna foton i stället.</div>
@@ -139,7 +140,7 @@
 <li><strong>Gäster:</strong> lägg till varje gäst med namn; du själv står i listan från början.</li>
 <li><strong>Betyg:</strong> välj en gäst och ge varje vin 1 till 5 stjärnor och vid behov en anteckning – lämna runt telefonen eller ange betygen själv. Ett andra tryck på samma stjärna tar bort den.</li>
 <li><strong>Resultat:</strong> rangordning efter medelbetyg med kvällens favoritvin och gästernas anteckningar.</li>
-<li><strong>PDF:</strong> ett utskrivbart provningsblad (vinerna i ordning, rutor för stjärnor, linjer för anteckningar) och resultatet som PDF.</li>
+<li><strong>PDF:</strong> ett utskrivbart provningsblad (vinerna i ordning, rutor för stjärnor, linjer för anteckningar) och resultatet som PDF med datum och tid.</li>
 <li><strong>Avsluta:</strong> välj vilka viner som verkligen drickits; de flaskorna tas bort från lagret och läggs till i Historik (tillfälle ”Vinprovning”, gäster, medelbetyg).</li>
 </ul>
 

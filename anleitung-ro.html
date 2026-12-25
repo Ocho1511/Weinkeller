@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Adăugarea unui vin</h2>
 
-<p>Apasă <kbd>+</kbd> în pivniță. Există mai multe moduri de a adăuga un vin – care pot fi combinate.</p>
+<p>Apasă <kbd>+</kbd> în pivniță. Aplicația întreabă apoi cum vrei să adaugi sticla: <em>Scanează eticheta (IA)</em>, <em>Scanează codul de bare / QR</em> sau <em>Introdu manual</em>. Dacă „Scanează direct la adăugare” este oprit în Setări, se deschide direct formularul. Modurile pot fi combinate.</p>
 <h3>a) Manual</h3>
 <p>Completează câmpurile: <strong>Nume / Cramă, An, Sticle, Tip de vin, Regiune, Țară, Soi, Loc de depozitare, Bea de la/până, Temperatura de servire, Preț, Evaluare, Notă</strong>. Doar numele este obligatoriu. Cu <em>Salvează</em> se creează vinul.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Dacă sticla se află deja în pivniță, aplicația întreabă „Adaugi încă o sticlă?” – o modalitate rapidă de a crește numărul când mai cumperi.</li>
 <li>Dacă codul de bare <strong>nu</strong> se află în baza de date (frecvent la cramele mai mici), apare un indiciu cu butonul <em>Scanează eticheta (IA)</em>. Numărul este totuși salvat împreună cu vinul, astfel încât sticla să fie recunoscută imediat data viitoare.</li>
 </ul>
+<p>Codul EAN scanat apare în formular. Poți scana și coduri QR dacă acestea conțin numărul de articol (link GS1). Un cod QR care duce doar la un site web nu are număr – în acest caz, fotografiază eticheta. O sticlă pe care aplicația o cunoaște deja (și din lista de dorințe sau una deja terminată) este recunoscută fără baza de date de produse. Când editezi un vin, scanarea doar îi atribuie numărul.</p>
 <h3>d) Caută vinul (IA)</h3>
 <p><em>Caută vinul (IA)</em> lasă IA să caute pe web regiunea, țara, soiul, intervalul de consum, temperatura de servire, prețul mediu actual și – în versiunea web – o imagine a sticlei. Câmpurile pe care le-ai completat deja nu sunt suprascrise. Acest lucru se întâmplă și automat de îndată ce sunt introduse numele și anul și nu există încă un preț.</p>
 <div class="note">Aplicația pentru iPhone nu încarcă imagini ale sticlelor de pe internet (regulă App Store). În schimb, poți face propriile fotografii.</div>
@@ -139,7 +140,7 @@
 <li><strong>Invitați:</strong> adaugă fiecare invitat cu numele; tu ești în listă de la început.</li>
 <li><strong>Evaluări:</strong> alege un invitat și dă fiecărui vin de la 1 la 5 stele și, dacă vrei, o notă – dă telefonul din mână în mână sau introdu tu evaluările. O a doua atingere pe aceeași stea o șterge.</li>
 <li><strong>Rezultat:</strong> clasament după evaluarea medie, cu vinul preferat al serii și notele invitaților.</li>
-<li><strong>PDF:</strong> o fișă de degustare imprimabilă (vinurile în ordine, căsuțe pentru stele, linii pentru note) și rezultatul ca PDF.</li>
+<li><strong>PDF:</strong> o fișă de degustare imprimabilă (vinurile în ordine, căsuțe pentru stele, linii pentru note) și rezultatul ca PDF cu data și ora.</li>
 <li><strong>Încheie:</strong> alege ce vinuri au fost băute cu adevărat; acele sticle sunt scoase din stoc și adăugate în Istoric (ocazia „Degustare”, invitați, evaluarea medie).</li>
 </ul>
 

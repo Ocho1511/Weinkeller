@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Bor hozzáadása</h2>
 
-<p>Koppints a pincében a <kbd>+</kbd> gombra. Többféleképpen vehetsz fel bort – ezek kombinálhatók.</p>
+<p>Koppints a pincében a <kbd>+</kbd> gombra. Az alkalmazás ekkor megkérdezi, hogyan szeretnéd felvenni a palackot: <em>Címke beolvasása (MI)</em>, <em>Vonalkód beolvasása / QR</em> vagy <em>Beírás kézzel</em>. Ha a Beállításokban az „Azonnali szkennelés hozzáadáskor” ki van kapcsolva, rögtön az űrlap nyílik meg. A módok kombinálhatók.</p>
 <h3>a) Kézzel</h3>
 <p>Töltsd ki a mezőket: <strong>Név / Borászat, Évjárat, Palackok, Bortípus, Régió, Ország, Szőlő, Tárolóhely, Iható ettől/eddig, Felszolgálási hőmérséklet, Ár, Értékelés, Megjegyzés</strong>. Csak a név kötelező. A <em>Mentés</em> létrehozza a bort.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Ha a palack már a pincében van, az alkalmazás megkérdezi: „Még egy palackot hozzáadsz?” – gyors módja a darabszám növelésének, ha többet vásárolsz.</li>
 <li>Ha a vonalkód <strong>nincs</strong> az adatbázisban (kisebb borászatoknál gyakori), megjelenik egy tipp a <em>Címke beolvasása (MI)</em> gombbal. A szám ettől még elmentődik a borral, így a palackot legközelebb azonnal felismeri.</li>
 </ul>
+<p>A beolvasott EAN megjelenik az űrlapon. QR-kódot is beolvashatsz, ha tartalmazza a cikkszámot (GS1-link). Az a QR-kód, amely csak egy weboldalra vezet, nem tartalmaz számot – ilyenkor fényképezd le a címkét. Az alkalmazás által már ismert palackot (a kívánságlistáról is, vagy egy már elfogyottat) termékadatbázis nélkül is felismeri. Bor szerkesztésekor a beolvasás egyszerűen hozzárendeli a számot.</p>
 <h3>d) Bor keresése (MI)</h3>
 <p><em>Bor keresése (MI)</em>: az MI megkeresi a weben a régiót, az országot, a szőlőt, az ivási időablakot, a felszolgálási hőmérsékletet, az aktuális átlagárat és – a webes változatban – egy palackképet. A már kitöltött mezőket nem írja felül. Ez automatikusan is megtörténik, ha a név és az évjárat meg van adva, és még nincs ár.</p>
 <div class="note">Az iPhone-alkalmazás nem tölt le palackképeket az internetről (App Store-szabály). Helyette saját fotókat készíthetsz.</div>
@@ -139,7 +140,7 @@
 <li><strong>Vendégek:</strong> minden vendéget add hozzá névvel; te magad az elejétől fogva szerepelsz a listán.</li>
 <li><strong>Értékelések:</strong> válassz egy vendéget, és borononként adj 1-től 5-ig terjedő csillagot, kívánság szerint megjegyzéssel – add körbe a telefont, vagy írd be magad az értékeléseket. Ugyanarra a csillagra másodszor koppintva az értékelés törlődik.</li>
 <li><strong>Eredmény:</strong> rangsor az átlagos értékelés szerint az est kedvenc borával és a vendégek megjegyzéseivel.</li>
-<li><strong>PDF:</strong> nyomtatható kóstolólap (borok sorrendben, négyzetek a csillagoknak, vonalak a megjegyzéseknek) és az eredmény PDF-ben.</li>
+<li><strong>PDF:</strong> nyomtatható kóstolólap (borok sorrendben, négyzetek a csillagoknak, vonalak a megjegyzéseknek) és az eredmény PDF-ben, dátummal és időponttal.</li>
 <li><strong>Lezárás:</strong> válaszd ki, mely borokat itták meg valóban; ezek a palackok kikerülnek a készletből, és bekerülnek a naplóba (alkalom „Borkóstoló”, vendégek, átlagos értékelés).</li>
 </ul>
 

@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Dodavanje vina</h2>
 
-<p>Dodirni <kbd>+</kbd> u podrumu. Vino možeš dodati na nekoliko načina – mogu se kombinirati.</p>
+<p>Dodirni <kbd>+</kbd> u podrumu. Aplikacija zatim pita kako želiš dodati bocu: <em>Skeniraj etiketu (UI)</em>, <em>Skeniraj barkod / QR</em> ili <em>Unesi ručno</em>. Ako je u Postavkama „Skeniraj odmah pri dodavanju“ isključeno, odmah se otvara obrazac. Načini se mogu kombinirati.</p>
 <h3>a) Ručno</h3>
 <p>Ispuni polja: <strong>Naziv / Vinarija, Godište, Boce, Vrsta vina, Regija, Zemlja, Sorta, Mjesto pohrane, Piti od/do, Temperatura posluživanja, Cijena, Ocjena, Bilješka</strong>. Obavezan je samo naziv. Sa <em>Spremi</em> vino se stvara.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Ako je boca već u podrumu, aplikacija pita „Dodati još jednu bocu?” – brz način za povećanje broja kad kupiš još.</li>
 <li>Ako barkod <strong>nije</strong> u bazi (često kod manjih vinarija), pojavljuje se napomena s gumbom <em>Skeniraj etiketu (UI)</em>. Broj se ipak sprema uz vino pa se boca sljedeći put odmah prepoznaje.</li>
 </ul>
+<p>Skenirani EAN prikazuje se u obrascu. Možeš skenirati i QR kodove ako sadrže broj artikla (GS1 poveznica). QR kod koji vodi samo na web-stranicu nema broj – tada fotografiraj etiketu. Boca koju aplikacija već poznaje (i s popisa želja ili već popijena) prepoznaje se bez baze proizvoda. Pri uređivanju vina skeniranje mu jednostavno dodjeljuje broj.</p>
 <h3>d) Pretraži vino (UI)</h3>
 <p><em>Pretraži vino (UI)</em> daje UI-ju da na webu potraži regiju, zemlju, sortu, razdoblje pijenja, temperaturu posluživanja, trenutnu prosječnu cijenu i – u web verziji – sliku boce. Polja koja si već ispunio/ispunila ne prepisuju se. To se događa i automatski čim se unesu naziv i godište, a cijene još nema.</p>
 <div class="note">Aplikacija za iPhone ne učitava slike boca s interneta (pravilo App Storea). Umjesto toga možeš snimiti vlastite fotografije.</div>
@@ -139,7 +140,7 @@
 <li><strong>Gosti:</strong> upiši svakog gosta imenom; ti si na popisu od početka.</li>
 <li><strong>Ocjene:</strong> odaberi gosta i za svako vino daj 1 do 5 zvjezdica i po želji bilješku – proslijedi mobitel dalje ili sam unesi ocjene. Drugi dodir na istu zvjezdicu briše ocjenu.</li>
 <li><strong>Rezultat:</strong> poredak prema prosječnoj ocjeni s favoritom večeri i bilješkama gostiju.</li>
-<li><strong>PDF:</strong> listić za degustaciju spreman za ispis (vina redom, kućice za zvjezdice, crte za bilješke) i rezultat kao PDF.</li>
+<li><strong>PDF:</strong> listić za degustaciju spreman za ispis (vina redom, kućice za zvjezdice, crte za bilješke) i rezultat kao PDF s datumom i vremenom.</li>
 <li><strong>Završetak:</strong> odaberi koja su vina doista popijena; te se boce uklanjaju iz zalihe i upisuju u povijest (prigoda „Degustacija”, gosti, prosječna ocjena).</li>
 </ul>
 

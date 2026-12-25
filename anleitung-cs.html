@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Přidání vína</h2>
 
-<p>Ve sklepě klepněte na <kbd>+</kbd>. Víno lze přidat několika způsoby – dají se kombinovat.</p>
+<p>Ve sklepě klepněte na <kbd>+</kbd>. Aplikace se pak zeptá, jak chcete láhev přidat: <em>Naskenovat etiketu (AI)</em>, <em>Naskenovat čárový kód / QR</em> nebo <em>Zadat ručně</em>. Je-li v Nastavení volba „Při přidání ihned skenovat“ vypnutá, otevře se rovnou formulář. Způsoby lze kombinovat.</p>
 <h3>a) Ručně</h3>
 <p>Vyplňte pole: <strong>Název / Vinařství, Ročník, Lahve, Typ vína, Region, Země, Odrůda, Místo uložení, Pít od/do, Teplota podávání, Cena, Hodnocení, Poznámka</strong>. Povinný je jen název. <em>Uložit</em> víno vytvoří.</p>
 <ul>
@@ -90,6 +90,7 @@
 <li>Pokud už je láhev ve sklepě, aplikace se zeptá „Přidat další láhev?“ – rychlý způsob, jak zvýšit počet, když dokoupíte další.</li>
 <li>Pokud čárový kód v databázi <strong>není</strong> (u menších vinařství běžné), objeví se nápověda s tlačítkem <em>Naskenovat etiketu (AI)</em>. Číslo se k vínu přesto uloží, takže láhev příště hned poznáte.</li>
 </ul>
+<p>Naskenovaný EAN se zobrazí ve formuláři. Skenovat lze i QR kódy, pokud obsahují číslo výrobku (odkaz GS1). QR kód, který vede jen na webovou stránku, žádné číslo nemá – v tom případě vyfoťte etiketu. Láhev, kterou aplikace už zná (i ze seznamu přání nebo už vypitou), rozpozná bez databáze produktů. Při úpravě vína skenování číslo jednoduše přiřadí k tomuto vínu.</p>
 <h3>d) Vyhledat víno (AI)</h3>
 <p><em>Vyhledat víno (AI)</em>: AI na webu vyhledá region, zemi, odrůdu, okno pití, teplotu podávání, aktuální průměrnou cenu a – ve webové verzi – obrázek lahve. Pole, která jste už vyplnili, se nepřepisují. Stane se to i automaticky, jakmile je zadán název a ročník a ještě není cena.</p>
 <div class="note">Aplikace pro iPhone nenačítá obrázky lahví z internetu (pravidlo App Store). Místo toho můžete pořídit vlastní fotografie.</div>
@@ -139,7 +140,7 @@
 <li><strong>Hosté:</strong> zapište každého hosta jménem; vy sami jste v seznamu od začátku.</li>
 <li><strong>Hodnocení:</strong> vyberte hosta a u každého vína dejte 1 až 5 hvězdiček a podle potřeby poznámku – telefon pusťte mezi hosty, nebo hodnocení zadejte sami. Druhé klepnutí na stejnou hvězdičku ji smaže.</li>
 <li><strong>Výsledek:</strong> pořadí podle průměrného hodnocení s oblíbeným vínem večera a poznámkami hostů.</li>
-<li><strong>PDF:</strong> tisknutelný degustační list (vína v pořadí, políčka pro hvězdičky, řádky pro poznámky) a výsledek jako PDF.</li>
+<li><strong>PDF:</strong> tisknutelný degustační list (vína v pořadí, políčka pro hvězdičky, řádky pro poznámky) a výsledek jako PDF s datem a časem.</li>
 <li><strong>Ukončení:</strong> vyberte, která vína se skutečně vypila; tyto lahve se odečtou ze zásob a zapíšou do historie (příležitost „Degustace“, hosté, průměrné hodnocení).</li>
 </ul>
 
