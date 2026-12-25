@@ -1459,7 +1459,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-24</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-25</span></div>
       </div>
     </details>
   </div>
@@ -21489,7 +21489,7 @@ function renderKeller() {
 
   const el = document.getElementById('wine-list');
   if (!list.length) {
-    el.innerHTML = `<div class="empty-state"><div class="icon">🍷</div><p>${t('empty_keller')}</p></div>`;
+    el.innerHTML = `<div class="empty-state"><div class="icon">${wineBottleArt('height="170" width="85"', 'E')}</div><p>${t('empty_keller')}</p></div>`;
     return;
   }
 
@@ -23052,6 +23052,32 @@ function wrapLabel(name, maxChars, maxLines) {
     lines[maxLines - 1] = labelClip(lines[maxLines - 1] + '…', maxChars);
   }
   return lines;
+}
+// Gezeichnete stehende Weinflasche (Bordeaux-Form, Kapsel, Papieretikett mit Traube) fuer den leeren Keller.
+// Funktion statt const: wird schon beim ersten Rendern gebraucht. k haelt die Verlaufs-Namen je Groesse getrennt.
+function wineBottleArt(size, k) {
+  const body = 'M36 24H48V60C48 72 66 74 66 92V146Q66 153 59 153H25Q18 153 18 146V92C18 74 36 72 36 60Z';
+  const stop = (o, c, a) => '<stop offset="' + o + '" stop-color="' + c + '" stop-opacity="' + (a == null ? 1 : a) + '"/>';
+  const grad = (id, stops) => '<linearGradient id="' + id + k + '" x1="0" y1="0" x2="1" y2="0">' + stops + '</linearGradient>';
+  const berry = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="#6b1d3a"/><circle cx="' + (x - .8) + '" cy="' + (y - .9) + '" r=".8" fill="#fff" fill-opacity=".45"/>';
+  return '<svg viewBox="0 0 84 160" ' + size + ' aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><defs>'
+    + grad('wnG', stop(0, '#0d1f14') + stop(.16, '#2f5a3e') + stop(.36, '#4f8560') + stop(.7, '#254a33') + stop(1, '#0a170e'))
+    + grad('wnW', stop(0, '#2a0712') + stop(.2, '#6a1428') + stop(.42, '#a02540') + stop(.72, '#5c1124') + stop(1, '#230610'))
+    + grad('wnC', stop(0, '#3d0a18') + stop(.3, '#9c2a44') + stop(.55, '#7d1c35') + stop(1, '#32081a'))
+    + grad('wnP', stop(0, '#cbbd99') + stop(.3, '#f8f1dd') + stop(.75, '#efe5ca') + stop(1, '#b7a983'))
+    + '<clipPath id="wnB' + k + '"><path d="' + body + '"/></clipPath></defs>'
+    + '<ellipse cx="42" cy="154.5" rx="30" ry="4" fill="#000" opacity=".35"/>'
+    + '<path d="' + body + '" fill="url(#wnG' + k + ')"/>'
+    + '<g clip-path="url(#wnB' + k + ')"><rect x="14" y="66" width="56" height="92" fill="url(#wnW' + k + ')" opacity=".78"/><path d="M14 66Q42 71 70 66" stroke="#e8a0b0" stroke-opacity=".7" stroke-width="1" fill="none"/><rect x="14" y="143" width="56" height="12" fill="#12040a" opacity=".5"/></g>'
+    + '<path d="' + body + '" fill="none" stroke="#cfe6d6" stroke-opacity=".45" stroke-width=".8"/>'
+    + '<rect x="34" y="20" width="16" height="6" rx="2" fill="url(#wnC' + k + ')"/>'
+    + '<path d="M35 26H49V50Q42 53 35 50Z" fill="url(#wnC' + k + ')"/><path d="M35 33H49M35 36H49" stroke="#000" stroke-opacity=".22" stroke-width=".7"/>'
+    + '<rect x="24" y="92" width="36" height="46" rx="2" fill="url(#wnP' + k + ')"/><rect x="26.2" y="94.2" width="31.6" height="41.6" rx="1" fill="none" stroke="#a9874a" stroke-width=".8"/>'
+    + '<path d="M42 100V105" stroke="#5b4a26" stroke-width="1.2" stroke-linecap="round"/><path d="M42 101.5Q47.5 98.5 50 102.5Q45 105.5 42 101.5Z" fill="#4f7a3a"/>'
+    + berry(38.5, 109) + berry(45.5, 109) + berry(42, 113.5) + berry(35.5, 114) + berry(48.5, 114) + berry(39, 118.2) + berry(45, 118.2) + berry(42, 122.6)
+    + '<path d="M30 128H54" stroke="#a9874a" stroke-width=".7"/><path d="M33 131.5H51" stroke="#a9874a" stroke-width=".5"/>'
+    + '<path d="M21 96V142" stroke="#fff" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round"/><path d="M63 98V140" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" stroke-linecap="round"/><path d="M38.5 30V56" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/>'
+    + '</svg>';
 }
 // mode: 'none' (nur Etikett-Striche) | 'year' (Jahrgang) | 'full' (Name, Jahrgang, Traube)
 function bottleLabelHtml(wine, mode) {
