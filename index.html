@@ -1805,6 +1805,16 @@ input[type="file"] { display: none; }
 
 <div id="scan-overlay"><div id="scan-hint"></div><div id="scan-reader"></div><button id="scan-cancel" class="btn-secondary" data-i18n="btn_cancel">Abbrechen</button></div>
 
+<div class="modal-overlay" id="add-choose-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 data-i18n="m_add_title">Wein hinzufügen</h2>
+    <button class="scan-btn" onclick="addChoose('label')" data-i18n="m_scan">📷  Etikett scannen (KI)</button>
+    <button class="scan-btn" onclick="addChoose('code')" style="margin-top:8px"><span data-i18n="m_barcode">🔖  Barcode scannen</span> / QR</button>
+    <button class="scan-btn" onclick="addChoose('hand')" style="margin-top:8px">✍️  <span data-i18n="add_manual">Von Hand eingeben</span></button>
+    <div class="btn-row" style="margin-top:14px"><button type="button" class="btn-secondary" onclick="closeModal('add-choose-modal')" data-i18n="btn_cancel">Abbrechen</button></div>
+  </div>
+</div>
 <div class="modal-overlay" id="add-modal">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -1827,6 +1837,7 @@ input[type="file"] { display: none; }
       🔖  Barcode scannen
     </button>
     <input type="hidden" id="f-ean">
+    <div id="f-ean-show" style="display:none;margin:6px 0;font-size:12px;font-weight:600;color:var(--text-muted)"></div>
     <div class="barcode-miss" id="barcode-miss" style="display:none">
       <div data-i18n="barcode_miss_text">Dieser Barcode steht nicht in der Datenbank. Die Nummer wird trotzdem am Wein gespeichert, damit die Flasche beim nächsten Scan erkannt wird. Jetzt das Etikett fotografieren?</div>
       <button type="button" class="scan-btn" onclick="barcodeMissScan()" data-i18n="m_scan">📷  Etikett scannen (KI)</button>
@@ -20302,6 +20313,17 @@ I18N.us = {
   barcode_miss_text: "This barcode is not in the database. The number is still saved with the wine so the bottle is recognized next time. Photograph the label now?",
   photo_hint: "The photo stays on this device and is not synchronized."
 };
+// Auswahl beim "+": [Knopf "von Hand", Text der Einstellung "An"]
+Object.entries({
+  de: ['Von Hand eingeben', 'An – Auswahl beim +'], en: ['Enter by hand', 'On – choice with the +'], us: ['Enter by hand', 'On – choice with the +'],
+  es: ['Introducir a mano', 'Sí – elegir al pulsar +'], sv: ['Fyll i för hand', 'På – val vid +'], da: ['Udfyld i hånden', 'Til – valg ved +'],
+  fi: ['Syötä käsin', 'Päällä – valinta +-painikkeesta'], ru: ['Ввести вручную', 'Вкл. – выбор при нажатии +'], it: ['Inserisci a mano', 'Sì – scelta con il +'],
+  fr: ['Saisir à la main', 'Oui – choix avec le +'], pl: ['Wpisz ręcznie', 'Wł. – wybór po +'], hu: ['Beírás kézzel', 'Be – választás a + gombbal'],
+  cs: ['Zadat ručně', 'Zapnuto – výběr přes +'], sk: ['Zadať ručne', 'Zapnuté – výber cez +'], ro: ['Introdu manual', 'Da – alegere la +'],
+  hr: ['Unesi ručno', 'Uključeno – izbor uz +'], pt: ['Introduzir à mão', 'Sim – escolha ao tocar +'], no: ['Fyll inn for hånd', 'På – valg ved +'],
+  nl: ['Handmatig invoeren', 'Aan – keuze bij de +'], el: ['Εισαγωγή με το χέρι', 'Ναι – επιλογή με το +'], uk: ['Ввести вручну', 'Увімк. – вибір при натисканні +'],
+  ja: ['手で入力', 'オン – ＋で選択'], ko: ['직접 입력', '켬 – +에서 선택'], zh: ['手动输入', '开 – 点 + 时选择'], hi: ['हाथ से भरें', 'चालू – + पर विकल्प']
+}).forEach(([l, [manual, on]]) => { if (I18N[l]) Object.assign(I18N[l], { add_manual: manual, scanadd_on: on }); });
 const baseLang = () => (settings.lang === 'us' ? 'en' : (settings.lang || 'de'));   // Sprache für Tabellen, die es nur je Sprache (nicht je Region) gibt
 
 function t(key, vars) {
@@ -21119,6 +21141,8 @@ function renderTasting() {
   if (tastView.mode === 'rate') tastProgressUpdate();
 }
 // ── PDF: Probierbogen (zum Ausdrucken) und Ergebnis ──
+// Uhrzeit für das Ergebnis: Abschluss der Probe, sonst (noch offen) der Zeitpunkt des Exports
+function tastTimeStr(x) { const d = new Date(x.doneAt || Date.now()); return d.toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' }); }
 async function buildTastingPages(x, mode) {
   const W = 1240, H = 1754, M = 90;
   const FB = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif', FH = '"Playfair Display", Georgia, serif';
@@ -21137,7 +21161,7 @@ async function buildTastingPages(x, mode) {
     if (first) {
       font(g, 700, 54, FH); txt(g, fit(g, tastTitleOf(x), W - 2 * M), M, M + 56, INK);
       font(g, 400, 30, FH); txt(g, t(mode === 'result' ? 'tast_pdf_result_h' : 'tast_pdf_sheet_h'), M, M + 100, GOLD);
-      font(g, 400, 24); txt(g, fit(g, [tastDateStr(x), x.place, x.theme].filter(Boolean).join(' · '), W - 2 * M), M, M + 138, MUTE);
+      font(g, 400, 24); txt(g, fit(g, [tastDateStr(x) + (mode === 'result' ? ', ' + tastTimeStr(x) : ''), x.place, x.theme].filter(Boolean).join(' · '), W - 2 * M), M, M + 138, MUTE);
       let yy = M + 176;
       if (mode === 'sheet' && x.guests.length) { font(g, 700, 22); txt(g, t('tast_pdf_guests') + ':', M, yy, INK); font(g, 400, 22); wrap(g, x.guests.map(q => q.name).join(', '), W - 2 * M - 130).slice(0, 3).forEach((ln, i) => { txt(g, ln, M + 130, yy + i * 30, INK); yy += i ? 30 : 0; }); yy += 34; }
       g.fillStyle = GOLD; g.fillRect(M, yy, W - 2 * M, 3); y = yy + 36;
@@ -21826,6 +21850,7 @@ function editWine(id) {
   document.getElementById('f-abv').value = w.abv != null ? w.abv : '';
   document.getElementById('f-image').value = urlImage(w) || '';
   document.getElementById('f-ean').value = w.ean || '';
+  showFormEan();
   document.getElementById('f-photo').value = w.photo || '';
   document.getElementById('f-photo-where').value = w.photoCloud ? 'cloud' : 'local';
   formPhotoPending = null;
@@ -21850,10 +21875,17 @@ function startStoreFromScan() {
   const sb = document.getElementById('add-save-btn'); sb.dataset.i18n = 'store_save_btn'; sb.textContent = t('store_save_btn');
   document.getElementById('camera-input').click();   // im selben Tipp, damit iOS die Kamera zulässt
 }
-// "+": Formular öffnen und, wenn im Setup eingestellt (Standard), im selben Tipp die Etikett-Kamera starten; Abbrechen führt ins Formular
+// "+": wenn im Setup eingestellt (Standard), erst fragen: Etikett, Barcode/QR oder von Hand
 function fabAdd() {
+  if (settings.scanAdd !== false) document.getElementById('add-choose-modal').classList.add('show');
+  else openAddModal();
+}
+// läuft direkt im Tipp auf den Knopf, sonst lässt iOS die Kamera nicht öffnen
+function addChoose(how) {
+  closeModal('add-choose-modal');
   openAddModal();
-  if (settings.scanAdd !== false) { const c = document.getElementById('camera-input'); if (c) c.click(); }
+  if (how === 'label') document.getElementById('camera-input').click();
+  else if (how === 'code') scanBarcodeForWine();
 }
 function openAddModal() {
   showBarcodeMiss(false);
@@ -21863,6 +21895,7 @@ function openAddModal() {
   autoDrink = { from: null, to: null };
   lastAutoLookupKey = '';
   ['f-name','f-year','f-region','f-country','f-grape','f-loc-regal','f-loc-ebene','f-loc-platz','f-note','f-drink-from','f-drink-to','f-temp-from','f-temp-to','f-price','f-abv','f-image','f-ean','f-photo'].forEach(id => document.getElementById(id).value = '');
+  showFormEan();
   updateImagePreview();
   if (formPhotoPending) photoDel(formPhotoPending);
   document.getElementById('f-photo-where').value = 'cloud';
@@ -22209,9 +22242,11 @@ async function scanCode(kind) {
     const P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.CapacitorBarcodeScanner;
     if (isNativeApp() && P) {
       const r = await P.scanBarcode({ hint: 17, scanInstructions: t(kind === 'qr' ? 'scan_hint_qr' : 'scan_hint_barcode'), scanButton: false, scanText: ' ', cameraDirection: 1, scanOrientation: 1 });
-      return r && r.ScanResult ? { text: String(r.ScanResult).trim(), format: r.format } : null;
+      return r && r.ScanResult ? { text: kind === 'qr' ? String(r.ScanResult).trim() : gtinFromScan(r.ScanResult), format: r.format } : null;
     }
-    return await scanWeb(kind);
+    const r = await scanWeb(kind);
+    if (r && kind !== 'qr') r.text = gtinFromScan(r.text);
+    return r;
   } catch (e) {
     // Abbrechen ist kein Fehler; nur fehlende Berechtigung/Kamera melden
     if (/permission|denied|camera|access|not ?allowed|notfound/i.test(String((e && (e.message || e.name)) || e))) showToast(t('scan_no_camera'));
@@ -22236,10 +22271,77 @@ async function scanWeb(kind) {
       resolve(v);
     };
     document.getElementById('scan-cancel').onclick = () => finish(null);
-    h.start({ facingMode: 'environment' }, { fps: 10, qrbox: kind === 'qr' ? { width: 240, height: 240 } : { width: 300, height: 140 } },
-      (text) => finish({ text: String(text).trim(), format: kind }), () => {})
+    // Barcodes liest scanFullRes (unten); das grobe Bild der Bibliothek verlas sich und wird dafür nicht mehr verwendet
+    const cfg = { fps: kind === 'qr' ? 10 : 1, qrbox: kind === 'qr' ? { width: 240, height: 240 } : { width: 300, height: 140 } };
+    // Barcode: feine Striche brauchen Auflösung. Kamera in Full HD anfordern; gespiegelt lesen ist unnötig
+    if (kind !== 'qr') Object.assign(cfg, { disableFlip: true, videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    h.start({ facingMode: 'environment' }, cfg,
+      (text) => { if (kind === 'qr') finish({ text: String(text).trim(), format: kind }); }, () => {})
+      .then(() => { if (kind !== 'qr') scanFullRes(() => done, (text) => finish({ text: String(text).trim(), format: kind })); })
       .catch(() => { done = true; ov.classList.remove('show'); showToast(t('scan_no_camera')); resolve(null); });
   });
+}
+// Artikelnummer (GTIN) aus einem QR-Code holen: GS1-Link (…/01/04006381333931) oder GS1-Zeichenkette (01…)
+function gtinFromScan(text) {
+  const s = String(text).trim();
+  const m = /(?:\/01\/|\(01\))(\d{8,14})(?!\d)/.exec(s) || /^(?:\]d2|\]Q3)?01(\d{14})(?=\D|\d{2}|$)/.exec(s);
+  if (!m || (/^\d+$/.test(s) && s.length <= 14)) return s;
+  const n = m[1].length === 14 && m[1][0] === '0' ? m[1].slice(1) : m[1];
+  return validEan(n) ? n : s;
+}
+// Farbiger oder dunkler Hintergrund neben dem Etikett bringt den Leser aus dem Tritt: jede Zeile auf reines
+// Schwarz/Weiß bringen und von beiden Rändern bis zum ersten hellen Punkt weiß füllen
+function whitenSides(g, w, h) {
+  const img = g.getImageData(0, 0, w, h), p = img.data;
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    let min = 255, max = 0;
+    for (let x = 0; x < w; x++) { const v = p[row + x * 4 + 1]; if (v < min) min = v; if (v > max) max = v; }
+    const mid = (min + max) / 2;
+    for (let x = 0; x < w; x++) p.fill(p[row + x * 4 + 1] < mid ? 0 : 255, row + x * 4, row + x * 4 + 3);
+    for (let x = 0; x < w && !p[row + x * 4]; x++) p.fill(255, row + x * 4, row + x * 4 + 3);
+    for (let x = w - 1; x >= 0 && !p[row + x * 4]; x--) p.fill(255, row + x * 4, row + x * 4 + 3);
+  }
+  g.putImageData(img, 0, 0);
+}
+// Die Bibliothek liest das Kamerabild nur in Bildschirmgröße (ca. 300 px breit), für schmale Striche oft zu grob.
+// Deshalb läuft daneben ein zweiter Leser auf der Bildmitte in voller Kamera-Auflösung.
+async function scanFullRes(isDone, found) {
+  const box = document.createElement('div');
+  box.id = 'scan-fullres';
+  box.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden';
+  document.body.appendChild(box);
+  try {
+    const F = Html5QrcodeSupportedFormats, c = document.createElement('canvas');
+    const dec = new Html5Qrcode('scan-fullres', { formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.QR_CODE], useBarCodeDetectorIfSupported: true, verbose: false });
+    const hits = {};   // erst beim zweiten gleichen Ergebnis übernehmen, gegen Lesefehler
+    // Ausschnitte im Wechsel: je kleiner der Code im Bild, desto enger muss er sein, sonst stört der Hintergrund
+    const CUTS = [1, 0.7, 0.5, 0.35, 0.25];
+    for (let n = 0, hit = false; !isDone(); hit || n++) {
+      hit = false;   // nach einem Treffer beim selben Ausschnitt bleiben, so kommt die Bestätigung sofort
+      const v = document.querySelector('#scan-reader video');
+      if (v && v.videoWidth) {
+        const w = Math.round(v.videoWidth * CUTS[n % CUTS.length]), h = Math.min(v.videoHeight, w);   // quadratisch, damit auch QR-Codes hineinpassen
+        c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, w, h);
+        if (Math.floor(n / CUTS.length) % 2) whitenSides(g, w, h);
+        try {
+          const r = await dec.qrcode.decodeAsync(c);   // direkt auf dem Bild, ohne Umweg über eine Datei
+          const text = String(r.text || r.decodedText || '');
+          // Strichcodes brauchen eine gültige Prüfziffer; QR-Inhalte (nicht rein numerisch) gehen durch
+          if (!isDone() && text && (!/^\d+$/.test(text) || validEan(text))) { hit = true; hits[text] = (hits[text] || 0) + 1; if (hits[text] >= 2) found(text); }
+        } catch (e) {}   // in diesem Bild kein Code: nächstes Bild
+      }
+      await new Promise(r => setTimeout(r, 60));
+    }
+  } catch (e) {} finally { box.remove(); }
+}
+// gescannten Barcode im Formular sichtbar machen
+function showFormEan() {
+  const v = document.getElementById('f-ean').value, el = document.getElementById('f-ean-show');
+  el.textContent = v ? 'EAN ' + v + ' ✓' : '';
+  el.style.display = v ? 'block' : 'none';
 }
 // Wein hinzufügen per Flaschen-Barcode: Name/Marke/Typ aus Open Food Facts (über unseren Server, kostenlos);
 // Region, Rebsorte, Trinkfenster und Preis ergänzt danach wie gewohnt die KI.
@@ -22256,7 +22358,8 @@ async function scanBarcodeForWine() {
   const r = await scanCode('barcode');
   if (!r) return;
   const ean = normEan(r.text.replace(/\s+/g, ''));
-  if (!validEan(ean)) { showToast(t('barcode_invalid')); return; }
+  // QR-Code ohne Artikelnummer (z. B. Werbeseite des Weinguts): stattdessen das Etikett fotografieren
+  if (!validEan(ean)) { showToast(t('barcode_invalid')); if (/^https?:/i.test(ean)) showBarcodeMiss(true); return; }
   const have = editId ? null : wines.find(w => normEan(w.ean) === ean);
   if (have && confirm(t('barcode_known', { name: have.name + (have.year && !have.name.includes(String(have.year)) ? ' ' + have.year : '') }))) {
     have.count = (have.count || 1) + 1;
@@ -22264,16 +22367,32 @@ async function scanBarcodeForWine() {
     showToast(t('barcode_added', { n: have.count }));
     return;
   }
-  document.getElementById('f-ean').value = ean;   // wird mit dem Wein gespeichert: beim nächsten Scan kennt die App die Flasche
+  const eanField = document.getElementById('f-ean'), prevEan = eanField.value, recId = editId;
+  if (recId && prevEan && normEan(prevEan) !== ean && !confirm(t('sc_assign_replace'))) return;
+  eanField.value = ean;   // wird mit dem Wein gespeichert: beim nächsten Scan kennt die App die Flasche
+  showFormEan();
+  // beim Bearbeiten gehört der Barcode sofort zum Datensatz, auch ohne "Speichern"
+  const keep = () => { const rec = recId && eanField.value === ean && wines.find(w => w.id === recId); if (rec) { rec.ean = ean; save(); } };
   const tok = formToken;
+  // schon einmal erfasst (Wunschliste, früher getrunken)? Dann kennt die App die Flasche auch ohne Datenbank
+  const old = !recId && [...wishes, ...drunkWines].reverse().find(x => normEan(x.ean) === ean);
+  if (old) {
+    [['name', old.name], ['year', old.year], ['region', old.region], ['country', old.country], ['grape', old.grape]].forEach(([k, v]) => { const el = document.getElementById('f-' + k); if (v && el && !el.value) el.value = v; });
+    if (VALID_TYPES.includes(old.type)) document.getElementById('f-type').value = old.type;
+    showToast(t('barcode_found', { name: old.name }));
+    maybeAutoLookup();
+    return;
+  }
+  // beim Bearbeiten ist die Flasche bekannt: eine Nummer, die nicht in der Datenbank steht, wird einfach zugeordnet
+  const unknown = () => { if (recId) showToast(t('sc_assign_done', { name: document.getElementById('f-name').value })); else showBarcodeMiss(true); };
   beginSingleProgress(t('barcode_looking'));
   try {
     const resp = await fetch(SCAN_PROXY_URL + '/barcode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ean }) });
     if (!resp.ok) throw new Error('http ' + resp.status);
     const d = await resp.json();
     if (tok !== formToken) return;
-    if (!d.found) { showBarcodeMiss(true); return; }
-    if (d.notWine) { document.getElementById('f-ean').value = ''; showToast(t('barcode_notwine')); return; }
+    if (!d.found) { unknown(); return; }
+    if (d.notWine) { eanField.value = prevEan; showFormEan(); showToast(t('barcode_notwine')); return; }
     let name = d.name || d.brand || '';
     if (d.brand && d.name && !d.name.toLowerCase().includes(d.brand.toLowerCase())) name = d.brand + ' – ' + d.name;
     if (!document.getElementById('f-name').value.trim()) document.getElementById('f-name').value = name;
@@ -22285,7 +22404,7 @@ async function scanBarcodeForWine() {
     else { showToast(t('barcode_year')); document.getElementById('f-year').focus(); }
   } catch (e) {
     showToast(t('barcode_error'));
-  } finally { endSingleProgress(); }
+  } finally { endSingleProgress(); keep(); }
 }
 
 // ═══════════════════════════════════════
@@ -22437,6 +22556,7 @@ function scToCellar() {
   closeModal('sc-modal');
   openAddModal();
   document.getElementById('f-ean').value = c.ean;
+  showFormEan();
   document.getElementById('f-name').value = src.name || '';
   if (src.type && VALID_TYPES.includes(src.type)) document.getElementById('f-type').value = src.type;
   if (c.cellarWine && !c.info) {   // schon im Keller: Stammdaten übernehmen, der neue Jahrgang wird eingetragen
