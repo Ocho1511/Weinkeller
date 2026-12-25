@@ -1840,8 +1840,10 @@ input[type="file"] { display: none; }
     <button class="scan-btn" onclick="scanBarcodeForWine()" data-i18n="m_barcode" style="margin-top:2px">
       🔖  Barcode scannen
     </button>
-    <input type="hidden" id="f-ean">
-    <div id="f-ean-show" style="display:none;margin:6px 0;font-size:12px;font-weight:600;color:var(--text-muted)"></div>
+    <div class="form-group" style="margin-top:8px">
+      <label>EAN / Barcode</label>
+      <input id="f-ean" type="text" inputmode="numeric" autocomplete="off">
+    </div>
     <div class="barcode-miss" id="barcode-miss" style="display:none">
       <div data-i18n="barcode_miss_text">Dieser Barcode steht nicht in der Datenbank. Die Nummer wird trotzdem am Wein gespeichert, damit die Flasche beim nächsten Scan erkannt wird. Jetzt das Etikett fotografieren?</div>
       <button type="button" class="scan-btn" onclick="barcodeMissScan()" data-i18n="m_scan">📷  Etikett scannen (KI)</button>
@@ -21889,7 +21891,6 @@ function editWine(id) {
   document.getElementById('f-abv').value = w.abv != null ? w.abv : '';
   document.getElementById('f-image').value = urlImage(w) || '';
   document.getElementById('f-ean').value = w.ean || '';
-  showFormEan();
   document.getElementById('f-photo').value = w.photo || '';
   document.getElementById('f-photo-where').value = w.photoCloud ? 'cloud' : 'local';
   formPhotoPending = null;
@@ -21934,7 +21935,6 @@ function openAddModal() {
   autoDrink = { from: null, to: null };
   lastAutoLookupKey = '';
   ['f-name','f-year','f-region','f-country','f-grape','f-loc-regal','f-loc-ebene','f-loc-platz','f-note','f-drink-from','f-drink-to','f-temp-from','f-temp-to','f-price','f-abv','f-image','f-ean','f-photo'].forEach(id => document.getElementById(id).value = '');
-  showFormEan();
   updateImagePreview();
   if (formPhotoPending) photoDel(formPhotoPending);
   document.getElementById('f-photo-where').value = 'cloud';
@@ -22011,6 +22011,8 @@ function saveWine() {
     if (imgVal) imgUser = true;
     else if (old && old.image) { imgVal = old.image; imgUser = !!old.imageUser; }
   }
+  const eanVal = normEan(document.getElementById('f-ean').value.replace(/[\s-]+/g, ''));
+  if (eanVal && !validEan(eanVal)) { showToast(t('barcode_invalid')); document.getElementById('f-ean').focus(); return; }
   const wine = cleanWine({
     id: editId || Date.now().toString(),
     name,
@@ -22033,7 +22035,7 @@ function saveWine() {
     imageUser: imgUser,
     rating: currentStar||null,
     note: document.getElementById('f-note').value.trim()||null,
-    ean: document.getElementById('f-ean').value || null,
+    ean: eanVal || null,
     photo: document.getElementById('f-photo').value || null,
     photoCloud: !!document.getElementById('f-photo').value && (photoCloudOn() ? document.getElementById('f-photo-where').value === 'cloud' : !!(editId && (wines.find(x => x.id === editId) || {}).photoCloud)),
     minMax: readMinMaxFields(),
@@ -22377,12 +22379,6 @@ async function scanFullRes(isDone, found) {
     }
   } catch (e) {} finally { box.remove(); }
 }
-// gescannten Barcode im Formular sichtbar machen
-function showFormEan() {
-  const v = document.getElementById('f-ean').value, el = document.getElementById('f-ean-show');
-  el.textContent = v ? 'EAN ' + v + ' ✓' : '';
-  el.style.display = v ? 'block' : 'none';
-}
 // Wein hinzufügen per Flaschen-Barcode: Name/Marke/Typ aus Open Food Facts (über unseren Server, kostenlos);
 // Region, Rebsorte, Trinkfenster und Preis ergänzt danach wie gewohnt die KI.
 // Hinweis "Barcode unbekannt – Etikett fotografieren?": der Knopf darin ist ein eigener Tipp, damit iOS die Kamera öffnen darf
@@ -22410,7 +22406,6 @@ async function scanBarcodeForWine() {
   const eanField = document.getElementById('f-ean'), prevEan = eanField.value, recId = editId;
   if (recId && prevEan && normEan(prevEan) !== ean && !confirm(t('sc_assign_replace'))) return;
   eanField.value = ean;   // wird mit dem Wein gespeichert: beim nächsten Scan kennt die App die Flasche
-  showFormEan();
   // beim Bearbeiten gehört der Barcode sofort zum Datensatz, auch ohne "Speichern"
   const keep = () => { const rec = recId && eanField.value === ean && wines.find(w => w.id === recId); if (rec) { rec.ean = ean; save(); } };
   const tok = formToken;
@@ -22432,7 +22427,7 @@ async function scanBarcodeForWine() {
     const d = await resp.json();
     if (tok !== formToken) return;
     if (!d.found) { unknown(); return; }
-    if (d.notWine) { eanField.value = prevEan; showFormEan(); showToast(t('barcode_notwine')); return; }
+    if (d.notWine) { eanField.value = prevEan; showToast(t('barcode_notwine')); return; }
     let name = d.name || d.brand || '';
     if (d.brand && d.name && !d.name.toLowerCase().includes(d.brand.toLowerCase())) name = d.brand + ' – ' + d.name;
     if (!document.getElementById('f-name').value.trim()) document.getElementById('f-name').value = name;
@@ -22596,7 +22591,6 @@ function scToCellar() {
   closeModal('sc-modal');
   openAddModal();
   document.getElementById('f-ean').value = c.ean;
-  showFormEan();
   document.getElementById('f-name').value = src.name || '';
   if (src.type && VALID_TYPES.includes(src.type)) document.getElementById('f-type').value = src.type;
   if (c.cellarWine && !c.info) {   // schon im Keller: Stammdaten übernehmen, der neue Jahrgang wird eingetragen
