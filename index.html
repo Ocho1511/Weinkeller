@@ -1542,6 +1542,10 @@ input[type="file"] { display: none; }
         <option value="off" data-i18n="scanadd_off">Aus – Formular von Hand ausfüllen</option>
       </select>
     </div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer">
+      <input type="checkbox" id="auto-lookup" checked style="width:auto;margin-top:2px" onchange="setAutoLookup(this.checked)">
+      <span><span data-i18n="auto_lookup">Preis, Bild und Infos automatisch suchen</span><small style="display:block;color:var(--text-muted)" data-i18n="auto_lookup_desc">Nach Scan oder Jahrgang; ein zusätzlicher KI-Aufruf je Wein</small></span>
+    </label>
     <div class="form-group" style="margin-top:14px">
       <label data-i18n="setup_font">Schriftart</label>
       <select id="setup-font" onchange="setFont(this.value)">
@@ -2765,7 +2769,7 @@ function adoptPrefs(p) {
   saveSettings();
   try {
     const set = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.value = v; };
-    set('setup-lang', settings.lang); set('setup-currency', settings.currency); set('setup-font', settings.font || 'inter'); set('setup-celeb', settings.celeb || 'both'); set('setup-scanadd', settings.scanAdd === false ? 'off' : 'on'); set('setup-tempunit', settings.tempUnit === 'F' ? 'F' : 'C');
+    set('setup-lang', settings.lang); set('setup-currency', settings.currency); set('setup-font', settings.font || 'inter'); set('setup-celeb', settings.celeb || 'both'); set('setup-scanadd', settings.scanAdd === false ? 'off' : 'on'); { const al = document.getElementById('auto-lookup'); if (al) al.checked = !settings.noAutoLookup; } set('setup-tempunit', settings.tempUnit === 'F' ? 'F' : 'C');
     applyI18n();
   } catch (e) {}
 }
@@ -4443,7 +4447,7 @@ async function lookupWine() {
 let lastAutoLookupKey = '';
 let formToken = 0;   // zählt jede Formular-Sitzung (neu öffnen, bearbeiten, speichern, schließen); späte KI-Antworten einer alten Sitzung werden verworfen
 async function maybeAutoLookup() {
-  if (editId) return;
+  if (editId || settings.noAutoLookup) return;
   if (isNativeApp() && aiOutOfCredits) return;   // Guthaben aufgebraucht: automatisches Nachschlagen still aussetzen
   if (!hasAiConsent()) return;                    // ohne Einwilligung nichts automatisch senden
   const name = document.getElementById('f-name').value.trim();
@@ -4456,6 +4460,9 @@ async function maybeAutoLookup() {
   showToast(t('toast_price_lookup'));
   beginSingleProgress('🔎 ' + name);
   const tok = formToken;
+  const sf = scanFront;   // Rückseite noch angeboten? Dann merken, was das Nachschlagen einträgt: ein Foto der Rückseite darf es ersetzen
+  const LOOK = ['f-region', 'f-country', 'f-grape', 'f-drink-from', 'f-drink-to', 'f-temp-from', 'f-temp-to'];
+  const emptyBefore = LOOK.filter(id => document.getElementById(id).value === '');
   try {
     const info = await lookupWineData(name, year);
     if (tok !== formToken || !info) return;
@@ -4468,6 +4475,7 @@ async function maybeAutoLookup() {
     fixFormDrinkWindow();
     setIfEmpty('f-temp-from', info.tempFrom != null ? tempToDisplay(info.tempFrom) : null);
     setIfEmpty('f-temp-to', info.tempTo != null ? tempToDisplay(info.tempTo) : null);
+    if (sf && scanFront === sf) { sf.looked = {}; emptyBefore.forEach(id => { const v = document.getElementById(id).value; if (v !== '') sf.looked[id] = v; }); }
     if (info.price != null) { setIfEmpty('f-price', info.price); showToast(t('toast_price_ok', {p: fmtMoney(Math.round(info.price))})); }
     const img = await resolveWineImage(info, formCriteria());
     if (tok !== formToken) return;
@@ -20324,6 +20332,34 @@ Object.entries({
   nl: ['Handmatig invoeren', 'Aan – keuze bij de +'], el: ['Εισαγωγή με το χέρι', 'Ναι – επιλογή με το +'], uk: ['Ввести вручну', 'Увімк. – вибір при натисканні +'],
   ja: ['手で入力', 'オン – ＋で選択'], ko: ['직접 입력', '켬 – +에서 선택'], zh: ['手动输入', '开 – 点 + 时选择'], hi: ['हाथ से भरें', 'चालू – + पर विकल्प']
 }).forEach(([l, [manual, on]]) => { if (I18N[l]) Object.assign(I18N[l], { add_manual: manual, scanadd_on: on }); });
+// Schalter "automatisch suchen": [Titel, Beschreibung]
+const AUTO_LOOKUP_I18N = {
+  de: ["Preis, Bild und Infos automatisch suchen", "Nach Scan oder Jahrgang; ein zusätzlicher KI-Aufruf je Wein"],
+  en: ["Search price, picture and details automatically", "After a scan or vintage; one extra AI call per wine"],
+  es: ["Buscar precio, imagen y datos automáticamente", "Tras escanear o indicar el año; una llamada de IA más por vino"],
+  sv: ["Sök pris, bild och uppgifter automatiskt", "Efter skanning eller årgång; ett extra AI-anrop per vin"],
+  da: ["Søg automatisk efter pris, billede og oplysninger", "Efter scanning eller årgang; ét ekstra AI-kald pr. vin"],
+  fi: ["Hae hinta, kuva ja tiedot automaattisesti", "Skannauksen tai vuosikerran jälkeen; yksi ylimääräinen tekoälykutsu viiniä kohden"],
+  ru: ["Искать цену, фото и данные автоматически", "После сканирования или ввода года; один дополнительный запрос к ИИ на вино"],
+  it: ["Cerca automaticamente prezzo, immagine e dati", "Dopo la scansione o l'annata; una chiamata IA in più per vino"],
+  fr: ["Rechercher automatiquement prix, image et infos", "Après un scan ou le millésime ; un appel IA de plus par vin"],
+  pl: ["Szukaj ceny, zdjęcia i danych automatycznie", "Po skanie lub podaniu rocznika; jedno dodatkowe wywołanie AI na wino"],
+  hu: ["Ár, kép és adatok automatikus keresése", "Beolvasás vagy évjárat megadása után; boronként egy további MI-hívás"],
+  cs: ["Automaticky hledat cenu, obrázek a údaje", "Po skenu nebo zadání ročníku; jedno další volání AI na víno"],
+  sk: ["Automaticky hľadať cenu, obrázok a údaje", "Po skene alebo zadaní ročníka; jedno ďalšie volanie AI na víno"],
+  ro: ["Caută automat prețul, imaginea și detaliile", "După scanare sau anul recoltei; un apel AI în plus pentru fiecare vin"],
+  hr: ["Automatski traži cijenu, sliku i podatke", "Nakon skeniranja ili unosa godišta; jedan dodatni AI poziv po vinu"],
+  pt: ["Procurar preço, imagem e dados automaticamente", "Após a leitura ou o ano; mais uma chamada de IA por vinho"],
+  no: ["Søk automatisk etter pris, bilde og opplysninger", "Etter skanning eller årgang; ett ekstra KI-kall per vin"],
+  nl: ["Prijs, afbeelding en gegevens automatisch zoeken", "Na een scan of jaargang; één extra AI-aanroep per wijn"],
+  el: ["Αυτόματη αναζήτηση τιμής, εικόνας και στοιχείων", "Μετά τη σάρωση ή τη χρονιά· μία επιπλέον κλήση AI ανά κρασί"],
+  uk: ["Шукати ціну, фото й дані автоматично", "Після сканування або введення року; один додатковий запит до ШІ на вино"],
+  ja: ["価格・画像・詳細を自動で検索", "スキャンまたはヴィンテージ入力後。ワイン1本につきAI呼び出しが1回増えます"],
+  ko: ["가격·사진·정보 자동 검색", "스캔 또는 빈티지 입력 후, 와인마다 AI 호출 1회 추가"],
+  zh: ["自动搜索价格、图片和详细信息", "扫描或填写年份后；每款酒多一次 AI 调用"],
+  hi: ["कीमत, तस्वीर और जानकारी अपने-आप खोजें", "स्कैन या विंटेज दर्ज करने के बाद; हर वाइन पर एक अतिरिक्त AI कॉल"]
+};
+Object.keys(AUTO_LOOKUP_I18N).forEach(l => { if (I18N[l]) { I18N[l].auto_lookup = AUTO_LOOKUP_I18N[l][0]; I18N[l].auto_lookup_desc = AUTO_LOOKUP_I18N[l][1]; } });
 const baseLang = () => (settings.lang === 'us' ? 'en' : (settings.lang || 'de'));   // Sprache für Tabellen, die es nur je Sprache (nicht je Region) gibt
 
 function t(key, vars) {
@@ -20513,6 +20549,7 @@ function setFont(f) { settings.font = f; saveSettings(); applyFont(); touchData(
 // ═══════════════════════════════════════
 function setCelebrate(v) { settings.celeb = v; saveSettings(); touchData(); }
 function setScanAdd(v) { settings.scanAdd = v !== 'off'; saveSettings(); }   // gerätegebunden, nicht in der Cloud
+function setAutoLookup(on) { settings.noAutoLookup = !on; saveSettings(); }   // gerätegebunden wie scanAdd
 let audioCtx = null;
 function audioContext() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -21323,6 +21360,8 @@ function showTab(name, btn) {
     document.getElementById('setup-font').value = settings.font || 'inter';
     document.getElementById('setup-celeb').value = settings.celeb || 'both';
     document.getElementById('setup-tempunit').value = tempUnit();
+    document.getElementById('setup-scanadd').value = settings.scanAdd === false ? 'off' : 'on';
+    document.getElementById('auto-lookup').checked = !settings.noAutoLookup;
     updateCreditsUI(); refreshCredits();
     renderRackSetup();
     renderSetupSync();
@@ -22071,8 +22110,6 @@ function scanBackHide() {
 function scanBackOffer(tok, base64, fuToken, info) {
   const g = id => document.getElementById(id);
   const snap = {}; SCAN_BACK_FIELDS.forEach(id => { snap[id] = g(id).value; });
-  const missing = !snap['f-year'] || !snap['f-grape'] || !snap['f-region'] || !snap['f-country'] || !snap['f-abv'];
-  if (!missing) { scanBackHide(); return; }
   scanFront = { tok, b64: base64, token: fuToken || '', t: Date.now(), info: info || {}, snap };
   const fr = g('scan-back-free'); if (fr) fr.style.display = fuToken ? 'block' : 'none';
   const b = g('scan-back'); if (b) { b.style.display = 'block'; try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
@@ -22082,12 +22119,15 @@ function scanBackMerge(sf, info) {
   if (!info || typeof info !== 'object') return 0;
   const g = id => document.getElementById(id), snap = sf.snap; let n = 0;
   const untouched = id => g(id).value === snap[id];
-  const putText = (id, v) => { v = v == null ? '' : String(v).trim(); if (!v || g(id).value !== '' || snap[id] !== '') return false; g(id).value = v; n++; return true; };
+  // frei = leer oder nur vom Nachschlagen nach dem Scan gefüllt (sf.looked): die Rückseite liest genauer und darf das ersetzen
+  const looked = sf.looked || {};
+  const free = id => snap[id] === '' && (g(id).value === '' || g(id).value === looked[id]);
+  const putText = (id, v) => { v = v == null ? '' : String(v).trim(); if (!v || !free(id) || g(id).value === v) return false; g(id).value = v; n++; return true; };
   putText('f-name', info.name);
   putText('f-region', info.region);
   putText('f-country', info.land);
   putText('f-grape', info.grape);
-  { const a = cleanAbv(info.abv); if (a != null && g('f-abv').value === '' && snap['f-abv'] === '') { g('f-abv').value = a; n++; } }
+  { const a = cleanAbv(info.abv); if (a != null && free('f-abv') && String(g('f-abv').value) !== String(a)) { g('f-abv').value = a; n++; } }
   let yearNew = false;
   { const y = parseInt(info.year); if (y >= 1900 && y <= 2100 && !g('f-year').value && snap['f-year'] === '') { g('f-year').value = y; n++; yearNew = true; } }
   if (!sf.info.type && untouched('f-type') && ['rot', 'weiß', 'rosé', 'sekt', 'other'].includes(info.type) && g('f-type').value !== info.type) { g('f-type').value = info.type; n++; }
@@ -22100,12 +22140,12 @@ function scanBackMerge(sf, info) {
     fixFormDrinkWindow(); autoFillDrinkWindow();
   } else {
     const df = ruleFrom(yy, info.drinkFrom);
-    if (df && g('f-drink-from').value === '' && snap['f-drink-from'] === '') { g('f-drink-from').value = df; n++; }
-    if (info.drinkTo && g('f-drink-to').value === '' && snap['f-drink-to'] === '') { g('f-drink-to').value = info.drinkTo; n++; }
+    if (df && free('f-drink-from') && String(g('f-drink-from').value) !== String(df)) { g('f-drink-from').value = df; n++; }
+    if (info.drinkTo && free('f-drink-to') && String(g('f-drink-to').value) !== String(info.drinkTo)) { g('f-drink-to').value = info.drinkTo; n++; }
     fixFormDrinkWindow();
   }
-  if (info.tempFrom != null && g('f-temp-from').value === '' && snap['f-temp-from'] === '') { g('f-temp-from').value = tempToDisplay(info.tempFrom); n++; }
-  if (info.tempTo != null && g('f-temp-to').value === '' && snap['f-temp-to'] === '') { g('f-temp-to').value = tempToDisplay(info.tempTo); n++; }
+  if (info.tempFrom != null && free('f-temp-from') && String(g('f-temp-from').value) !== String(tempToDisplay(info.tempFrom))) { g('f-temp-from').value = tempToDisplay(info.tempFrom); n++; }
+  if (info.tempTo != null && free('f-temp-to') && String(g('f-temp-to').value) !== String(tempToDisplay(info.tempTo))) { g('f-temp-to').value = tempToDisplay(info.tempTo); n++; }
   return n;
 }
 async function handleScanBack(e) {
