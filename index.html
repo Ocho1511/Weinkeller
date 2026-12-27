@@ -1459,7 +1459,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build">Last Build: <span id="last-build">2026-12-25</span></div>
+        <div class="contact-build">Last Build: <span id="last-build">2026-12-27</span></div>
       </div>
     </details>
   </div>
@@ -4464,10 +4464,11 @@ async function maybeAutoLookup() {
   const tok = formToken;
   const sf = scanFront;   // Rückseite noch angeboten? Dann merken, was das Nachschlagen einträgt: ein Foto der Rückseite darf es ersetzen
   const LOOK = ['f-region', 'f-country', 'f-grape', 'f-drink-from', 'f-drink-to', 'f-temp-from', 'f-temp-to'];
-  const emptyBefore = LOOK.filter(id => document.getElementById(id).value === '');
   try {
     const info = await lookupWineData(name, year);
     if (tok !== formToken || !info) return;
+    // erst jetzt prüfen, was leer ist: während der Suche Getipptes gehört dem Nutzer und darf von der Rückseite nicht ersetzt werden
+    const emptyBefore = LOOK.filter(id => document.getElementById(id).value === '');
     if (['rot','weiß','rosé','sekt','other'].includes(info.type)) setIfEmpty('f-type', info.type);
     setIfEmpty('f-region', info.region);
     setIfEmpty('f-country', info.land);
